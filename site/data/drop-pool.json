@@ -1,0 +1,4047 @@
+{
+ "source": "https://exiledb.com/tools/chance",
+ "patch": "1.0.1",
+ "builtAt": "2026-12-27T13:56:59.623Z",
+ "items": {
+  "Carnage Heart": {
+   "section": "Amulets",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Amber Amulet"
+   ]
+  },
+  "Revered Resin": {
+   "section": "Amulets",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Amber Amulet"
+   ]
+  },
+  "Xoph's Blood": {
+   "section": "Amulets",
+   "status": "boss",
+   "league": null,
+   "bases": [
+    "Amber Amulet"
+   ]
+  },
+  "The Everlasting Gaze": {
+   "section": "Amulets",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Azure Amulet"
+   ]
+  },
+  "Ungil's Harmony": {
+   "section": "Amulets",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Azure Amulet"
+   ]
+  },
+  "Dreadroar": {
+   "section": "Amulets",
+   "status": "random",
+   "league": "Conquerors of Wraeclast",
+   "bases": [
+    "Bloodstone Amulet"
+   ]
+  },
+  "The Anvil": {
+   "section": "Amulets",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Bloodstone Amulet"
+   ]
+  },
+  "Yoke of Suffering": {
+   "section": "Amulets",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Bloodstone Amulet"
+   ]
+  },
+  "Idol of Uldurn": {
+   "section": "Amulets",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Crimson Amulet"
+   ]
+  },
+  "Igniferis": {
+   "section": "Amulets",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Crimson Amulet"
+   ]
+  },
+  "Bonemeld": {
+   "section": "Amulets",
+   "status": "random",
+   "league": "Conquerors of Wraeclast",
+   "bases": [
+    "Gold Amulet"
+   ]
+  },
+  "Eye of Chayula": {
+   "section": "Amulets",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Gold Amulet"
+   ]
+  },
+  "Serpent's Egg": {
+   "section": "Amulets",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Gold Amulet"
+   ]
+  },
+  "Choir of the Storm": {
+   "section": "Amulets",
+   "status": "boss",
+   "league": null,
+   "bases": [
+    "Jade Amulet"
+   ]
+  },
+  "Defiance of Destiny": {
+   "section": "Amulets",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Jade Amulet"
+   ]
+  },
+  "Surefooted Sigil": {
+   "section": "Amulets",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Jade Amulet"
+   ]
+  },
+  "Ligurium Talisman": {
+   "section": "Amulets",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Lapis Amulet"
+   ]
+  },
+  "Stone of Lazhwar": {
+   "section": "Amulets",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Lapis Amulet"
+   ]
+  },
+  "The Pandemonius": {
+   "section": "Amulets",
+   "status": "boss",
+   "league": null,
+   "bases": [
+    "Lapis Amulet"
+   ]
+  },
+  "Vile Communion": {
+   "section": "Amulets",
+   "status": "random",
+   "league": "Conquerors of Wraeclast",
+   "bases": [
+    "Lapis Amulet"
+   ]
+  },
+  "Nighthowl": {
+   "section": "Amulets",
+   "status": "random",
+   "league": "Conquerors of Wraeclast",
+   "bases": [
+    "Lunar Amulet"
+   ]
+  },
+  "Rondel of Fragility": {
+   "section": "Amulets",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Lunar Amulet"
+   ]
+  },
+  "Reins of the Lord": {
+   "section": "Amulets",
+   "status": "special-base",
+   "league": null,
+   "bases": [
+    "Scarlet Pendant"
+   ]
+  },
+  "Beacon of Azis": {
+   "section": "Amulets",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Solar Amulet"
+   ]
+  },
+  "Fireflower": {
+   "section": "Amulets",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Solar Amulet"
+   ]
+  },
+  "Immaculate Adherence": {
+   "section": "Amulets",
+   "status": "random",
+   "league": "Runes of Aldur",
+   "bases": [
+    "Solar Amulet"
+   ]
+  },
+  "Astramentis": {
+   "section": "Amulets",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Stellar Amulet"
+   ]
+  },
+  "Fellflight": {
+   "section": "Amulets",
+   "status": "random",
+   "league": "Conquerors of Wraeclast",
+   "bases": [
+    "Stellar Amulet"
+   ]
+  },
+  "Fixation of Yix": {
+   "section": "Amulets",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Stellar Amulet"
+   ]
+  },
+  "Hinekora's Sight": {
+   "section": "Amulets",
+   "status": "random",
+   "league": "Rise of the Abyssal",
+   "bases": [
+    "Stellar Amulet"
+   ]
+  },
+  "Hinekora's Will": {
+   "section": "Amulets",
+   "status": "random",
+   "league": "Conquerors of Wraeclast",
+   "bases": [
+    "Stellar Amulet"
+   ]
+  },
+  "Strugglescream": {
+   "section": "Amulets",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Stellar Amulet"
+   ]
+  },
+  "Eventide Petals": {
+   "section": "Amulets",
+   "status": "special-base",
+   "league": null,
+   "bases": [
+    "Veridical Chain"
+   ]
+  },
+  "Bijouborne": {
+   "section": "Belts",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Double Belt"
+   ]
+  },
+  "Darkness Enthroned": {
+   "section": "Belts",
+   "status": "random",
+   "league": "Rise of the Abyssal",
+   "bases": [
+    "Fine Belt"
+   ]
+  },
+  "Shavronne's Satchel": {
+   "section": "Belts",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Fine Belt"
+   ]
+  },
+  "Headhunter": {
+   "section": "Belts",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Heavy Belt"
+   ]
+  },
+  "Waistgate": {
+   "section": "Belts",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Heavy Belt"
+   ]
+  },
+  "Zerphi's Genesis": {
+   "section": "Belts",
+   "status": "boss",
+   "league": null,
+   "bases": [
+    "Heavy Belt"
+   ]
+  },
+  "Keelhaul": {
+   "section": "Belts",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Linen Belt"
+   ]
+  },
+  "Midnight Braid": {
+   "section": "Belts",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Linen Belt"
+   ]
+  },
+  "Belmund's Bandolier": {
+   "section": "Belts",
+   "status": "special-base",
+   "league": null,
+   "bases": [
+    "Loaded Belt"
+   ]
+  },
+  "Soul Tether": {
+   "section": "Belts",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Long Belt"
+   ]
+  },
+  "Coward's Legacy": {
+   "section": "Belts",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Mail Belt"
+   ]
+  },
+  "Ryslatha's Coil": {
+   "section": "Belts",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Ornate Belt"
+   ]
+  },
+  "Siegebreaker": {
+   "section": "Belts",
+   "status": "random",
+   "league": "Conquerors of Wraeclast",
+   "bases": [
+    "Ornate Belt"
+   ]
+  },
+  "Goregirdle": {
+   "section": "Belts",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Plate Belt"
+   ]
+  },
+  "Molten Tenet": {
+   "section": "Belts",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Plate Belt"
+   ]
+  },
+  "Solerai's Radiance": {
+   "section": "Belts",
+   "status": "random",
+   "league": "Conquerors of Wraeclast",
+   "bases": [
+    "Plate Belt"
+   ]
+  },
+  "Meginord's Girdle": {
+   "section": "Belts",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Rawhide Belt"
+   ]
+  },
+  "Umbilicus Immortalis": {
+   "section": "Belts",
+   "status": "random",
+   "league": "Rise of the Abyssal",
+   "bases": [
+    "Rawhide Belt"
+   ]
+  },
+  "Cat O' Nine Tails": {
+   "section": "Belts",
+   "status": "random",
+   "league": "Runes of Aldur",
+   "bases": [
+    "Utility Belt"
+   ]
+  },
+  "Ingenuity": {
+   "section": "Belts",
+   "status": "boss",
+   "league": null,
+   "bases": [
+    "Utility Belt"
+   ]
+  },
+  "Mageblood": {
+   "section": "Belts",
+   "status": "random",
+   "league": "Runes of Aldur",
+   "bases": [
+    "Utility Belt"
+   ]
+  },
+  "Birthright Buckle": {
+   "section": "Belts",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Wide Belt"
+   ]
+  },
+  "Byrnabas": {
+   "section": "Belts",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Wide Belt"
+   ]
+  },
+  "The Gnashing Sash": {
+   "section": "Belts",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Wide Belt"
+   ]
+  },
+  "Hyrri's Ire": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Adorned Coat"
+   ]
+  },
+  "The Covenant": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Altar Robe"
+   ]
+  },
+  "Lightning Coil": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": "Rise of the Abyssal",
+   "bases": [
+    "Ancestral Mail"
+   ]
+  },
+  "Redflare Conduit": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Anchorite Garb"
+   ]
+  },
+  "Decree of Loyalty": {
+   "section": "Body Armours",
+   "status": "special-base",
+   "league": null,
+   "bases": [
+    "Ancient Mail"
+   ]
+  },
+  "Silks of Veneration": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Arcane Raiment"
+   ]
+  },
+  "Sorrowshroud": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": "Conquerors of Wraeclast",
+   "bases": [
+    "Ascetic Garb"
+   ]
+  },
+  "Cospri's Will": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": "Rise of the Abyssal",
+   "bases": [
+    "Assassin Garb"
+   ]
+  },
+  "Necromantle": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Bone Raiment"
+   ]
+  },
+  "Coat of Red": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Chain Mail"
+   ]
+  },
+  "The Brass Dome": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Champion Cuirass"
+   ]
+  },
+  "The Leviathan": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": "Conquerors of Wraeclast",
+   "bases": [
+    "Chieftain Cuirass"
+   ]
+  },
+  "The Mutable Star": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Cleric Vestments"
+   ]
+  },
+  "Pariah's Embrace": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Cloaked Mail"
+   ]
+  },
+  "Kaom's Heart": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Conqueror Plate"
+   ]
+  },
+  "Sacrosanctum": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Corvus Mantle"
+   ]
+  },
+  "Gloamgown": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Elementalist Robe"
+   ]
+  },
+  "Belly of the Beast": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Explorer Armour"
+   ]
+  },
+  "The Auspex": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": "Runes of Aldur",
+   "bases": [
+    "Exquisite Vest"
+   ]
+  },
+  "Bitterbloom": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Feathered Robe"
+   ]
+  },
+  "The Biting Gale": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Full Plate"
+   ]
+  },
+  "Blackbraid": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Fur Plate"
+   ]
+  },
+  "Skin of the Loyal": {
+   "section": "Body Armours",
+   "status": "boss",
+   "league": null,
+   "bases": [
+    "Garment"
+   ]
+  },
+  "Tabula Rasa": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Garment"
+   ]
+  },
+  "Couture of Crimson": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Gilded Vestments"
+   ]
+  },
+  "Daresso's Defiance": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": "Conquerors of Wraeclast",
+   "bases": [
+    "Gladiator Armour"
+   ]
+  },
+  "Morior Invictus": {
+   "section": "Body Armours",
+   "status": "boss",
+   "league": null,
+   "bases": [
+    "Grand Regalia"
+   ]
+  },
+  "Cloak of Defiance": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Havoc Raiment"
+   ]
+  },
+  "Apron of Emiran": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Hermit Garb"
+   ]
+  },
+  "The Coming Calamity": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Heroic Armour"
+   ]
+  },
+  "The Black Doubt": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Hexer's Robe"
+   ]
+  },
+  "Edyrn's Tusks": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Iron Cuirass"
+   ]
+  },
+  "Prayers for Rain": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Keth Raiment"
+   ]
+  },
+  "Irongrasp": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Knight Armour"
+   ]
+  },
+  "Perfidy": {
+   "section": "Body Armours",
+   "status": "boss",
+   "league": null,
+   "bases": [
+    "Knight Armour"
+   ]
+  },
+  "The Sunken Vessel": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": "Runes of Aldur",
+   "bases": [
+    "Knight Armour"
+   ]
+  },
+  "Widow's Reign": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Knight Armour"
+   ]
+  },
+  "The Fallen Formation": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Lamellar Mail"
+   ]
+  },
+  "Bristleboar": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Leather Vest"
+   ]
+  },
+  "The Wanderer": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": "Conquerors of Wraeclast",
+   "bases": [
+    "Leather Vest"
+   ]
+  },
+  "Icetomb": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Mail Vestments"
+   ]
+  },
+  "Pragmatism": {
+   "section": "Body Armours",
+   "status": "boss",
+   "league": null,
+   "bases": [
+    "Maji Platemail"
+   ]
+  },
+  "Sierran Inheritance": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Marabout Garb"
+   ]
+  },
+  "Titanrot Cataphract": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Maraketh Cuirass"
+   ]
+  },
+  "Loreweave": {
+   "section": "Body Armours",
+   "status": "special-base",
+   "league": null,
+   "bases": [
+    "Ornate Ringmail"
+   ]
+  },
+  "Ashrend": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Pathfinder Coat"
+   ]
+  },
+  "Enfolding Dawn": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Pilgrim Vestments"
+   ]
+  },
+  "Voll's Protector": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Plated Vestments"
+   ]
+  },
+  "Forgotten Warden": {
+   "section": "Body Armours",
+   "status": "special-base",
+   "league": null,
+   "bases": [
+    "Primal Markings"
+   ]
+  },
+  "Foxshade": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Quilted Vest"
+   ]
+  },
+  "The Road Warrior": {
+   "section": "Body Armours",
+   "status": "removed",
+   "league": null,
+   "bases": [
+    "Raider Plate"
+   ]
+  },
+  "Zerphi's Serape": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Reckoner Jacket"
+   ]
+  },
+  "Geofri's Sanctuary": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": "Runes of Aldur",
+   "bases": [
+    "Revered Vestments"
+   ]
+  },
+  "The Unleashed": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": "Runes of Aldur",
+   "bases": [
+    "Revered Vestments"
+   ]
+  },
+  "Briskwrap": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Rhoahide Coat"
+   ]
+  },
+  "The Barrow Dweller": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Rogue Armour"
+   ]
+  },
+  "Bramblejack": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Rusted Cuirass"
+   ]
+  },
+  "Soul Mantle": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Sacrificial Mantle"
+   ]
+  },
+  "Atziri's Splendour": {
+   "section": "Body Armours",
+   "status": "boss",
+   "league": null,
+   "bases": [
+    "Sacrificial Regalia"
+   ]
+  },
+  "Doryani's Prototype": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Scale Mail"
+   ]
+  },
+  "Vis Mortis": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Scholar's Raiment"
+   ]
+  },
+  "The Rat Cage": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Scout's Vest"
+   ]
+  },
+  "Quatl's Molt": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Serpentscale Coat"
+   ]
+  },
+  "Reverie": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Shaman Mantle"
+   ]
+  },
+  "Sands of Silk": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Shrouded Vest"
+   ]
+  },
+  "Cloak of Flame": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Silk Robe"
+   ]
+  },
+  "Temporalis": {
+   "section": "Body Armours",
+   "status": "boss",
+   "league": null,
+   "bases": [
+    "Silk Robe"
+   ]
+  },
+  "Queen of the Forest": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Smuggler Coat"
+   ]
+  },
+  "Wandering Reliquary": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Steel Plate"
+   ]
+  },
+  "Yriel's Fostering": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Strider Vest"
+   ]
+  },
+  "Dustbloom": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Studded Vest"
+   ]
+  },
+  "Ghostwrithe": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Tattered Robe"
+   ]
+  },
+  "Waveshaper": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Tideseer Mantle"
+   ]
+  },
+  "Greed's Embrace": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Vaal Cuirass"
+   ]
+  },
+  "Tetzlapokal's Desire": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Votive Raiment"
+   ]
+  },
+  "Gloomform": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Waxed Jacket"
+   ]
+  },
+  "Vow of Naoma": {
+   "section": "Body Armours",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Wayfarer Jacket"
+   ]
+  },
+  "Decree of Flight": {
+   "section": "Boots",
+   "status": "special-base",
+   "league": null,
+   "bases": [
+    "Ancient Leggings"
+   ]
+  },
+  "Duskblight": {
+   "section": "Boots",
+   "status": "random",
+   "league": "Conquerors of Wraeclast",
+   "bases": [
+    "Bold Sabatons"
+   ]
+  },
+  "Darkray Vectors": {
+   "section": "Boots",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Braced Sabatons"
+   ]
+  },
+  "The Infinite Pursuit": {
+   "section": "Boots",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Bronze Greaves"
+   ]
+  },
+  "Atziri's Step": {
+   "section": "Boots",
+   "status": "boss",
+   "league": null,
+   "bases": [
+    "Cinched Boots"
+   ]
+  },
+  "Shankgonne": {
+   "section": "Boots",
+   "status": "random",
+   "league": "Rise of the Abyssal",
+   "bases": [
+    "Covered Sabatons"
+   ]
+  },
+  "Gamblesprint": {
+   "section": "Boots",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Embossed Boots"
+   ]
+  },
+  "Windscream": {
+   "section": "Boots",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Feathered Sandals"
+   ]
+  },
+  "Seven-League Step": {
+   "section": "Boots",
+   "status": "special-base",
+   "league": null,
+   "bases": [
+    "Featherweight Boots"
+   ]
+  },
+  "Nightwalker": {
+   "section": "Boots",
+   "status": "random",
+   "league": "Conquerors of Wraeclast",
+   "bases": [
+    "Frayed Shoes"
+   ]
+  },
+  "Ab Aeterno": {
+   "section": "Boots",
+   "status": "boss",
+   "league": null,
+   "bases": [
+    "Grand Cuisses"
+   ]
+  },
+  "Powertread": {
+   "section": "Boots",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Hunting Shoes"
+   ]
+  },
+  "Corpsewade": {
+   "section": "Boots",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Iron Greaves"
+   ]
+  },
+  "Briarpatch": {
+   "section": "Boots",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Laced Boots"
+   ]
+  },
+  "Bones of Ullr": {
+   "section": "Boots",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Lattice Sandals"
+   ]
+  },
+  "Bushwhack": {
+   "section": "Boots",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Lizardscale Boots"
+   ]
+  },
+  "The Knight-errant": {
+   "section": "Boots",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Mail Sabatons"
+   ]
+  },
+  "Kaom's Roots": {
+   "section": "Boots",
+   "status": "random",
+   "league": "Conquerors of Wraeclast",
+   "bases": [
+    "Monument Greaves"
+   ]
+  },
+  "Torchoak Step": {
+   "section": "Boots",
+   "status": "random",
+   "league": "Conquerors of Wraeclast",
+   "bases": [
+    "Reefsteel Greaves"
+   ]
+  },
+  "Legionstride": {
+   "section": "Boots",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Rough Greaves"
+   ]
+  },
+  "Wake of Destruction": {
+   "section": "Boots",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Secured Leggings"
+   ]
+  },
+  "Wondertrap": {
+   "section": "Boots",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Silk Slippers"
+   ]
+  },
+  "Obern's Bastion": {
+   "section": "Boots",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Stacked Sabatons"
+   ]
+  },
+  "Birth of Fury": {
+   "section": "Boots",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Stone Greaves"
+   ]
+  },
+  "Luminous Pace": {
+   "section": "Boots",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Straw Sandals"
+   ]
+  },
+  "Thunderstep": {
+   "section": "Boots",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Studded Boots"
+   ]
+  },
+  "Beetlebite": {
+   "section": "Boots",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Threaded Shoes"
+   ]
+  },
+  "Ghostmarch": {
+   "section": "Boots",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Threaded Shoes"
+   ]
+  },
+  "Trampletoe": {
+   "section": "Boots",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Trimmed Greaves"
+   ]
+  },
+  "Wanderlust": {
+   "section": "Boots",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Wrapped Sandals"
+   ]
+  },
+  "Fairgraves' Curse": {
+   "section": "Bows",
+   "status": "random",
+   "league": "Rise of the Abyssal",
+   "bases": [
+    "Artillery Bow"
+   ]
+  },
+  "Doomfletch": {
+   "section": "Bows",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Composite Bow"
+   ]
+  },
+  "Widowhail": {
+   "section": "Bows",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Crude Bow"
+   ]
+  },
+  "Death's Harp": {
+   "section": "Bows",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Dualstring Bow"
+   ]
+  },
+  "Voltaxic Rift": {
+   "section": "Bows",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Fanatic Bow"
+   ]
+  },
+  "Windripper": {
+   "section": "Bows",
+   "status": "random",
+   "league": "Conquerors of Wraeclast",
+   "bases": [
+    "Greatbow"
+   ]
+  },
+  "Periphery": {
+   "section": "Bows",
+   "status": "special-base",
+   "league": null,
+   "bases": [
+    "Heartwood Shortbow"
+   ]
+  },
+  "Lioneye's Glare": {
+   "section": "Bows",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Heavy Bow"
+   ]
+  },
+  "Splinterheart": {
+   "section": "Bows",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Recurve Bow"
+   ]
+  },
+  "Quill Rain": {
+   "section": "Bows",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Shortbow"
+   ]
+  },
+  "The Flame of Hope": {
+   "section": "Bows",
+   "status": "random",
+   "league": "Conquerors of Wraeclast",
+   "bases": [
+    "Tribal Bow"
+   ]
+  },
+  "Ironbound": {
+   "section": "Bows",
+   "status": "random",
+   "league": "Runes of Aldur",
+   "bases": [
+    "Warden Bow"
+   ]
+  },
+  "Slivertongue": {
+   "section": "Bows",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Zealot Bow"
+   ]
+  },
+  "Sunsplinter": {
+   "section": "Bucklers",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Array Buckler"
+   ]
+  },
+  "Bloodbarrier": {
+   "section": "Bucklers",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Iron Buckler"
+   ]
+  },
+  "Stalwart Ode": {
+   "section": "Bucklers",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Laminate Buckler"
+   ]
+  },
+  "Dunkelhalt": {
+   "section": "Bucklers",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Leather Buckler"
+   ]
+  },
+  "Calgyra's Arc": {
+   "section": "Bucklers",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Ornate Buckler"
+   ]
+  },
+  "Rondel de Ezo": {
+   "section": "Bucklers",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Plated Buckler"
+   ]
+  },
+  "Kaltenhalt": {
+   "section": "Bucklers",
+   "status": "random",
+   "league": "Rise of the Abyssal",
+   "bases": [
+    "Ridged Buckler"
+   ]
+  },
+  "Silverthorne": {
+   "section": "Bucklers",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Spiked Buckler"
+   ]
+  },
+  "Nocturne": {
+   "section": "Bucklers",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Wooden Buckler"
+   ]
+  },
+  "Forsaken Bangle": {
+   "section": "Charms",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Amethyst Charm"
+   ]
+  },
+  "Arakaali's Gift": {
+   "section": "Charms",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Antidote Charm"
+   ]
+  },
+  "Beira's Anguish": {
+   "section": "Charms",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Dousing Charm"
+   ]
+  },
+  "Rite of Passage": {
+   "section": "Charms",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Golden Charm"
+   ]
+  },
+  "The Black Cat": {
+   "section": "Charms",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Grounding Charm"
+   ]
+  },
+  "Ngamahu's Chosen": {
+   "section": "Charms",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Ruby Charm"
+   ]
+  },
+  "Breath of the Mountains": {
+   "section": "Charms",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Sapphire Charm"
+   ]
+  },
+  "The Fall of the Axe": {
+   "section": "Charms",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Silver Charm"
+   ]
+  },
+  "Sanguis Heroum": {
+   "section": "Charms",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Staunching Charm"
+   ]
+  },
+  "For Utopia": {
+   "section": "Charms",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Stone Charm"
+   ]
+  },
+  "Nascent Hope": {
+   "section": "Charms",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Thawing Charm"
+   ]
+  },
+  "Valako's Roar": {
+   "section": "Charms",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Topaz Charm"
+   ]
+  },
+  "Alkem Eira": {
+   "section": "Crest Shields",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Blazon Crest Shield"
+   ]
+  },
+  "Aegis Aurora": {
+   "section": "Crest Shields",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Deified Crest Shield"
+   ]
+  },
+  "Saffell's Frame": {
+   "section": "Crest Shields",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Emblem Crest Shield"
+   ]
+  },
+  "Prism Guardian": {
+   "section": "Crest Shields",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Intricate Crest Shield"
+   ]
+  },
+  "Crest of Ardura": {
+   "section": "Crest Shields",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Jingling Crest Shield"
+   ]
+  },
+  "Mahuxotl's Machination": {
+   "section": "Crest Shields",
+   "status": "boss",
+   "league": null,
+   "bases": [
+    "Omen Crest Shield"
+   ]
+  },
+  "Rise of the Phoenix": {
+   "section": "Crest Shields",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Omen Crest Shield"
+   ]
+  },
+  "Oaksworn": {
+   "section": "Crest Shields",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Sigil Crest Shield"
+   ]
+  },
+  "Penance": {
+   "section": "Crossbows",
+   "status": "special-base",
+   "league": null,
+   "bases": [
+    "Conscripted Instrument"
+   ]
+  },
+  "The Last Lament": {
+   "section": "Crossbows",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Desolate Crossbow"
+   ]
+  },
+  "Double Vision": {
+   "section": "Crossbows",
+   "status": "random",
+   "league": "Rise of the Abyssal",
+   "bases": [
+    "Dyad Crossbow"
+   ]
+  },
+  "Mist Whisper": {
+   "section": "Crossbows",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Makeshift Crossbow"
+   ]
+  },
+  "Ancestral Arbalest": {
+   "section": "Crossbows",
+   "status": "random",
+   "league": "Conquerors of Wraeclast",
+   "bases": [
+    "Piercing Crossbow"
+   ]
+  },
+  "Rampart Raptor": {
+   "section": "Crossbows",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Tense Crossbow"
+   ]
+  },
+  "Redemption": {
+   "section": "Crossbows",
+   "status": "random",
+   "league": "Runes of Aldur",
+   "bases": [
+    "Trarthan Cannon"
+   ]
+  },
+  "Viper's Pledge": {
+   "section": "Daggers",
+   "status": "random",
+   "league": "Conquerors of Wraeclast",
+   "bases": [
+    "Bloodletting Dagger"
+   ]
+  },
+  "Seske's Spoon": {
+   "section": "Daggers",
+   "status": "random",
+   "league": "Conquerors of Wraeclast",
+   "bases": [
+    "Crone Knife"
+   ]
+  },
+  "Winter's Bite": {
+   "section": "Daggers",
+   "status": "random",
+   "league": "Conquerors of Wraeclast",
+   "bases": [
+    "Glass Shank"
+   ]
+  },
+  "Belmund's Bane": {
+   "section": "Daggers",
+   "status": "special-base",
+   "league": null,
+   "bases": [
+    "Winged Dagger"
+   ]
+  },
+  "Effigy of Cruelty": {
+   "section": "Foci",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Antler Focus"
+   ]
+  },
+  "The Eternal Spark": {
+   "section": "Foci",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Crystal Focus"
+   ]
+  },
+  "Carrion Call": {
+   "section": "Foci",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Engraved Focus"
+   ]
+  },
+  "Rathpith Globe": {
+   "section": "Foci",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Sacred Focus"
+   ]
+  },
+  "Serpent's Lesson": {
+   "section": "Foci",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Tonal Focus"
+   ]
+  },
+  "Deathrattle": {
+   "section": "Foci",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Twig Focus"
+   ]
+  },
+  "Apep's Supremacy": {
+   "section": "Foci",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Voodoo Focus"
+   ]
+  },
+  "Threaded Light": {
+   "section": "Foci",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Woven Focus"
+   ]
+  },
+  "Shackles of the Wretched": {
+   "section": "Gloves",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Aged Cuffs"
+   ]
+  },
+  "Dreadfist": {
+   "section": "Gloves",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Bolstered Mitts"
+   ]
+  },
+  "Killjoy": {
+   "section": "Gloves",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Buckled Wraps"
+   ]
+  },
+  "Pledge of Absolution": {
+   "section": "Gloves",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Burnished Gauntlets"
+   ]
+  },
+  "The Celestial Brace": {
+   "section": "Gloves",
+   "status": "random",
+   "league": "Conquerors of Wraeclast",
+   "bases": [
+    "Destroyer Mitts"
+   ]
+  },
+  "Deathblow": {
+   "section": "Gloves",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Doubled Gauntlets"
+   ]
+  },
+  "Leopold's Applause": {
+   "section": "Gloves",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Embroidered Gloves"
+   ]
+  },
+  "Horror's Flight": {
+   "section": "Gloves",
+   "status": "random",
+   "league": "Runes of Aldur",
+   "bases": [
+    "Engraved Bracers"
+   ]
+  },
+  "Maligaro's Virtuosity": {
+   "section": "Gloves",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Fine Bracers"
+   ]
+  },
+  "Grip of Winter": {
+   "section": "Gloves",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Firm Bracers"
+   ]
+  },
+  "Essentia Sanguis": {
+   "section": "Gloves",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Furtive Wraps"
+   ]
+  },
+  "Plaguefinger": {
+   "section": "Gloves",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Gauze Wraps"
+   ]
+  },
+  "Blueflame Bracers": {
+   "section": "Gloves",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Goldcast Cuffs"
+   ]
+  },
+  "Sine Aequo": {
+   "section": "Gloves",
+   "status": "boss",
+   "league": null,
+   "bases": [
+    "Grand Manchettes"
+   ]
+  },
+  "Demon Stitcher": {
+   "section": "Gloves",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Intricate Gloves"
+   ]
+  },
+  "Kitoko's Current": {
+   "section": "Gloves",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Jewelled Gloves"
+   ]
+  },
+  "The Prisoner's Manacles": {
+   "section": "Gloves",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Kalguuran Cuffs"
+   ]
+  },
+  "Aurseize": {
+   "section": "Gloves",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Layered Gauntlets"
+   ]
+  },
+  "Blessed Bonds": {
+   "section": "Gloves",
+   "status": "removed",
+   "league": null,
+   "bases": [
+    "Linen Wraps"
+   ]
+  },
+  "Atziri's Acuity": {
+   "section": "Gloves",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Moulded Mitts"
+   ]
+  },
+  "Hateforge": {
+   "section": "Gloves",
+   "status": "boss",
+   "league": null,
+   "bases": [
+    "Moulded Mitts"
+   ]
+  },
+  "Death Articulated": {
+   "section": "Gloves",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Ornate Gauntlets"
+   ]
+  },
+  "Nightscale": {
+   "section": "Gloves",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Pauascale Gloves"
+   ]
+  },
+  "Valako's Vice": {
+   "section": "Gloves",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Plate Gauntlets"
+   ]
+  },
+  "Jarngreipr": {
+   "section": "Gloves",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Ringmail Gauntlets"
+   ]
+  },
+  "Treefingers": {
+   "section": "Gloves",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Riveted Mitts"
+   ]
+  },
+  "Gravebind": {
+   "section": "Gloves",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Rope Cuffs"
+   ]
+  },
+  "Idle Hands": {
+   "section": "Gloves",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Sectioned Bracers"
+   ]
+  },
+  "Candlemaker": {
+   "section": "Gloves",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Sombre Gloves"
+   ]
+  },
+  "Snakebite": {
+   "section": "Gloves",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Spined Bracers"
+   ]
+  },
+  "Dreamer's Benediction": {
+   "section": "Gloves",
+   "status": "random",
+   "league": "Conquerors of Wraeclast",
+   "bases": [
+    "Spiral Wraps"
+   ]
+  },
+  "Hand of Wisdom and Action": {
+   "section": "Gloves",
+   "status": "boss",
+   "league": null,
+   "bases": [
+    "Spiral Wraps"
+   ]
+  },
+  "Doedre's Tenure": {
+   "section": "Gloves",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Stitched Gloves"
+   ]
+  },
+  "Facebreaker": {
+   "section": "Gloves",
+   "status": "random",
+   "league": "Runes of Aldur",
+   "bases": [
+    "Stocky Mitts"
+   ]
+  },
+  "Northpaw": {
+   "section": "Gloves",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Suede Bracers"
+   ]
+  },
+  "Lochtonial Caress": {
+   "section": "Gloves",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Tempered Mitts"
+   ]
+  },
+  "The Master's Reach": {
+   "section": "Gloves",
+   "status": "special-base",
+   "league": null,
+   "bases": [
+    "Tethering Bands"
+   ]
+  },
+  "Caged Mammoth": {
+   "section": "Gloves",
+   "status": "random",
+   "league": "Conquerors of Wraeclast",
+   "bases": [
+    "Titan Mitts"
+   ]
+  },
+  "Empire's Grasp": {
+   "section": "Gloves",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Titan Mitts"
+   ]
+  },
+  "Painter's Servant": {
+   "section": "Gloves",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Torn Gloves"
+   ]
+  },
+  "Thunderfist": {
+   "section": "Gloves",
+   "status": "random",
+   "league": "Rise of the Abyssal",
+   "bases": [
+    "Utility Wraps"
+   ]
+  },
+  "Decree of Acuity": {
+   "section": "Helmets",
+   "status": "special-base",
+   "league": null,
+   "bases": [
+    "Ancient Visor"
+   ]
+  },
+  "Visage of Ayah": {
+   "section": "Helmets",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Beaded Circlet"
+   ]
+  },
+  "Greymake": {
+   "section": "Helmets",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Brimmed Helm"
+   ]
+  },
+  "Forbidden Gaze": {
+   "section": "Helmets",
+   "status": "removed",
+   "league": null,
+   "bases": [
+    "Chain Tiara"
+   ]
+  },
+  "Sandstorm Visage": {
+   "section": "Helmets",
+   "status": "boss",
+   "league": null,
+   "bases": [
+    "Chain Tiara"
+   ]
+  },
+  "Assailum": {
+   "section": "Helmets",
+   "status": "boss",
+   "league": null,
+   "bases": [
+    "Closed Helm"
+   ]
+  },
+  "The Honoured Dead": {
+   "section": "Helmets",
+   "status": "random",
+   "league": "Conquerors of Wraeclast",
+   "bases": [
+    "Closed Helm"
+   ]
+  },
+  "The Black Insignia": {
+   "section": "Helmets",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Corsair Cap"
+   ]
+  },
+  "Myris Uxor": {
+   "section": "Helmets",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Covert Hood"
+   ]
+  },
+  "The Smiling Knight": {
+   "section": "Helmets",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Cowled Helm"
+   ]
+  },
+  "Crown of the Pale King": {
+   "section": "Helmets",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Cultist Crown"
+   ]
+  },
+  "Mind of the Council": {
+   "section": "Helmets",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Death Mask"
+   ]
+  },
+  "The Bringer of Rain": {
+   "section": "Helmets",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Decorated Helm"
+   ]
+  },
+  "Deidbell": {
+   "section": "Helmets",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Elite Greathelm"
+   ]
+  },
+  "Mask of the Sanguimancer": {
+   "section": "Helmets",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Face Mask"
+   ]
+  },
+  "Mask of the Stitched Demon": {
+   "section": "Helmets",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Feathered Tiara"
+   ]
+  },
+  "Goldrim": {
+   "section": "Helmets",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Felt Cap"
+   ]
+  },
+  "Blood Price": {
+   "section": "Helmets",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Fierce Greathelm"
+   ]
+  },
+  "Atziri's Disdain": {
+   "section": "Helmets",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Gold Circlet"
+   ]
+  },
+  "Abyssus": {
+   "section": "Helmets",
+   "status": "random",
+   "league": "Conquerors of Wraeclast",
+   "bases": [
+    "Goliath Greathelm"
+   ]
+  },
+  "Solus Ipse": {
+   "section": "Helmets",
+   "status": "boss",
+   "league": null,
+   "bases": [
+    "Grand Visage"
+   ]
+  },
+  "Erian's Cobble": {
+   "section": "Helmets",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Guarded Helm"
+   ]
+  },
+  "Cornathaum": {
+   "section": "Helmets",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Heavy Crown"
+   ]
+  },
+  "The Hollow Mask": {
+   "section": "Helmets",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Hewn Mask"
+   ]
+  },
+  "Leer Cast": {
+   "section": "Helmets",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Hooded Mask"
+   ]
+  },
+  "Bronzebeard": {
+   "section": "Helmets",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Horned Crown"
+   ]
+  },
+  "Elevore": {
+   "section": "Helmets",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Hunter Hood"
+   ]
+  },
+  "Crown of the Victor": {
+   "section": "Helmets",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Iron Crown"
+   ]
+  },
+  "Scold's Bridle": {
+   "section": "Helmets",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Jade Tiara"
+   ]
+  },
+  "Radiant Grief": {
+   "section": "Helmets",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Lace Hood"
+   ]
+  },
+  "The Hallowed Monarch": {
+   "section": "Helmets",
+   "status": "random",
+   "league": "Conquerors of Wraeclast",
+   "bases": [
+    "Lavish Crown"
+   ]
+  },
+  "Starkonja's Head": {
+   "section": "Helmets",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Leatherbound Hood"
+   ]
+  },
+  "Indigon": {
+   "section": "Helmets",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Magus Tiara"
+   ]
+  },
+  "Veil of the Night": {
+   "section": "Helmets",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Martyr Crown"
+   ]
+  },
+  "Alpha's Howl": {
+   "section": "Helmets",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Plumed Cap"
+   ]
+  },
+  "Horns of Brynden": {
+   "section": "Helmets",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Rusted Greathelm"
+   ]
+  },
+  "Wings of Caelyn": {
+   "section": "Helmets",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Rusted Greathelm"
+   ]
+  },
+  "Innsmouth": {
+   "section": "Helmets",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Shabby Hood"
+   ]
+  },
+  "Fidelio": {
+   "section": "Helmets",
+   "status": "random",
+   "league": "Conquerors of Wraeclast",
+   "bases": [
+    "Shaded Mask"
+   ]
+  },
+  "The Vile Knight": {
+   "section": "Helmets",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Shielded Helm"
+   ]
+  },
+  "Ezomyte Peak": {
+   "section": "Helmets",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Soldier Greathelm"
+   ]
+  },
+  "The Three Dragons": {
+   "section": "Helmets",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Solid Mask"
+   ]
+  },
+  "Thrillsteel": {
+   "section": "Helmets",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Spired Greathelm"
+   ]
+  },
+  "Keeper of the Arc": {
+   "section": "Helmets",
+   "status": "boss",
+   "league": null,
+   "bases": [
+    "Spiritbone Crown"
+   ]
+  },
+  "The Deepest Tower": {
+   "section": "Helmets",
+   "status": "removed",
+   "league": null,
+   "bases": [
+    "Spiritbone Crown"
+   ]
+  },
+  "Vestige of Darkness": {
+   "section": "Helmets",
+   "status": "special-base",
+   "league": null,
+   "bases": [
+    "Tenebrous Crown"
+   ]
+  },
+  "Glimpse of Chaos": {
+   "section": "Helmets",
+   "status": "boss",
+   "league": null,
+   "bases": [
+    "Tribal Mask"
+   ]
+  },
+  "The Vertex": {
+   "section": "Helmets",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Tribal Mask"
+   ]
+  },
+  "Crown of Thorns": {
+   "section": "Helmets",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Twig Circlet"
+   ]
+  },
+  "Atsak's Sight": {
+   "section": "Helmets",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Veiled Mask"
+   ]
+  },
+  "Heatshiver": {
+   "section": "Helmets",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Velvet Cap"
+   ]
+  },
+  "Crown of Eyes": {
+   "section": "Helmets",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Vermeil Circlet"
+   ]
+  },
+  "Constricting Command": {
+   "section": "Helmets",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Viper Cap"
+   ]
+  },
+  "Ironride": {
+   "section": "Helmets",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Visored Helm"
+   ]
+  },
+  "Corona of the Red Sun": {
+   "section": "Helmets",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Warrior Greathelm"
+   ]
+  },
+  "The Devouring Diadem": {
+   "section": "Helmets",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Wicker Tiara"
+   ]
+  },
+  "Black Sun Crest": {
+   "section": "Helmets",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Wrapped Greathelm"
+   ]
+  },
+  "Controlled Metamorphosis": {
+   "section": "Jewels",
+   "status": "boss",
+   "league": null,
+   "bases": [
+    "Diamond"
+   ]
+  },
+  "Flesh Crucible": {
+   "section": "Jewels",
+   "status": "boss",
+   "league": null,
+   "bases": [
+    "Diamond"
+   ]
+  },
+  "From Nothing": {
+   "section": "Jewels",
+   "status": "boss",
+   "league": null,
+   "bases": [
+    "Diamond"
+   ]
+  },
+  "Heart of the Well": {
+   "section": "Jewels",
+   "status": "random",
+   "league": "Rise of the Abyssal",
+   "bases": [
+    "Diamond"
+   ]
+  },
+  "Megalomaniac": {
+   "section": "Jewels",
+   "status": "boss",
+   "league": null,
+   "bases": [
+    "Diamond"
+   ]
+  },
+  "Pale Sovereign's Demand": {
+   "section": "Jewels",
+   "status": "boss",
+   "league": null,
+   "bases": [
+    "Diamond"
+   ]
+  },
+  "Prism of Belief": {
+   "section": "Jewels",
+   "status": "boss",
+   "league": null,
+   "bases": [
+    "Diamond"
+   ]
+  },
+  "The Adorned": {
+   "section": "Jewels",
+   "status": "boss",
+   "league": null,
+   "bases": [
+    "Diamond"
+   ]
+  },
+  "Split Personality": {
+   "section": "Jewels",
+   "status": "random",
+   "league": "Runes of Aldur",
+   "bases": [
+    "Ruby"
+   ]
+  },
+  "Voices": {
+   "section": "Jewels",
+   "status": "random",
+   "league": "Runes of Aldur",
+   "bases": [
+    "Sapphire"
+   ]
+  },
+  "Against the Darkness": {
+   "section": "Jewels",
+   "status": "boss",
+   "league": null,
+   "bases": [
+    "Time-Lost Diamond"
+   ]
+  },
+  "Heroic Tragedy": {
+   "section": "Jewels",
+   "status": "boss",
+   "league": null,
+   "bases": [
+    "Timeless Jewel"
+   ]
+  },
+  "Undying Hate": {
+   "section": "Jewels",
+   "status": "boss",
+   "league": null,
+   "bases": [
+    "Timeless Jewel"
+   ]
+  },
+  "Blood of the Warrior": {
+   "section": "Life Flasks",
+   "status": "random",
+   "league": "Rise of the Abyssal",
+   "bases": [
+    "Gargantuan Life Flask"
+   ]
+  },
+  "Olroth's Resolve": {
+   "section": "Life Flasks",
+   "status": "boss",
+   "league": null,
+   "bases": [
+    "Ultimate Life Flask"
+   ]
+  },
+  "Opportunity": {
+   "section": "Life Flasks",
+   "status": "random",
+   "league": "Runes of Aldur",
+   "bases": [
+    "Ultimate Life Flask"
+   ]
+  },
+  "Cradle of Blood": {
+   "section": "Mana Flasks",
+   "status": "special-base",
+   "league": null,
+   "bases": [
+    "Anemic Flask"
+   ]
+  },
+  "Lavianga's Spirits": {
+   "section": "Mana Flasks",
+   "status": "random",
+   "league": "Fate of the Vaal",
+   "bases": [
+    "Gargantuan Mana Flask"
+   ]
+  },
+  "Uhtred's Chalice": {
+   "section": "Mana Flasks",
+   "status": "random",
+   "league": "Runes of Aldur",
+   "bases": [
+    "Transcendent Mana Flask"
+   ]
+  },
+  "Melting Maelstrom": {
+   "section": "Mana Flasks",
+   "status": "boss",
+   "league": null,
+   "bases": [
+    "Ultimate Mana Flask"
+   ]
+  },
+  "Goldshaper how it drops isn't known yet": {
+   "section": "One Hand Maces",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Construct Hammer"
+   ]
+  },
+  "Nebuloch": {
+   "section": "One Hand Maces",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Execratus Hammer"
+   ]
+  },
+  "Sadist's Mercy": {
+   "section": "One Hand Maces",
+   "status": "random",
+   "league": "Runes of Aldur",
+   "bases": [
+    "Flanged Mace"
+   ]
+  },
+  "Serle's Grit": {
+   "section": "One Hand Maces",
+   "status": "random",
+   "league": "Runes of Aldur",
+   "bases": [
+    "Kalguuran Forgehammer"
+   ]
+  },
+  "Seeing Stars": {
+   "section": "One Hand Maces",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Marching Mace"
+   ]
+  },
+  "Brutus' Lead Sprinkler": {
+   "section": "One Hand Maces",
+   "status": "random",
+   "league": "Runes of Aldur",
+   "bases": [
+    "Morning Star"
+   ]
+  },
+  "Frostbreath": {
+   "section": "One Hand Maces",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Slim Mace"
+   ]
+  },
+  "Wylund's Stake": {
+   "section": "One Hand Maces",
+   "status": "removed",
+   "league": null,
+   "bases": [
+    "Smithing Hammer"
+   ]
+  },
+  "Trenchtimbre": {
+   "section": "One Hand Maces",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Spiked Club"
+   ]
+  },
+  "Mjölner": {
+   "section": "One Hand Maces",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Torment Club"
+   ]
+  },
+  "Olrovasara": {
+   "section": "One Hand Maces",
+   "status": "boss",
+   "league": null,
+   "bases": [
+    "Torment Club"
+   ]
+  },
+  "Sculpted Suffering": {
+   "section": "One Hand Maces",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Warpick"
+   ]
+  },
+  "Brynhand's Mark": {
+   "section": "One Hand Maces",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Wooden Club"
+   ]
+  },
+  "Benevolence": {
+   "section": "One Hand Swords",
+   "status": "random",
+   "league": "Conquerors of Wraeclast",
+   "bases": [
+    "Commander Sword"
+   ]
+  },
+  "Greentusk": {
+   "section": "One Hand Swords",
+   "status": "random",
+   "league": "Conquerors of Wraeclast",
+   "bases": [
+    "Sanctuary Sword"
+   ]
+  },
+  "Bluetongue": {
+   "section": "One Hand Swords",
+   "status": "random",
+   "league": "Conquerors of Wraeclast",
+   "bases": [
+    "Shortsword"
+   ]
+  },
+  "Redbeak": {
+   "section": "One Hand Swords",
+   "status": "random",
+   "league": "Conquerors of Wraeclast",
+   "bases": [
+    "Shortsword"
+   ]
+  },
+  "Elysium": {
+   "section": "One Hand Swords",
+   "status": "random",
+   "league": "Conquerors of Wraeclast",
+   "bases": [
+    "Sickle Sword"
+   ]
+  },
+  "Collapsing Horizon": {
+   "section": "Quarterstaves",
+   "status": "boss",
+   "league": null,
+   "bases": [
+    "Aeonic Quarterstaff"
+   ]
+  },
+  "Ako's Answer": {
+   "section": "Quarterstaves",
+   "status": "random",
+   "league": "Conquerors of Wraeclast",
+   "bases": [
+    "Barrier Quarterstaff"
+   ]
+  },
+  "Matsya": {
+   "section": "Quarterstaves",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Crescent Quarterstaff"
+   ]
+  },
+  "The Sentry": {
+   "section": "Quarterstaves",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Gothic Quarterstaff"
+   ]
+  },
+  "Pillar of the Caged God": {
+   "section": "Quarterstaves",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Long Quarterstaff"
+   ]
+  },
+  "Nazir's Judgement": {
+   "section": "Quarterstaves",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Steelpoint Quarterstaff"
+   ]
+  },
+  "Duality": {
+   "section": "Quarterstaves",
+   "status": "special-base",
+   "league": null,
+   "bases": [
+    "Warding Quarterstaff"
+   ]
+  },
+  "The Blood Thorn": {
+   "section": "Quarterstaves",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Wrapped Quarterstaff"
+   ]
+  },
+  "Rearguard": {
+   "section": "Quivers",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Blunt Quiver"
+   ]
+  },
+  "Asphyxia's Wrath": {
+   "section": "Quivers",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Broadhead Quiver"
+   ]
+  },
+  "Blackgleam": {
+   "section": "Quivers",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Fire Quiver"
+   ]
+  },
+  "Drillneck": {
+   "section": "Quivers",
+   "status": "boss",
+   "league": null,
+   "bases": [
+    "Penetrating Quiver"
+   ]
+  },
+  "Spinehail": {
+   "section": "Quivers",
+   "status": "random",
+   "league": "Conquerors of Wraeclast",
+   "bases": [
+    "Penetrating Quiver"
+   ]
+  },
+  "Cadiro's Gambit": {
+   "section": "Quivers",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Primed Quiver"
+   ]
+  },
+  "The Lethal Draw": {
+   "section": "Quivers",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Sacral Quiver"
+   ]
+  },
+  "Murkshaft": {
+   "section": "Quivers",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Toxic Quiver"
+   ]
+  },
+  "Beyond Reach": {
+   "section": "Quivers",
+   "status": "boss",
+   "league": null,
+   "bases": [
+    "Visceral Quiver"
+   ]
+  },
+  "The Thaumic Draw": {
+   "section": "Quivers",
+   "status": "random",
+   "league": "Conquerors of Wraeclast",
+   "bases": [
+    "Volant Quiver"
+   ]
+  },
+  "Grip of Kulemak": {
+   "section": "Rings",
+   "status": "random",
+   "league": "Rise of the Abyssal",
+   "bases": [
+    "Abyssal Signet"
+   ]
+  },
+  "Blackflame": {
+   "section": "Rings",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Amethyst Ring"
+   ]
+  },
+  "Ming's Heart": {
+   "section": "Rings",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Amethyst Ring"
+   ]
+  },
+  "Original Sin": {
+   "section": "Rings",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Amethyst Ring"
+   ]
+  },
+  "Veilpiercer": {
+   "section": "Rings",
+   "status": "random",
+   "league": "Runes of Aldur",
+   "bases": [
+    "Amethyst Ring"
+   ]
+  },
+  "Death Rush": {
+   "section": "Rings",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Emerald Ring"
+   ]
+  },
+  "Thief's Torment": {
+   "section": "Rings",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Emerald Ring"
+   ]
+  },
+  "Vigilant View": {
+   "section": "Rings",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Emerald Ring"
+   ]
+  },
+  "Andvarius": {
+   "section": "Rings",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Gold Ring"
+   ]
+  },
+  "Perandus Seal": {
+   "section": "Rings",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Gold Ring"
+   ]
+  },
+  "Ventor's Gamble": {
+   "section": "Rings",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Gold Ring"
+   ]
+  },
+  "Blackheart": {
+   "section": "Rings",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Iron Ring"
+   ]
+  },
+  "Icefang Orbit": {
+   "section": "Rings",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Iron Ring"
+   ]
+  },
+  "Prized Pain": {
+   "section": "Rings",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Iron Ring"
+   ]
+  },
+  "Venopuncture": {
+   "section": "Rings",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Iron Ring"
+   ]
+  },
+  "Doedre's Damning": {
+   "section": "Rings",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Lazuli Ring"
+   ]
+  },
+  "Glowswarm": {
+   "section": "Rings",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Lazuli Ring"
+   ]
+  },
+  "Seed of Cataclysm": {
+   "section": "Rings",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Lazuli Ring"
+   ]
+  },
+  "Evergrasping Ring": {
+   "section": "Rings",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Pearl Ring"
+   ]
+  },
+  "Heartbound Loop": {
+   "section": "Rings",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Pearl Ring"
+   ]
+  },
+  "Snakepit": {
+   "section": "Rings",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Pearl Ring"
+   ]
+  },
+  "Gifts from Above": {
+   "section": "Rings",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Prismatic Ring"
+   ]
+  },
+  "The Taming": {
+   "section": "Rings",
+   "status": "random",
+   "league": "Runes of Aldur",
+   "bases": [
+    "Prismatic Ring"
+   ]
+  },
+  "Eshtera's Path": {
+   "section": "Rings",
+   "status": "boss",
+   "league": null,
+   "bases": [
+    "Ring"
+   ]
+  },
+  "Kalandra's Touch": {
+   "section": "Rings",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Ring"
+   ]
+  },
+  "Safrin's Resolve": {
+   "section": "Rings",
+   "status": "boss",
+   "league": null,
+   "bases": [
+    "Ring"
+   ]
+  },
+  "Zaida's Longevity": {
+   "section": "Rings",
+   "status": "boss",
+   "league": null,
+   "bases": [
+    "Ring"
+   ]
+  },
+  "Blistering Bond": {
+   "section": "Rings",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Ruby Ring"
+   ]
+  },
+  "Cracklecreep": {
+   "section": "Rings",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Ruby Ring"
+   ]
+  },
+  "Dream Fragments": {
+   "section": "Rings",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Sapphire Ring"
+   ]
+  },
+  "Polcirkeln": {
+   "section": "Rings",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Sapphire Ring"
+   ]
+  },
+  "Whisper of the Brotherhood": {
+   "section": "Rings",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Sapphire Ring"
+   ]
+  },
+  "Call of the Brotherhood": {
+   "section": "Rings",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Topaz Ring"
+   ]
+  },
+  "Levinstone": {
+   "section": "Rings",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Topaz Ring"
+   ]
+  },
+  "The Burrower": {
+   "section": "Rings",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Topaz Ring"
+   ]
+  },
+  "Berek's Grip": {
+   "section": "Rings",
+   "status": "random",
+   "league": "Runes of Aldur",
+   "bases": [
+    "Two-Stone Ring"
+   ]
+  },
+  "Berek's Pass": {
+   "section": "Rings",
+   "status": "random",
+   "league": "Runes of Aldur",
+   "bases": [
+    "Two-Stone Ring"
+   ]
+  },
+  "Berek's Respite": {
+   "section": "Rings",
+   "status": "random",
+   "league": "Runes of Aldur",
+   "bases": [
+    "Two-Stone Ring"
+   ]
+  },
+  "Bursting Decay": {
+   "section": "Rings",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Unset Ring"
+   ]
+  },
+  "The Sands of Time": {
+   "section": "Sceptres",
+   "status": "random",
+   "league": "Conquerors of Wraeclast",
+   "bases": [
+    "Chronal Sceptre"
+   ]
+  },
+  "Death's Hand": {
+   "section": "Sceptres",
+   "status": "random",
+   "league": "Conquerors of Wraeclast",
+   "bases": [
+    "Clasped Sceptre"
+   ]
+  },
+  "Font of Power": {
+   "section": "Sceptres",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Omen Sceptre"
+   ]
+  },
+  "Hand of Weeping Black": {
+   "section": "Sceptres",
+   "status": "random",
+   "league": "Conquerors of Wraeclast",
+   "bases": [
+    "Rattling Sceptre"
+   ]
+  },
+  "The Dark Defiler": {
+   "section": "Sceptres",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Rattling Sceptre"
+   ]
+  },
+  "Guiding Palm": {
+   "section": "Sceptres",
+   "status": "removed",
+   "league": null,
+   "bases": [
+    "Shrine Sceptre"
+   ]
+  },
+  "Guiding Palm of the Eye": {
+   "section": "Sceptres",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Shrine Sceptre"
+   ]
+  },
+  "Guiding Palm of the Heart": {
+   "section": "Sceptres",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Shrine Sceptre"
+   ]
+  },
+  "Guiding Palm of the Mind": {
+   "section": "Sceptres",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Shrine Sceptre"
+   ]
+  },
+  "Palm of the Dreamer": {
+   "section": "Sceptres",
+   "status": "special-base",
+   "league": null,
+   "bases": [
+    "Shrine Sceptre"
+   ]
+  },
+  "Sacred Flame": {
+   "section": "Sceptres",
+   "status": "boss",
+   "league": null,
+   "bases": [
+    "Shrine Sceptre"
+   ]
+  },
+  "Sylvan's Effigy": {
+   "section": "Sceptres",
+   "status": "random",
+   "league": "Runes of Aldur",
+   "bases": [
+    "Stoic Sceptre"
+   ]
+  },
+  "Saitha's Spear": {
+   "section": "Spears",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Barbed Spear"
+   ]
+  },
+  "Tangletongue": {
+   "section": "Spears",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Forked Spear"
+   ]
+  },
+  "The Ordained": {
+   "section": "Spears",
+   "status": "random",
+   "league": "Runes of Aldur",
+   "bases": [
+    "Grand Spear"
+   ]
+  },
+  "Splinter of Lorrata": {
+   "section": "Spears",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Hardwood Spear"
+   ]
+  },
+  "Spire of Ire": {
+   "section": "Spears",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Helix Spear"
+   ]
+  },
+  "Chainsting": {
+   "section": "Spears",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Hunting Spear"
+   ]
+  },
+  "Tyranny's Grip": {
+   "section": "Spears",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Ironhead Spear"
+   ]
+  },
+  "Atziri's Contempt": {
+   "section": "Spears",
+   "status": "boss",
+   "league": null,
+   "bases": [
+    "Pronged Spear"
+   ]
+  },
+  "Riptide": {
+   "section": "Spears",
+   "status": "random",
+   "league": "Conquerors of Wraeclast",
+   "bases": [
+    "Seaglass Spear"
+   ]
+  },
+  "Daevata's Wind": {
+   "section": "Spears",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "War Spear"
+   ]
+  },
+  "Skysliver": {
+   "section": "Spears",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Winged Spear"
+   ]
+  },
+  "Dusk Vigil": {
+   "section": "Staves",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Ashen Staff"
+   ]
+  },
+  "Sire of Shards": {
+   "section": "Staves",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Chiming Staff"
+   ]
+  },
+  "The Burden of Shadows": {
+   "section": "Staves",
+   "status": "boss",
+   "league": null,
+   "bases": [
+    "Chiming Staff"
+   ]
+  },
+  "Ervig's Cane": {
+   "section": "Staves",
+   "status": "random",
+   "league": "Conquerors of Wraeclast",
+   "bases": [
+    "Druidic Staff"
+   ]
+  },
+  "Taryn's Shiver": {
+   "section": "Staves",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Gelid Staff"
+   ]
+  },
+  "The Raven's Flock": {
+   "section": "Staves",
+   "status": "special-base",
+   "league": null,
+   "bases": [
+    "Perching Staff"
+   ]
+  },
+  "The Whispering Ice": {
+   "section": "Staves",
+   "status": "special-base",
+   "league": null,
+   "bases": [
+    "Permafrost Staff"
+   ]
+  },
+  "The Searing Touch": {
+   "section": "Staves",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Pyrophyte Staff"
+   ]
+  },
+  "The Unborn Lich": {
+   "section": "Staves",
+   "status": "random",
+   "league": "Rise of the Abyssal",
+   "bases": [
+    "Ravenous Staff"
+   ]
+  },
+  "Atziri's Rule": {
+   "section": "Staves",
+   "status": "boss",
+   "league": null,
+   "bases": [
+    "Reflecting Staff"
+   ]
+  },
+  "Screamcatcher": {
+   "section": "Staves",
+   "status": "random",
+   "league": "Conquerors of Wraeclast",
+   "bases": [
+    "Roaring Staff"
+   ]
+  },
+  "The Watcher in the Dark": {
+   "section": "Staves",
+   "status": "special-base",
+   "league": null,
+   "bases": [
+    "Rotwood Oar"
+   ]
+  },
+  "Earthbound": {
+   "section": "Staves",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Voltaic Staff"
+   ]
+  },
+  "Fury of the King": {
+   "section": "Talismans",
+   "status": "random",
+   "league": "Fate of the Vaal",
+   "bases": [
+    "Ashbark Talisman"
+   ]
+  },
+  "Amor Mandragora": {
+   "section": "Talismans",
+   "status": "random",
+   "league": "Fate of the Vaal",
+   "bases": [
+    "Changeling Talisman"
+   ]
+  },
+  "Hysseg's Claw": {
+   "section": "Talismans",
+   "status": "random",
+   "league": "Fate of the Vaal",
+   "bases": [
+    "Familial Talisman"
+   ]
+  },
+  "Surge of the Tide": {
+   "section": "Talismans",
+   "status": "random",
+   "league": "Runes of Aldur",
+   "bases": [
+    "Lumbering Talisman"
+   ]
+  },
+  "Spiteful Floret": {
+   "section": "Talismans",
+   "status": "random",
+   "league": "Runes of Aldur",
+   "bases": [
+    "Nettle Talisman"
+   ]
+  },
+  "The Flesh Poppet": {
+   "section": "Talismans",
+   "status": "random",
+   "league": "Fate of the Vaal",
+   "bases": [
+    "Vicious Talisman"
+   ]
+  },
+  "Feathered Fortress": {
+   "section": "Targes",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Crescent Targe"
+   ]
+  },
+  "Arvil's Wheel": {
+   "section": "Targes",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Hardwood Targe"
+   ]
+  },
+  "Merit of Service": {
+   "section": "Targes",
+   "status": "removed",
+   "league": null,
+   "bases": [
+    "Pelage Targe"
+   ]
+  },
+  "Eyes of the Runefather": {
+   "section": "Targes",
+   "status": "special-base",
+   "league": null,
+   "bases": [
+    "Venerable Defender"
+   ]
+  },
+  "Window to Paradise": {
+   "section": "Tower Shields",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Barricade Tower Shield"
+   ]
+  },
+  "Chernobog's Pillar": {
+   "section": "Tower Shields",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Blacksteel Tower Shield"
+   ]
+  },
+  "Doomgate": {
+   "section": "Tower Shields",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Braced Tower Shield"
+   ]
+  },
+  "Svalinn": {
+   "section": "Tower Shields",
+   "status": "boss",
+   "league": null,
+   "bases": [
+    "Crucible Tower Shield"
+   ]
+  },
+  "The Wailing Wall": {
+   "section": "Tower Shields",
+   "status": "removed",
+   "league": null,
+   "bases": [
+    "Effigial Tower Shield"
+   ]
+  },
+  "Nightfall": {
+   "section": "Tower Shields",
+   "status": "special-base",
+   "league": null,
+   "bases": [
+    "Glacial Fortress"
+   ]
+  },
+  "Redblade Banner": {
+   "section": "Tower Shields",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Heraldric Tower Shield"
+   ]
+  },
+  "Wulfsbane": {
+   "section": "Tower Shields",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Painted Tower Shield"
+   ]
+  },
+  "Lycosidae": {
+   "section": "Tower Shields",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Rampart Tower Shield"
+   ]
+  },
+  "Dionadair": {
+   "section": "Tower Shields",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Splintered Tower Shield"
+   ]
+  },
+  "The Surrender": {
+   "section": "Tower Shields",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Vaal Tower Shield"
+   ]
+  },
+  "Twisted Empyrean": {
+   "section": "Two Hand Maces",
+   "status": "special-base",
+   "league": null,
+   "bases": [
+    "Aberrant Sledge"
+   ]
+  },
+  "Quecholli": {
+   "section": "Two Hand Maces",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Crumbling Maul"
+   ]
+  },
+  "The Empty Roar": {
+   "section": "Two Hand Maces",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Cultist Greathammer"
+   ]
+  },
+  "Hoghunt": {
+   "section": "Two Hand Maces",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Felled Greatclub"
+   ]
+  },
+  "Trephina": {
+   "section": "Two Hand Maces",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Forge Maul"
+   ]
+  },
+  "The Hammer of Faith": {
+   "section": "Two Hand Maces",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Giant Maul"
+   ]
+  },
+  "Chober Chaber": {
+   "section": "Two Hand Maces",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Leaden Greathammer"
+   ]
+  },
+  "Hrimnor's Hymn": {
+   "section": "Two Hand Maces",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Oak Greathammer"
+   ]
+  },
+  "Tidebreaker": {
+   "section": "Two Hand Maces",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Pointed Maul"
+   ]
+  },
+  "Brain Rattler": {
+   "section": "Two Hand Maces",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Studded Greatclub"
+   ]
+  },
+  "Shyaba": {
+   "section": "Two Hand Maces",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Temple Maul"
+   ]
+  },
+  "Marohi Erqi": {
+   "section": "Two Hand Maces",
+   "status": "random",
+   "league": "Rise of the Abyssal",
+   "bases": [
+    "Totemic Greatclub"
+   ]
+  },
+  "Edge of Confluence": {
+   "section": "Two Hand Swords",
+   "status": "random",
+   "league": "Conquerors of Wraeclast",
+   "bases": [
+    "Arced Blade"
+   ]
+  },
+  "Hiltless": {
+   "section": "Two Hand Swords",
+   "status": "random",
+   "league": "Conquerors of Wraeclast",
+   "bases": [
+    "Arced Blade"
+   ]
+  },
+  "Shiversting": {
+   "section": "Two Hand Swords",
+   "status": "random",
+   "league": "Conquerors of Wraeclast",
+   "bases": [
+    "Bastard Sword"
+   ]
+  },
+  "Sable Edge": {
+   "section": "Two Hand Swords",
+   "status": "special-base",
+   "league": null,
+   "bases": [
+    "Covetous Blade"
+   ]
+  },
+  "Makoto": {
+   "section": "Two Hand Swords",
+   "status": "special-base",
+   "league": null,
+   "bases": [
+    "Cursed Blade"
+   ]
+  },
+  "Oro's Sacrifice": {
+   "section": "Two Hand Swords",
+   "status": "random",
+   "league": "Conquerors of Wraeclast",
+   "bases": [
+    "Twilight Longsword"
+   ]
+  },
+  "Agnar": {
+   "section": "Two Hand Swords",
+   "status": "random",
+   "league": "Conquerors of Wraeclast",
+   "bases": [
+    "Vampiric Longsword"
+   ]
+  },
+  "Cursecarver": {
+   "section": "Wands",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Acrid Wand"
+   ]
+  },
+  "Lifesprig": {
+   "section": "Wands",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Attuned Wand"
+   ]
+  },
+  "Sanguine Diviner": {
+   "section": "Wands",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Bone Wand"
+   ]
+  },
+  "Shattered Moon": {
+   "section": "Wands",
+   "status": "random",
+   "league": "Conquerors of Wraeclast",
+   "bases": [
+    "Frigid Wand"
+   ]
+  },
+  "Grasp of Undeath": {
+   "section": "Wands",
+   "status": "random",
+   "league": "Conquerors of Wraeclast",
+   "bases": [
+    "Galvanic Wand"
+   ]
+  },
+  "Runeseeker's Call": {
+   "section": "Wands",
+   "status": "special-base",
+   "league": null,
+   "bases": [
+    "Runic Fork"
+   ]
+  },
+  "Ashcaller": {
+   "section": "Wands",
+   "status": "random",
+   "league": "Conquerors of Wraeclast",
+   "bases": [
+    "Searing Wand"
+   ]
+  },
+  "Adonia's Ego": {
+   "section": "Wands",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Siphoning Wand"
+   ]
+  },
+  "Liminal Coil": {
+   "section": "Wands",
+   "status": "special-base",
+   "league": null,
+   "bases": [
+    "Twisted Wand"
+   ]
+  },
+  "Enezun's Charge": {
+   "section": "Wands",
+   "status": "random",
+   "league": null,
+   "bases": [
+    "Volatile Wand"
+   ]
+  },
+  "The Wicked Quill": {
+   "section": "Wands",
+   "status": "random",
+   "league": "Dawn of the Hunt",
+   "bases": [
+    "Withered Wand"
+   ]
+  }
+ }
+}

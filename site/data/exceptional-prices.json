@@ -1,0 +1,10 @@
+{
+  "note": "poe.ninja has no exceptional-base prices. These are the only quotes found: a patch 0.3.0 guide, over a year old, so treat them as placeholders and replace them. Divines, for a sellable base (extra socket, item level 81+).",
+  "source": "https://vortexgaming.io/en/postdetail/539552",
+  "patch": "0.3.0",
+  "prices": {
+    "gloves": { "dex": 5, "dex/int": 16 },
+    "boots": { "dex": 2, "dex/int": 7 },
+    "helmet": { "int": 8 }
+  }
+}

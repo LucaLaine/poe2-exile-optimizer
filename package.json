@@ -1,0 +1,13 @@
+{
+  "name": "poe2-exile-optimizer",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "fetch": "node scripts/fetch-prices.mjs",
+    "pool": "node scripts/build-pool.mjs",
+    "test": "node --test",
+    "report": "node scripts/report.mjs",
+    "serve": "node scripts/serve.mjs"
+  }
+}

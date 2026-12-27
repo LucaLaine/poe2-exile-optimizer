@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PoE2 Rogue Exile Optimizer</title>
+<meta name="description" content="Which Legendary Duels and Well-equipped Opponents options pay best for Rogue Exile farming in Path of Exile 2, from live poe.ninja prices.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M8 1l6 7-6 7-6-7z' fill='%23c8733a'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap top">
+  <h1>Rogue Exile Optimizer</h1>
+  <p id="stamp" class="muted">Loading prices…</p>
+</header>
+<main class="wrap" id="main" hidden>
+  <section class="verdict" aria-live="polite">
+    <div class="picks">
+      <div><span class="node">Legendary Duels</span><strong id="pickGear"></strong></div>
+      <div><span class="node">Well-equipped Opponents</span><strong id="pickAttr"></strong></div>
+    </div>
+    <ul id="why"></ul>
+  </section>
+
+  <section>
+    <div class="head">
+      <h2>All nine setups</h2>
+      <div class="seg" role="group" aria-label="Income measure">
+        <button data-metric="ev">Average</button><button data-metric="steadyEv">Steady</button>
+      </div>
+    </div>
+    <p class="muted" id="metricNote"></p>
+    <div class="scroll"><table class="grid" id="grid"></table></div>
+  </section>
+
+  <section>
+    <h2 id="driversTitle"></h2>
+    <p class="muted" id="driversNote"></p>
+    <div id="bars" class="bars"></div>
+    <details><summary>Every unique in this setup</summary><div class="scroll"><table class="list" id="allRows"></table></div></details>
+  </section>
+
+  <section>
+    <div class="head"><h2>Exceptional bases</h2>
+      <div class="actions"><button id="excClear">Clear all</button><button id="excReset">Restore old quotes</button></div></div>
+    <p>These decide the alignment. poe.ninja does not price them, so the filled-in cells are quotes from a patch 0.3.0 guide and the empty ones count as zero. That guide has no Strength quotes at all, so Strength is underrated until you add some. Enter what a good base sells for now, in divines. Each arrow opens a trade search for that cell.</p>
+    <p id="breakEven" class="callout"></p>
+    <div class="scroll"><table class="grid exc" id="exc"></table></div>
+  </section>
+
+  <section>
+    <h2>Atlas passives to take</h2>
+    <table class="list nodes"><tbody>
+      <tr><th scope="row">Fellow Outcasts</th><td>300% increased chance of Rogue Exiles</td></tr>
+      <tr><th scope="row">Dressed in Fineries</th><td>20% increased chance of equipped uniques, 15% rarity, items have maximum sockets</td></tr>
+      <tr><th scope="row">Legendary Duels</th><td>200% increased chance of unique <b data-gear></b></td></tr>
+      <tr><th scope="row">Well-equipped Opponents</th><td>100% increased chance of items requiring <b data-attr></b>, 20% rarity on those exiles</td></tr>
+      <tr><th scope="row">Uncommon Alliances</th><td>10% chance of pairs, 5% chance to flee and come back with upgraded equipment</td></tr>
+      <tr><th scope="row">Famous Locals</th><td>100% increased chance of exceptional items; more exiles, and 15% chance of pairs, in City maps</td></tr>
+      <tr><th scope="row">Environment of the Exceptional</th><td>Lets weapons and armour be found as exceptional items in maps</td></tr>
+      <tr><th scope="row">Forest Adept</th><td>100% increased chance of Rogue Exiles in Forest maps, 10% chance of a Hunting Ground (2 extra exiles)</td></tr>
+    </tbody></table>
+  </section>
+
+  <section>
+    <h2>Assumptions</h2>
+    <p id="robust"></p>
+    <form id="opts" class="opts"></form>
+    <button id="optsReset">Reset assumptions</button>
+  </section>
+
+  <section>
+    <h2>Unique rarity</h2>
+    <p>Uniques fall into four classes: common, uncommon, rare and mythic. There is no official list. <span id="tierCount"></span> The rest use their number of listings on poe.ninja as a stand-in.</p>
+    <details><summary>Add reported tiers</summary>
+      <p>The community <a href="https://www.poe2wiki.net/wiki/Guide:Analysis_of_unique_item_tiers">unique tier analysis on the PoE2 wiki</a> covers far more items, but the wiki blocks automated reading. Open it, copy its tables and paste them here. Any line holding a unique's name and T0–T5, or a class name, is read.</p>
+      <textarea id="tierText" rows="6" aria-label="Pasted tier table" placeholder="Headhunter  T0"></textarea>
+      <div class="actions"><button id="tierAdd">Read tiers</button><button id="tierClear">Remove mine</button><span id="tierMsg" class="muted" role="status"></span></div>
+    </details>
+  </section>
+
+  <section class="method">
+    <h2>How it works</h2>
+    <p>A Rogue Exile drops everything it wears. For each worn slot the model takes the chance of a unique, applies the atlas bonuses, then splits that chance over every unique that fits the slot by rarity. Multiplying by price gives divines per exile.</p>
+    <p>The base chance for an exile to wear a unique is not published. It scales every setup equally, so it changes the size of the numbers but not which gear type wins on uniques.</p>
+    <p>Left out: boss-only uniques, reforged variants, corrupted items, roll quality, currency drops and the time a map takes. The rarity bonuses are left out too, because how they affect worn items is unknown.</p>
+    <p class="muted">Sources: prices from <a href="https://poe.ninja/poe2/economy">poe.ninja</a>; drop pool from <a href="https://exiledb.com/tools/chance">ExileDB</a>; passive text from <a href="https://poe2db.tw/us/Rogue_Exile">PoE2DB</a> and <a href="https://repoe-fork.github.io/poe2/">RePoE</a>; mythic uniques from <a href="https://www.poe-vault.com/poe2/news/mythic-uniques-finally-get-a-drop-rate-buff-in-poe-2">PoE Vault</a> and <a href="https://maxroll.gg/poe2/meta/best-unique-items-to-chance">Maxroll</a>. Fan-made; not affiliated with Grinding Gear Games.</p>
+  </section>
+</main>
+<div id="tip" role="tooltip" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

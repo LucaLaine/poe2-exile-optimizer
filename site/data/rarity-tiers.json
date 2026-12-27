@@ -1,0 +1,25 @@
+{
+  "note": "Reported unique rarity classes. GGG names four (common, uncommon, rare, mythic) but publishes no item list or weights. Only items a readable source names are here; every other unique falls back to poe.ninja supply. Add your own on the page or in this file.",
+  "sources": {
+    "poe-vault": "https://www.poe-vault.com/poe2/news/mythic-uniques-finally-get-a-drop-rate-buff-in-poe-2",
+    "maxroll": "https://maxroll.gg/poe2/meta/best-unique-items-to-chance"
+  },
+  "items": {
+    "Mageblood": "mythic",
+    "Headhunter": "mythic",
+    "Astramentis": "mythic",
+    "Mjölner": "mythic",
+    "Lioneye's Glare": "mythic",
+    "The Last Lament": "mythic",
+    "Cadiro's Gambit": "mythic"
+  },
+  "why": {
+    "Mageblood": "maxroll: 'exceedingly rare'",
+    "Headhunter": "poe-vault names it a mythic; maxroll: tier 0 or 1",
+    "Astramentis": "poe-vault names it a mythic; maxroll: 'surely Tier 0'",
+    "Mjölner": "poe-vault names it a mythic (0.2.1)",
+    "Lioneye's Glare": "poe-vault, new mythics of 0.2.1",
+    "The Last Lament": "poe-vault, new mythics of 0.2.1",
+    "Cadiro's Gambit": "poe-vault, new mythics of 0.2.1"
+  }
+}
