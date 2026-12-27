@@ -3,7 +3,7 @@ import { writeFile } from 'node:fs/promises';
 
 const API = 'https://poe.ninja/poe2/api';
 const TYPES = ['UniqueWeapons', 'UniqueArmours', 'UniqueAccessories'];
-const OUT = new URL('../site/site/data/prices.json', import.meta.url);
+const OUT = new URL('../site/data/prices.json', import.meta.url);
 
 async function getJson(url) {
   let last;

@@ -17,7 +17,10 @@ jobs:
       # On a push, a poe.ninja outage falls back to the committed snapshot. On a scheduled run it
       # fails the job instead, so the newer prices already on the site stay up.
       - run: npm run fetch
+        id: fetch
         continue-on-error: ${{ github.event_name == 'push' }}
+      - if: steps.fetch.outcome == 'failure'
+        run: echo "::warning::Price refresh failed; deploying the committed snapshot"
       - run: npm test
       - run: npm run report
       - uses: actions/configure-pages@v5
