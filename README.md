@@ -16,7 +16,7 @@ npm run fetch    # new poe.ninja snapshot (LEAGUE="Standard" to pick a league)
 npm run report   # recommendation in the terminal
 npm run serve    # page on http://127.0.0.1:4173
 npm test
-npm run pool     # after a game patch: refresh which uniques drop at random
+npm run pool     # after a game patch: refresh which uniques can drop anywhere
 ```
 
 ## Model
@@ -32,15 +32,19 @@ Items that require the chosen attribute count double in the share. Exceptional b
 | Input | Status |
 | --- | --- |
 | Unique prices and listings | poe.ninja, live. Listings stop at 10,000 |
-| Which uniques can drop at random | ExileDB, patch 1.0.1 |
+| Which uniques can drop anywhere | PoE2 wiki drop flags, cross-checked with RankedBoost and ExileDB. Conflicts are left out |
 | Atlas node values | Game data, patch 1.0.1 |
-| Rarity class per unique | Seven mythics named by guides. The rest are estimated from listings |
+| Rarity class per unique | 14 chase uniques from the 1.0 rite odds and guides. The rest are estimated from listings |
 | Weight of each class | Assumed. Mythic is bounded by Orb of Chance reports |
 | Base chance to wear a unique (3%) | Assumed. Does not change which gear type wins on uniques |
 | Chance of a sellable exceptional base (0.1%) | Assumed |
 | Exceptional base prices | Old 0.3.0 quotes, meant to be replaced on the page |
 
-To improve the defaults, edit `site/data/rarity-tiers.json` and `site/data/exceptional-prices.json`.
+`npm run pool` prints every change and every conflict between sources. To correct one by hand, add it to `site/data/pool-overrides.json`, for example `{ "items": { "Some Unique": { "status": "restricted", "why": "Drops from X" } } }`.
+
+The drop flags in `site/data/drop-pool.json` come from the PoE2 wiki, licensed CC BY-NC-SA 3.0.
+
+To improve the other defaults, edit `site/data/rarity-tiers.json` and `site/data/exceptional-prices.json`.
 
 GitHub pauses scheduled workflows after 60 days without repository activity; re-enable it in the Actions tab.
 

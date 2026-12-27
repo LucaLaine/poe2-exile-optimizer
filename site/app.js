@@ -45,18 +45,20 @@ function render() {
 
   // Verdict
   $('#pickGear').textContent = M.GEAR[win.gear].label;
-  $('#pickAttr').textContent = M.ATTRS[win.attr];
   document.querySelectorAll('[data-gear]').forEach((e) => (e.textContent = M.GEAR[win.gear].label.toLowerCase()));
-  document.querySelectorAll('[data-attr]').forEach((e) => (e.textContent = M.ATTRS[win.attr]));
   const gears = Object.keys(M.GEAR).filter((g) => g !== win.gear).map((g) => at(g, win.attr)).sort((a, b) => b[metric] - a[metric]);
   const attrs = Object.keys(M.ATTRS).filter((a) => a !== win.attr).map((a) => at(win.gear, a)).sort((a, b) => b[metric] - a[metric]);
   const pct = (a, b) => `${Math.round((a / b - 1) * 100)}%`;
   const attrGap = win[metric] / attrs[0][metric] - 1;
+  // Within 2% the model cannot separate them, so name every tied option.
+  const tied = [win, ...attrs.filter((c) => win[metric] / c[metric] - 1 < 0.02)].map((c) => M.ATTRS[c.attr]);
+  $('#pickAttr').textContent = tied.length === 3 ? 'Any' : tied.join(' or ');
+  document.querySelectorAll('[data-attr]').forEach((e) => (e.textContent = tied.join(' or ')));
   const sim = M.simulate(win, { ...opts, exiles: 100 });
   const top = win.rows.slice(0, 2);
   $('#why').replaceChildren(
     el('li', { textContent: `Gear: ${M.GEAR[win.gear].label.toLowerCase()} earns ${pct(win[metric], gears[0][metric])} more than ${M.GEAR[gears[0].gear].label.toLowerCase()} and ${pct(win[metric], gears[1][metric])} more than ${M.GEAR[gears[1].gear].label.toLowerCase()}.` }),
-    el('li', { textContent: `Alignment: ${attrGap < 0.05 ? 'close to a toss-up. ' : ''}${M.ATTRS[win.attr]} is ${attrGap < 0.01 ? 'under 1%' : pct(win[metric], attrs[0][metric])} ahead of ${M.ATTRS[attrs[0].attr]}, and exceptional base prices can flip it.` }),
+    el('li', { textContent: `Alignment: ${tied.length > 1 ? 'a tie. ' : attrGap < 0.05 ? 'close to a toss-up. ' : ''}${M.ATTRS[win.attr]} is ${attrGap < 0.01 ? 'under 1%' : pct(win[metric], attrs[0][metric])} ahead of ${M.ATTRS[attrs[0].attr]}, and exceptional base prices can flip it.` }),
     el('li', { textContent: `${top[0].name} and ${top[1].name} make up ${Math.round((top[0].ev + top[1].ev) / win.ev * 100)}% of the average. Without a lucky drop, expect about ${num(sim.median)} div per 100 exiles rather than ${num(per100(win.ev))}.` }),
   );
 
@@ -101,6 +103,13 @@ function render() {
       R(r.trusted ? num(r.div) : `${num(r.div)} (too few listings)`), R(Math.round(1 / r.rate).toLocaleString('en')), R(r.listings.toLocaleString('en') + (r.listings >= M.LISTING_CAP ? '+' : '')), el('td', { textContent: r.tier ?? 'estimated' }), R(num(per100(r.ev)))))),
   );
 
+  const out = items.filter((i) => i.status !== 'world').sort((a, b) => b.div - a.div);
+  $('#outSummary').textContent = `${out.length} uniques left out, and why`;
+  $('#outRows').replaceChildren(
+    el('thead', {}, el('tr', {}, ...['Unique', 'Price (div)', 'Where it comes from'].map((t, i) => el('th', { scope: 'col', textContent: t, className: i === 1 ? 'r' : '' })))),
+    el('tbody', {}, ...out.map((i) => el('tr', {}, el('th', { scope: 'row', textContent: i.name }), R(num(i.div)), el('td', { textContent: i.why })))),
+  );
+
   // Alignment break-even, on the average measure
   const evWin = M.best(all.filter((c) => c.gear === win.gear), 'ev').attr;
   const flips = Object.keys(M.ATTRS).filter((a) => a !== evWin).map((a) => [a, M.breakEven(items, exc, opts, win.gear, evWin, a)]);
@@ -114,7 +123,7 @@ function render() {
     (opts.beltsAreJewellery ? `If belts did not count as jewellery, the pick would be ${M.GEAR[noBelts.gear].label.toLowerCase()}.` : `If belts did count as jewellery, the pick would be ${M.GEAR[noBelts.gear].label.toLowerCase()}.`);
 
   const reported = items.filter((i) => i.tier).length, mine = Object.keys(myTiers).length;
-  $('#tierCount').textContent = `${reported} of ${items.length} uniques use a reported class${mine ? `, including ${mine} you added` : ''}.`;
+  $('#tierCount').textContent = `${reported} uniques use a reported class${mine ? `, including ${mine} you added` : ''}.`;
 }
 
 function showTip(text, x, y) {
@@ -147,7 +156,6 @@ const FIELDS = [
   ['mythicWeight', { '': '25 (default)', 10: '10', 113: '113' }, 'Mythic weight, where common is 1,000', 'Orb of Chance reports range from about 10 to 113.'],
   ['poolMode', { slot: 'Each slot rolls its own unique', global: 'All slots share one pool' }, 'How uniques are picked', ''],
   ['beltsAreJewellery', 'bool', 'Belts count as jewellery', ''],
-  ['includeSpecial', 'bool', 'Include uniques on special bases, such as Runeseeker\'s Call', ''],
   ['dressed', 'bool', 'Dressed in Fineries taken', ''],
   ['famous', 'bool', 'Famous Locals taken', ''],
 ];

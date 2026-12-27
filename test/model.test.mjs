@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import * as M from '../site/model.js';
+import { classify } from '../scripts/build-pool.mjs';
 import { normalise } from '../scripts/fetch-prices.mjs';
 
 // Prices are a frozen snapshot: CI refreshes the live file first, and a new league must not break the build.
@@ -12,10 +13,12 @@ const o = M.DEFAULTS;
 const near = (a, b, e = 1e-9) => assert.ok(Math.abs(a - b) <= e * Math.max(1, Math.abs(b)), `${a} != ${b}`);
 const sum = (rows, f) => rows.filter(f).reduce((a, r) => a + r.rate, 0);
 
-test('boss-only and crafted-base items are never worn', () => {
+test('boss, league, quest and crafted uniques are never worn', () => {
   const names = new Set(M.weigh(items, o).map((i) => i.name));
-  for (const n of ['Temporalis', 'Morior Invictus', 'Ingenuity']) assert.ok(!names.has(n), n);
-  assert.ok(names.has('Headhunter') && names.has('Mageblood'));
+  const no = ['Temporalis', 'Morior Invictus', 'Ingenuity', 'The Gnashing Sash', 'Bursting Decay', 'Death Articulated', 'The Taming',
+    'The Fallen Formation', 'The Sands of Time', "Hinekora's Will", 'Makoto', "Runeseeker's Call", "The Master's Reach", 'Grip of Kulemak', "Serle's Grit"];
+  for (const n of no) assert.ok(!names.has(n), n);
+  for (const n of ['Headhunter', 'Mageblood', "Kalandra's Touch", 'The Vertex', "Berek's Grip"]) assert.ok(names.has(n), n);
   assert.ok(!items.some((i) => /^Rune(forged|mastered) /.test(i.base)));
   assert.equal(new Set(items.map((i) => i.name)).size, items.length);
 });
@@ -81,4 +84,17 @@ test('pasted tier tables are understood', () => {
 test('poe.ninja markup is cleaned', () => {
   const n = normalise({ category: '[TowerShield|Tower Shield]', requirementModifiers: [{ text: 'Level: 65' }, { text: '[Strength|Str]: (68-114)' }], sparkLine: {} }, 'UniqueArmours');
   assert.equal(n.slot, 'offhand'); assert.deepEqual(n.attrs, ['str']);
+});
+
+test('a unique needs positive evidence, and any contradiction keeps it out', () => {
+  const s = (x) => classify(x).status;
+  assert.equal(s({ wiki: {}, label: 'World drop No set boss or area' }), 'world');
+  assert.equal(s({ wiki: {}, label: 'Not yet documented No Patch 1.0 source' }), 'world');
+  assert.equal(s({ wiki: { restricted: true, drop: 'Drops from X.' }, label: 'World drop' }), 'restricted');
+  assert.equal(s({ wiki: {}, label: 'Boss: Kosis Drops only here' }), 'restricted');
+  assert.equal(s({ wiki: {}, label: 'World drop', flag: 'boss' }), 'restricted');
+  assert.equal(s({ wiki: {}, label: 'Hidden altar Not a drop: a hidden altar gives it' }), 'crafted');
+  assert.equal(s({ label: 'World drop' }), 'unknown');
+  assert.equal(s({}), 'unknown');
+  assert.equal(s({ wiki: {}, label: 'World drop', override: { status: 'restricted', why: 'x' } }), 'restricted');
 });

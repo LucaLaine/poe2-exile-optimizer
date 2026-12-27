@@ -38,6 +38,9 @@
     <p class="muted" id="driversNote"></p>
     <div id="bars" class="bars"></div>
     <details><summary>Every unique in this setup</summary><div class="scroll"><table class="list" id="allRows"></table></div></details>
+    <details><summary id="outSummary"></summary>
+      <p class="muted">Exiles only wear uniques that can drop anywhere. Boss drops, league rewards and crafted uniques are excluded.</p>
+      <div class="scroll"><table class="list" id="outRows"></table></div></details>
   </section>
 
   <section>
@@ -83,8 +86,8 @@
     <h2>How it works</h2>
     <p>A Rogue Exile drops everything it wears. For each worn slot the model takes the chance of a unique, applies the atlas bonuses, then splits that chance over every unique that fits the slot by rarity. Multiplying by price gives divines per exile.</p>
     <p>The base chance for an exile to wear a unique is not published. It scales every setup equally, so it changes the size of the numbers but not which gear type wins on uniques.</p>
-    <p>Left out: boss-only uniques, reforged variants, corrupted items, roll quality, currency drops and the time a map takes. The rarity bonuses are left out too, because how they affect worn items is unknown.</p>
-    <p class="muted">Sources: prices from <a href="https://poe.ninja/poe2/economy">poe.ninja</a>; drop pool from <a href="https://exiledb.com/tools/chance">ExileDB</a>; passive text from <a href="https://poe2db.tw/us/Rogue_Exile">PoE2DB</a> and <a href="https://repoe-fork.github.io/poe2/">RePoE</a>; mythic uniques from <a href="https://www.poe-vault.com/poe2/news/mythic-uniques-finally-get-a-drop-rate-buff-in-poe-2">PoE Vault</a> and <a href="https://maxroll.gg/poe2/meta/best-unique-items-to-chance">Maxroll</a>. Fan-made; not affiliated with Grinding Gear Games.</p>
+    <p>Left out: uniques that cannot drop anywhere, reforged variants, corrupted items, roll quality, currency drops and the time a map takes. The rarity bonuses are left out too, because how they affect worn items is unknown.</p>
+    <p class="muted">Sources: prices from <a href="https://poe.ninja/poe2/economy">poe.ninja</a>; drop pool from the <a href="https://www.poe2wiki.net/wiki/Drop-restricted_item">PoE2 wiki</a> (CC BY-NC-SA 3.0, through <a href="https://github.com/guybnd/woke-poe-trade">woke-poe-trade</a>), checked against <a href="https://rankedboost.com/path-of-exile-2/uniques/">RankedBoost</a> and <a href="https://exiledb.com/tools/chance">ExileDB</a>; passive text from <a href="https://poe2db.tw/us/Rogue_Exile">PoE2DB</a> and <a href="https://repoe-fork.github.io/poe2/">RePoE</a>; chase unique rarity from <a href="https://exiledata.com/ritual/rites">ExileData</a>, <a href="https://www.poe-vault.com/poe2/news/mythic-uniques-finally-get-a-drop-rate-buff-in-poe-2">PoE Vault</a> and <a href="https://maxroll.gg/poe2/meta/best-unique-items-to-chance">Maxroll</a>. Fan-made; not affiliated with Grinding Gear Games.</p>
   </section>
 </main>
 <div id="tip" role="tooltip" hidden></div>

@@ -25,7 +25,6 @@ export const DEFAULTS = {
   dressed: true,
   famous: true,
   beltsAreJewellery: true,
-  includeSpecial: false,     // uniques on league/special bases that can't be chanced
   poolMode: 'slot',          // 'slot': each worn slot rolls its own unique; 'global': one shared pool
   rarityMode: 'tiers',       // 'tiers' (reported class where known, supply otherwise) | 'supply'
   supplyExponent: 1,         // >1: rare items are rarer than listings suggest
@@ -39,8 +38,9 @@ export const DEFAULTS = {
 // published. Mythic is pinned by Orb of Chance reports on belts: roughly 5% of orbs give any
 // unique, and estimates for a top-tier hit run from 0.05-0.1% per orb (weight 10-20) to 6
 // Headhunters in 1,152 orbs (weight ~113). 25 sits inside that range; the page tests 10 and 113.
-// Uncommon and rare are spaced evenly (geometrically) between common and mythic.
-export const TIER_WEIGHTS = { common: 1000, uncommon: 300, rare: 85, mythic: 25 };
+// Rare is 4x mythic, the ratio between the two groups of chase uniques in the 1.0 Rite of the
+// Nameless odds. Uncommon sits evenly (geometrically) between common and rare.
+export const TIER_WEIGHTS = { common: 1000, uncommon: 300, rare: 100, mythic: 25 };
 
 /** Collapse poe.ninja lines (reforged variants, several bases) into one droppable entry per unique. */
 export function buildItems(prices, pool, tiers = {}) {
@@ -52,13 +52,13 @@ export function buildItems(prices, pool, tiers = {}) {
     // Several plain bases: trust the one the game files name, then the most listed.
     const score = (known?.bases.includes(l.base) ? 1e6 : 0) + l.listings;
     if (cur && cur.score >= score) continue;
-    byName.set(l.name, { ...l, score, status: known?.status ?? 'unknown', tier: tiers[l.name] ?? null });
+    byName.set(l.name, { ...l, score, status: known?.status ?? 'unknown', why: known?.why ?? 'Not in the drop list yet', tier: tiers[l.name] ?? null });
   }
   return [...byName.values()].map(({ score, ...i }) => i);
 }
 
 export function weigh(items, o) {
-  const pool = items.filter((i) => i.status === 'random' || (o.includeSpecial && i.status === 'special-base'));
+  const pool = items.filter((i) => i.status === 'world');
   const w = pool.map((i) => Math.pow(Math.max(1, i.listings) / LISTING_CAP, o.supplyExponent));
   if (o.rarityMode === 'tiers') {
     // Put reported tiers on the supply scale: common = the median weight of unreported items.
@@ -154,17 +154,16 @@ export function robustness(items, excPrices, opts) {
   const tally = { gear: {}, attr: {}, total: 0, cases: [] };
   const rarity = [{ rarityMode: 'supply' }, ...[10, 25, 113].map((mythicWeight) => ({ rarityMode: 'tiers', mythicWeight }))];
   for (const poolMode of ['slot', 'global'])
-    for (const r of rarity)
-      for (const includeSpecial of [false, true]) {
-        const all = evaluateAll(items, excPrices, { ...opts, ...r, poolMode, includeSpecial });
-        for (const metric of ['ev', 'steadyEv']) {
-          const b = best(all, metric);
-          tally.gear[b.gear] = (tally.gear[b.gear] ?? 0) + 1;
-          tally.attr[b.attr] = (tally.attr[b.attr] ?? 0) + 1;
-          tally.total++;
-          tally.cases.push({ poolMode, ...r, includeSpecial, metric, gear: b.gear, attr: b.attr });
-        }
+    for (const r of rarity) {
+      const all = evaluateAll(items, excPrices, { ...opts, ...r, poolMode });
+      for (const metric of ['ev', 'steadyEv']) {
+        const b = best(all, metric);
+        tally.gear[b.gear] = (tally.gear[b.gear] ?? 0) + 1;
+        tally.attr[b.attr] = (tally.attr[b.attr] ?? 0) + 1;
+        tally.total++;
+        tally.cases.push({ poolMode, ...r, metric, gear: b.gear, attr: b.attr });
       }
+    }
   return tally;
 }
 
