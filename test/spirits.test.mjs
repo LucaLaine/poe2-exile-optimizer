@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import * as S from '../site/spirits-model.js';
-import { normaliseIdols, normaliseTablet } from '../scripts/fetch-prices.mjs';
+import { normaliseExchange, normaliseTablet } from '../scripts/fetch-prices.mjs';
 
 const load = async (f) => JSON.parse(await readFile(new URL(f, import.meta.url), 'utf8'));
 const [data, snap] = await Promise.all(['../site/data/spirits.json', 'fixtures/idol-prices.json'].map(load));
@@ -145,6 +145,6 @@ test('switching the Primate back on brings its idols back', () => {
 });
 
 test('exchange lines are joined to their names', () => {
-  const got = normaliseIdols({ items: [{ id: 'a', name: 'A Idol' }], lines: [{ id: 'a', primaryValue: 0.5, volumePrimaryValue: 20, sparkline: { totalChange: -3 } }, { id: 'gone', primaryValue: 1 }, { id: 'a', primaryValue: 0 }] });
+  const got = normaliseExchange({ items: [{ id: 'a', name: 'A Idol' }], lines: [{ id: 'a', primaryValue: 0.5, volumePrimaryValue: 20, sparkline: { totalChange: -3 } }, { id: 'gone', primaryValue: 1 }, { id: 'a', primaryValue: 0 }] });
   assert.deepEqual(got, [{ name: 'A Idol', div: 0.5, trades: 40, trend: -3 }]);
 });

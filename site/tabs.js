@@ -2,7 +2,7 @@
 import { $ } from './ui.js';
 
 const SITE = 'PoE2 Farming Optimizer';
-const TABS = { exiles: 'Rogue Exiles', spirits: 'Azmeri Spirits' };
+const TABS = { exiles: 'Rogue Exiles', spirits: 'Azmeri Spirits', atlas: 'Atlas Tree' };
 const ids = Object.keys(TABS);
 
 function show(id) {
@@ -14,6 +14,7 @@ function show(id) {
   document.documentElement.dataset.tab = id;
   document.title = `${TABS[id]} · ${SITE}`;
   $('#tip').hidden = true;
+  dispatchEvent(new CustomEvent('tabshown', { detail: id })); // the atlas tab reads the other tabs' settings each time it opens
 }
 const current = () => (ids.includes(location.hash.slice(1)) ? location.hash.slice(1) : ids[0]);
 function go(id) { if (id !== current()) history.pushState(null, '', id === ids[0] ? location.pathname + location.search : `#${id}`); show(id); }

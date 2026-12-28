@@ -11,6 +11,8 @@ It combines live poe.ninja unique prices, unique rarity and exceptional base pri
 
 A second tab, [Azmeri Spirits](https://lucalaine.github.io/poe2-exile-optimizer/#spirits), works out which spirit setup earns the most from idols: Unseen Rivers type, map biome, Sacred Sap option and Bloodbound Feeder tablets.
 
+The [Atlas Tree](https://lucalaine.github.io/poe2-exile-optimizer/#atlas) tab picks the best option on all 30 multi-choice wheels of the core atlas tree, taking Rogue Exiles, Azmeri Spirits, Shrines, Essences, Strongboxes and Summoning Circles together, and says how firm each pick is.
+
 GitHub Actions refreshes the prices every three hours and redeploys the page.
 
 ## Run it
@@ -63,6 +65,26 @@ Items that require the chosen attribute count double in the share. Exceptional b
 | Ordinary spirits per map (8), share from "+1 spirit" sources (50%) | Assumed |
 
 After a patch, check `site/data/spirits.json`: export `TormentSpirits` with [pathofexile-dat](https://github.com/SnosMe/poe-dat-viewer) (columns `SpawnWeight`, `SpawnTags`, `SpawnWeights`, `DropsBaseItems` and the unnamed ones after it). If the Primate has its weight back, set `weight` to 100. The report step warns about priced idols that have no known source.
+
+## Atlas tree model
+
+The core tree has exactly 75 passives (23 white, 29 yellow, 23 red) for 75 points, so only the wheels are a choice. A mechanic is worth
+
+`min(100%, base chance × (1 + 300% own passive + 300% Chosen Path + 100% per biome, city, Cleansed or Corrupted bonus)) × value of one encounter`
+
+Exile and spirit values come from the other two models. Every input nobody publishes has a usual value and a range in `ASSUMPTIONS` (`site/atlas-model.js`). A pick is firm when it wins at least 90% of random draws from those ranges, and likely at 65%.
+
+| Input | Status |
+| --- | --- |
+| Base chance per map: exile 6%, spirit, shrine and strongbox 12%, essence 8%, circle 4% | Game table `WorldAreaLeagueChances`, row `Maps`. Only the circle column is named in the community schema; the others are matched through rows such as `MapsMoreShrines` |
+| Essence spawn weights and wheel tags | Game table `Essences` |
+| 2% effectiveness gives 1% more items, chances stop at 100%, what Citadels and Outskirts do | Game keyword texts |
+| Currency, essence, fragment and Lineage Support prices | poe.ninja, live |
+| Lineage Supports that drop anywhere | PoE2DB and note.com, only those both agree on |
+| Vaal Orb outcomes on essence monsters | A community estimate with no sample size |
+| Loot per map, pack counts, strongbox contents, circle boss loot, orb counts | Assumed and editable |
+
+After a patch, check `site/data/atlas.json` against the same tables. If one price category fails to load, the fetch keeps the committed prices for it, prints a warning, and the page says which ones are old.
 
 ## Unique drop pool
 

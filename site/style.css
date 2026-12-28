@@ -68,3 +68,10 @@ details{margin:12px 0}summary{cursor:pointer;color:var(--mark)}
 textarea{width:100%;font:14px/1.4 ui-monospace,Consolas,monospace;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:7px;padding:10px;margin-bottom:8px}
 #tip{position:fixed;z-index:9;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:7px;padding:8px 11px;font-size:13px;box-shadow:0 4px 16px rgba(0,0,0,.22);max-width:270px;white-space:pre-line}
 @media (max-width:560px){.verdict{padding:18px}.bar{grid-template-columns:112px 1fr}.nodes th{width:42%}:is(#grid,#spGrid) button{min-width:0;padding:12px 4px;font-size:16px}:is(#grid,#spGrid) th{padding:4px 2px;font-size:13px}}
+.wheel{display:grid;grid-template-columns:200px 1fr auto;gap:2px 16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.wheel h4{font-size:14px;font-weight:400;color:var(--ink2);margin:2px 0 0}.wheel .pick{font-weight:600;font-size:17px}.wheel .pick small{font-weight:400;font-size:14px;color:var(--ink2)}
+.wheel p{margin:2px 0 0;font-size:14px;grid-column:2/4}.wheel details{grid-column:2/4;margin:4px 0 0;font-size:14px}
+.tag{font-size:13px;color:var(--ink2);white-space:nowrap;margin-top:2px}.tag.firm{color:var(--mark);font-weight:600}.tag.likely{color:var(--mark)}
+#atWheels h3{font-size:17px;margin:32px 0 0}#atWheels>h3:first-child{margin-top:0}
+.verdict .opts{margin-bottom:0}#atOpts summary{font-size:15px}
+@media (max-width:560px){.wheel{grid-template-columns:1fr auto}.wheel h4{grid-column:1/3}.wheel p,.wheel details{grid-column:1/3}}

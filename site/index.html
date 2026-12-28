@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PoE2 Farming Optimizer</title>
-<meta name="description" content="Which Path of Exile 2 atlas choices earn the most, from live poe.ninja prices: Rogue Exiles, Azmeri Spirits and more.">
+<meta name="description" content="Which Path of Exile 2 atlas choices earn the most, from live poe.ninja prices: Rogue Exiles, Azmeri Spirits and every multi-choice wheel on the atlas tree.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M8 1v14L2 8z' fill='%23e08543'/><path d='M8 1l6 7H8z' fill='%234cc38f'/><path d='M8 8h6l-6 7z' fill='%2384a4f0'/></svg>">
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.dataset.tab = location.hash.slice(1); // before first paint, so a linked tab opens in its own colours</script>
@@ -17,6 +17,7 @@
 <div class="wrap tabs" role="tablist" aria-label="What to farm">
   <button role="tab" id="tab-exiles" aria-controls="panel-exiles" aria-selected="true">Rogue Exiles</button>
   <button role="tab" id="tab-spirits" aria-controls="panel-spirits" aria-selected="false" tabindex="-1">Azmeri Spirits</button>
+  <button role="tab" id="tab-atlas" aria-controls="panel-atlas" aria-selected="false" tabindex="-1">Atlas Tree</button>
 </div>
 <div role="tabpanel" id="panel-exiles" aria-labelledby="tab-exiles">
 <main class="wrap" id="main" hidden>
@@ -175,9 +176,54 @@
   </section>
 </main>
 </div>
+<div role="tabpanel" id="panel-atlas" aria-labelledby="tab-atlas" hidden>
+<p class="wrap" id="atError" hidden></p>
+<main class="wrap" id="atMain" hidden>
+  <section class="verdict">
+    <h2>Take all 75 passives, then set 30 wheels</h2>
+    <p>The core tree has exactly 75 passives and you can take every one, so there is no path to choose. What you choose is one option on each wheel. League trees such as Breach or Ritual use their own points and are not covered here.</p>
+    <p id="atSummary" aria-live="polite"></p>
+    <form id="atSetup" class="opts"></form>
+  </section>
+
+  <section id="atWheels" aria-label="Best option for every wheel"></section>
+
+  <section>
+    <h2>What one encounter is worth</h2>
+    <p>The Chosen Path and the Cleansed, Corrupted and Overlord wheels all come down to this table.</p>
+    <div class="scroll"><table class="list" id="atWorth"></table></div>
+    <p class="muted" id="atWorthNote"></p>
+  </section>
+
+  <section>
+    <h2>Assumptions</h2>
+    <p>Nobody publishes these numbers. Change the ones you know from your own maps. The range under each box is what the firmness test draws from, and it moves with your number.</p>
+    <form id="atOpts"></form>
+    <button id="atReset">Reset assumptions</button>
+  </section>
+
+  <section class="method">
+    <h2>How it works</h2>
+    <p>Firmness comes from 300 test runs. Each run draws every assumption at random from its range and moves prices by up to 1.5× either way. <b>Firm</b> picks win at least 90% of the runs and <b>likely</b> picks at least 65%. Anything less, or a gap under 3%, is a <b>close call</b>. The ranges are estimates too, so firm means the pick survives them, not that it is proven. On a close call the first option leads at the usual values.</p>
+    <p>The exile and spirit wheels come from those tabs, with your settings there, and use their own tests.</p>
+    <table class="list nodes"><tbody>
+      <tr><th scope="row">From the game files</th><td>Wheel options and passives, the base chance of each mechanic per map, essence spawn weights, 1% more items for every 2% effectiveness, chances that stop at 100%, and what the City options without a description do</td></tr>
+      <tr><th scope="row">Live prices</th><td>Currency, essences, Crisis Fragments and Lineage Supports, plus the uniques and idols on the other tabs</td></tr>
+      <tr><th scope="row">Reported by players</th><td>What a Vaal Orb does to an essence monster, which Lineage Supports drop anywhere, and strongbox contents from one old test</td></tr>
+      <tr><th scope="row">Assumed</th><td>Everything in the Assumptions section. Also that bonuses to one mechanic's chance add together, and that a duplicated essence monster drops its essences again</td></tr>
+    </tbody></table>
+    <p>The game table holding the base chances labels only the summoning circle column. The other columns were matched through the table's own variants, such as “MapsMoreStrongboxes”, which raises a single number.</p>
+    <p>Lower-tier essences often show high prices on a handful of trades. A tier never counts for more than the next tier up, except in half of the test runs.</p>
+    <p>Left out: experience, how much slower tougher monsters make a map, extra Waystones, Lineage Supports from Citadel bosses, Rites of Passage, bonus gear from possessed monsters, and league content. No source lists what summoning circle bosses drop, so theirs is a guess.</p>
+    <p class="muted" id="atOut"></p>
+    <p class="muted">Sources: prices from <a href="https://poe.ninja/poe2/economy">poe.ninja</a>; passives from <a href="https://repoe-fork.github.io/poe2/">RePoE</a>; other tables read from the 1.0.1 game files; Vaal Orb odds from <a href="https://www.u4n.com/news/poe-2-vaal-orb-essenceimprisoned-monsters-outcome-chances.html">U4N</a>; Lineage Support sources from <a href="https://poe2db.tw/us/Lineage_Supports">PoE2DB</a> and <a href="https://note.com/fresh_okapi3816/n/n701d9eb6e190?hl=en">note.com</a>; the strongbox test through <a href="https://timesaver.gg/blog/poe2-strongbox-farming-guide">Timesaver</a>. Fan-made; not affiliated with Grinding Gear Games.</p>
+  </section>
+</main>
+</div>
 <div id="tip" role="tooltip" hidden></div>
 <script type="module" src="app.js"></script>
 <script type="module" src="spirits.js"></script>
+<script type="module" src="atlas.js"></script>
 <script type="module" src="tabs.js"></script>
 </body>
 </html>

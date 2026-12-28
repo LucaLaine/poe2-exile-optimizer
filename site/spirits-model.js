@@ -56,7 +56,7 @@ export function spiritValues(data, prices, o) {
 
 /** Share of spirits that turn out to be each spirit, for one setup. */
 export function shares(data, setup, o) {
-  const sacred = 1 + (setup.type ? NODES.unseenRiversSacred : 0) + (setup.sap === 'purified' ? NODES.purified : 0) + (setup.biome === 'grass' ? NODES.grassSacred : 0);
+  const sacred = 1 + (setup.type ? NODES.unseenRiversSacred : 0) + (setup.sap === 'purified' ? NODES.purified : 0) + (setup.biome === 'grass' ? NODES.grassSacred : 0) + (setup.extraSacred ?? 0);
   const w = data.spirits.map((s) => {
     const base = s.weight || (o.primate ? s.weightWhenEnabled ?? 0 : 0);
     if (s.type === 'sacred') return base * sacred;

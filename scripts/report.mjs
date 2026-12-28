@@ -2,6 +2,8 @@
 import { readFile } from 'node:fs/promises';
 import * as M from '../site/model.js';
 import * as S from '../site/spirits-model.js';
+import * as A from '../site/atlas-model.js';
+import { atlasInputs } from './atlas-inputs.mjs';
 const load = async (f) => JSON.parse(await readFile(new URL(`../site/data/${f}`, import.meta.url), 'utf8'));
 const [prices, pool] = await Promise.all([load('prices.json'), load('drop-pool.json')]);
 const tiers = (await load('rarity-tiers.json')).items;
@@ -35,4 +37,10 @@ console.log(`Wins across ${rb.total} assumption sets:`, rb.type, rb.biome, rb.sa
 console.log('Feeder tablet, div per map (netPerMap is after its cost):', S.feeder(spirits, ip, top, so, idolSnap.tablet));
 const unknown = S.leftOut(spirits, ip, so).filter((i) => i.why === 'Source not known yet');
 if (unknown.length) console.log(`::warning::Idols without a known source: ${unknown.map((i) => i.name).join(', ')}`);
+
+const { data: atlasData, ap, ctx } = await atlasInputs();
+console.log(`\nAtlas wheels, ${ap.fetchedAt}`);
+for (const w of A.recommend(ctx, A.DEFAULTS).list) console.log(`  ${w.name.padEnd(26)} ${w.status.padEnd(7)} ${[w.pick, ...w.ties].filter(Boolean).join(' or ').padEnd(34)} ${w.gain ? Object.entries(w.gain).map(([k, v]) => `${k} ${(v * 100).toFixed(2)} (${Math.round((w.share[k] ?? 0) * 100)}%)`).join(', ') : ''}`);
+const missing = A.missingPrices(atlasData, A.priceMap(ap));
+if (missing.length) console.log(`::warning::No price for: ${missing.join(', ')}`);
 export { items, all };

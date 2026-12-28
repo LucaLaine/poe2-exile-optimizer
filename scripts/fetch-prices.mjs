@@ -1,10 +1,13 @@
-// Snapshot poe.ninja's PoE2 unique and idol prices into site/data/prices.json and idol-prices.json.
-import { writeFile } from 'node:fs/promises';
+// Snapshot poe.ninja's PoE2 prices into site/data: prices.json (uniques), idol-prices.json and atlas-prices.json.
+import { readFile, writeFile } from 'node:fs/promises';
 
 const API = 'https://poe.ninja/poe2/api';
 const TYPES = ['UniqueWeapons', 'UniqueArmours', 'UniqueAccessories'];
 const OUT = new URL('../site/data/prices.json', import.meta.url);
 const IDOLS_OUT = new URL('../site/data/idol-prices.json', import.meta.url);
+const ATLAS_OUT = new URL('../site/data/atlas-prices.json', import.meta.url);
+/** Exchange categories the atlas tab needs, with the fewest items a healthy answer has. */
+const ATLAS_TYPES = { Currency: 30, Essences: 50, Fragments: 10, LineageSupportGems: 30 };
 const FEEDER_TABLET = 'Anoint in Blood';
 
 async function getJson(url) {
@@ -44,8 +47,8 @@ export function normalise(line, type) {
   };
 }
 
-/** Idols trade on the currency exchange: names sit apart from prices, and volume (in divines) replaces listings. */
-export function normaliseIdols({ items, lines }) {
+/** The currency exchange keeps names apart from prices, and volume (in divines) replaces listings. */
+export function normaliseExchange({ items, lines }) {
   const names = new Map(items.map((i) => [i.id, i.name]));
   return lines.filter((l) => names.has(l.id) && l.primaryValue > 0).map((l) => ({
     name: names.get(l.id), div: l.primaryValue,
@@ -61,12 +64,30 @@ export function normaliseTablet(line) {
   return { name: line.name, div: line.primaryValue, listings: line.listingCount, feederListed: mods.length ? mods.some((t) => /Bloodbound Feeder/i.test(t)) : null };
 }
 
+/**
+ * Each category stands alone: if one fails, its last good prices stay in place under their own date and the run says so,
+ * so the unique and idol prices still get through.
+ */
+export function mergeAtlas(old, league, now, results) {
+  const groups = {}, failed = [];
+  for (const [type, r] of Object.entries(results)) {
+    const items = r.page ? normaliseExchange(r.page) : [];
+    if (items.length >= ATLAS_TYPES[type]) { groups[type] = { league, fetchedAt: now, items }; continue; }
+    failed.push(`${type}: ${r.error ?? `only ${items.length} items`}`);
+    if (old?.groups?.[type]) groups[type] = old.groups[type];
+  }
+  return { snap: { source: 'https://poe.ninja/poe2/economy', league, fetchedAt: now, groups }, failed };
+}
+
 async function main() {
   const { economyLeagues } = await getJson(`${API}/data/index-state`);
   const wanted = process.env.LEAGUE;
   // The first softcore league poe.ninja marks as indexed is the current challenge league.
   const league = economyLeagues.find((l) => (wanted ? l.name === wanted : l.indexed && !l.hardcore)) ?? economyLeagues[0];
   const q = `league=${encodeURIComponent(league.name)}&type=`;
+  const atlasPages = Promise.all(Object.keys(ATLAS_TYPES).map(async (t) => {
+    try { return [t, { page: await getJson(`${API}/economy/exchange/current/overview?${q}${t}`) }]; } catch (e) { return [t, { error: e.message }]; }
+  }));
   const [idolPage, tabletPage, ...pages] = await Promise.all([
     getJson(`${API}/economy/exchange/current/overview?${q}Idols`),
     ...['UniqueTablets', ...TYPES].map((t) => getJson(`${API}/economy/stash/current/item/overview?${q}${t}`)),
@@ -80,14 +101,17 @@ async function main() {
     source: 'https://poe.ninja/poe2/economy', league: league.name, leagueUrl: league.url,
     fetchedAt: new Date().toISOString(), rates: pages[0].core.rates, items,
   };
-  const idols = normaliseIdols(idolPage);
+  const idols = normaliseExchange(idolPage);
   if (idols.length < 20) throw new Error(`Only ${idols.length} idols for ${league.name}; keeping the old snapshot.`);
   const tablet = tabletPage.lines.find((l) => l.name === FEEDER_TABLET);
   const idolSnap = {
     source: 'https://poe.ninja/poe2/economy', league: league.name, fetchedAt: snap.fetchedAt, items: idols,
     tablet: normaliseTablet(tablet),
   };
-  await Promise.all([writeFile(OUT, JSON.stringify(snap) + '\n'), writeFile(IDOLS_OUT, JSON.stringify(idolSnap) + '\n')]);
+  const old = await readFile(ATLAS_OUT, 'utf8').then(JSON.parse, () => null);
+  const atlas = mergeAtlas(old, league.name, snap.fetchedAt, Object.fromEntries(await atlasPages));
+  for (const f of atlas.failed) console.log(`::warning::Atlas prices not refreshed, keeping the committed ones. ${f}`);
+  await Promise.all([writeFile(ATLAS_OUT, JSON.stringify(atlas.snap) + '\n'), writeFile(OUT, JSON.stringify(snap) + '\n'), writeFile(IDOLS_OUT, JSON.stringify(idolSnap) + '\n')]);
   console.log(`${league.name}: ${items.length} price lines, ${idols.length} idols, 1 div = ${snap.rates.exalted} ex`);
 }
 if (process.argv[1]?.endsWith('fetch-prices.mjs')) await main();
