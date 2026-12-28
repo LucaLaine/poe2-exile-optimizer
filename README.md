@@ -1,6 +1,8 @@
-# PoE2 Rogue Exile Optimizer
+# PoE2 Farming Optimizer
 
-Works out which atlas options pay best for Rogue Exile farming in Path of Exile 2:
+Works out which atlas choices earn the most in Path of Exile 2, one tab per mechanic, from live poe.ninja prices.
+
+**Rogue Exiles** ranks:
 
 - **Legendary Duels**: unique weapons, armour or jewellery
 - **Well-equipped Opponents**: Strength, Dexterity or Intelligence items

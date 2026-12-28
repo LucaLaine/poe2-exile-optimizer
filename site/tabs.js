@@ -1,7 +1,8 @@
-// Two tabs, remembered in the address (#spirits) so either can be linked to.
+// Tabs, remembered in the address (#spirits) so each can be linked to. The tab id also picks the palette in style.css.
 import { $ } from './ui.js';
 
-const TABS = { exiles: 'Rogue Exile Optimizer', spirits: 'Azmeri Spirit Optimizer' };
+const SITE = 'PoE2 Farming Optimizer';
+const TABS = { exiles: 'Rogue Exiles', spirits: 'Azmeri Spirits' };
 const ids = Object.keys(TABS);
 
 function show(id) {
@@ -10,8 +11,8 @@ function show(id) {
     $(`#tab-${t}`).setAttribute('aria-selected', t === id);
     $(`#tab-${t}`).tabIndex = t === id ? 0 : -1;
   }
-  $('#title').textContent = TABS[id];
-  document.title = `PoE2 ${TABS[id]}`;
+  document.documentElement.dataset.tab = id;
+  document.title = `${TABS[id]} · ${SITE}`;
   $('#tip').hidden = true;
 }
 const current = () => (ids.includes(location.hash.slice(1)) ? location.hash.slice(1) : ids[0]);
