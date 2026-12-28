@@ -32,7 +32,7 @@ for (const r of top.rows.slice(0, 6)) console.log(`  ${r.name.padEnd(20)} ${Stri
 const key = S.keyIdol(spirits, top), rb = S.robustness(spirits, ip, so);
 console.log(`Type rests on ${key}; it flips below ${S.breakEven(spirits, ip, so, key)?.toFixed(2)} div`);
 console.log(`Wins across ${rb.total} assumption sets:`, rb.type, rb.biome, rb.sap);
-console.log('Feeder map vs ordinary spirits, div per map:', S.feeder(spirits, ip, top, so, idolSnap.tablet));
+console.log('Feeder tablet, div per map (netPerMap is after its cost):', S.feeder(spirits, ip, top, so, idolSnap.tablet));
 const unknown = S.leftOut(spirits, ip, so).filter((i) => i.why === 'Source not known yet');
 if (unknown.length) console.log(`::warning::Idols without a known source: ${unknown.map((i) => i.name).join(', ')}`);
 export { items, all };

@@ -13,6 +13,7 @@ export const NODES = {
   grassSpirits: 1,           // Grass Adept: +100% chance of spirits in Grass maps
   otherSpiritChance: 6,      // Delwyn's Tracking and The Chosen Path, +300% each
   spoils: 0.5,               // Spirit-Touched Spoils: +50% chance to drop idols
+  divinePower: 0.08,         // Divine Power: 8% chance to not consume tablet uses
   viridi: 0.25,              // Viridi's Sacrifice: +25% empowerment
   distilled: 0.5,            // Sacred Sap: +50% empowerment
 };
@@ -28,6 +29,9 @@ export const DEFAULTS = {
   flatShare: 0.5,        // ASSUMPTION: share of spirits from flat '+1 spirit' sources, which Grass Adept does not raise
   spiritsPerMap: 8,      // ASSUMPTION: only used to compare with Bloodbound Feeder maps
   batsPerMap: 0.2,       // one player's report: about one Bat Idol per five Feeder maps
+  tabletPrice: null,     // what you pay for the Feeder tablet, in divines; null: poe.ninja's price for all versions
+  tabletUses: null,      // uses left on it; null: a fresh tablet
+  divinePower: false,
 };
 export const TIE = 0.03; // closer than this, the model cannot separate two options
 
@@ -114,11 +118,27 @@ export function breakEven(data, prices, o, name) {
   return hi;
 }
 
-/** Bat Idol income from a Bloodbound Feeder against ordinary spirits, per map. */
+/**
+ * Bat Idol income from a Bloodbound Feeder against ordinary spirits, per map.
+ * perMap is before the tablet's cost (what a Hunting Grounds map brings); netPerMap is after it.
+ * With no price for the tablet, costPerMap and netPerMap are null and pays is false: unknown is not free.
+ */
 export function feeder(data, prices, best, o, tablet) {
   const p = prices.get(data.feeder.idol), div = trusted(p, o) ? p.div : 0;
   const perMap = o.batsPerMap * div, spirits = best.ev / 100 * o.spiritsPerMap;
-  return { div, perMap, spirits, perTablet: perMap * data.feeder.tabletUses, tabletDiv: tablet?.div ?? null, matchBats: div ? spirits / div : null };
+  // Each use is kept with an 8% chance, so on average it opens 1 / (1 - 0.08) maps.
+  const maps = (o.tabletUses ?? data.feeder.tabletUses) / (1 - (o.divinePower ? NODES.divinePower : 0));
+  const tabletDiv = tablet?.div > 0 ? tablet.div : null, price = o.tabletPrice ?? tabletDiv;
+  const costPerMap = price == null ? null : price / maps, netPerMap = price == null ? null : perMap - costPerMap;
+  return {
+    div, perMap, spirits, perTablet: perMap * maps, tabletDiv, matchBats: div ? spirits / div : null,
+    maps, price, priceSource: o.tabletPrice != null ? 'yours' : tabletDiv != null ? 'poe.ninja' : null,
+    costPerMap, netPerMap, pays: netPerMap != null && netPerMap > 0,
+    maxPrice: perMap * maps,                                            // highest tablet price worth paying at this drop rate
+    minBats: costPerMap == null || !div ? null : costPerMap / div,      // lowest Bat Idols per map that covers this price
+    listed: tablet?.feederListed ?? null,                               // is the Feeder version among the listings poe.ninja saw?
+    slot: best.ev / 100,                                                // idols from one extra spirit: what a "+1 spirit" tablet would add
+  };
 }
 
 /** Winners under every combination of the readings nobody has confirmed. */

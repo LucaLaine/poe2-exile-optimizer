@@ -54,6 +54,13 @@ export function normaliseIdols({ items, lines }) {
   }));
 }
 
+/** One price covers every version of the tablet, so also note whether the Feeder version is among those listed. */
+export function normaliseTablet(line) {
+  if (!line) return null;
+  const mods = (line.explicitModifiers ?? []).map((m) => plain(m.text));
+  return { name: line.name, div: line.primaryValue, listings: line.listingCount, feederListed: mods.length ? mods.some((t) => /Bloodbound Feeder/i.test(t)) : null };
+}
+
 async function main() {
   const { economyLeagues } = await getJson(`${API}/data/index-state`);
   const wanted = process.env.LEAGUE;
@@ -78,7 +85,7 @@ async function main() {
   const tablet = tabletPage.lines.find((l) => l.name === FEEDER_TABLET);
   const idolSnap = {
     source: 'https://poe.ninja/poe2/economy', league: league.name, fetchedAt: snap.fetchedAt, items: idols,
-    tablet: tablet ? { name: tablet.name, div: tablet.primaryValue, listings: tablet.listingCount } : null,
+    tablet: normaliseTablet(tablet),
   };
   await Promise.all([writeFile(OUT, JSON.stringify(snap) + '\n'), writeFile(IDOLS_OUT, JSON.stringify(idolSnap) + '\n')]);
   console.log(`${league.name}: ${items.length} price lines, ${idols.length} idols, 1 div = ${snap.rates.exalted} ex`);

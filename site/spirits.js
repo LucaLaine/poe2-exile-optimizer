@@ -15,6 +15,17 @@ const names = (keys, labels) => (keys.length === Object.keys(labels).length ? 'A
 const th = (t, right) => el('th', { scope: 'col', textContent: t, className: right ? 'r' : '' });
 const R = (t) => el('td', { className: 'r', textContent: t });
 
+const signed = (x) => (x < 0 ? '−' : '') + num(Math.abs(x));
+
+function tabletLine(f, rare) {
+  if (!f.div) return 'Tablet: Bat Idol has no reliable price right now, so the Feeder tablet cannot be valued.';
+  if (f.price == null) return `Tablet: poe.ninja has no price for Anoint in Blood right now. It is worth buying below ${num(f.maxPrice)} div.`;
+  const sum = `${num(f.perMap)} div of Bat Idols a map, minus ${num(f.costPerMap)} for the tablet`;
+  return f.pays
+    ? `Tablet: a Bloodbound Feeder tablet nets about ${num(f.netPerMap)} div per map (${sum}). Do not pay more than ${num(f.maxPrice)} div for it. The drop rate is one player's estimate` + (rare ? ', and poe.ninja sees no Feeder version for sale right now.' : '.')
+    : `Tablet: a Bloodbound Feeder tablet loses about ${num(-f.netPerMap)} div per map (${sum}). It pays only below ${num(f.maxPrice)} div.`;
+}
+
 function render() {
   const all = S.evaluateAll(data, prices, opts), win = all[0];
   const at = (type, biome) => all.find((c) => c.type === type && c.biome === biome && c.sap === win.sap);
@@ -27,8 +38,8 @@ function render() {
   $('#spType').textContent = names(types, S.TYPES);
   $('#spBiome').textContent = names(biomes, S.BIOMES);
   $('#spSap').textContent = names(saps, S.SAPS);
-  const feederPays = f.perMap > f.spirits && f.tabletDiv != null && f.perTablet > f.tabletDiv;
-  $('#spTablet').textContent = feederPays ? FEEDER_PICK : 'None needed';
+  const rare = f.listed === false && f.priceSource !== 'yours'; // nobody seems to be selling the Feeder version
+  $('#spTablet').textContent = f.price == null ? 'Price unknown' : !f.pays ? 'None pays for itself' : FEEDER_PICK + (rare ? ', if you can find one' : '');
   document.querySelectorAll('[data-sp-type]').forEach((e) => (e.textContent = names(types, S.TYPES)));
   document.querySelectorAll('[data-sp-sap]').forEach((e) => (e.textContent = names(saps, S.SAPS)));
 
@@ -37,16 +48,24 @@ function render() {
   const sacred = win.rows.filter((r) => ['rabbit', 'fox'].includes(r.spirit)).reduce((a, r) => a + r.ev, 0) / win.ev;
   const withApe = S.evaluateAll(data, prices, { ...opts, primate: true })[0];
   $('#spWhy').replaceChildren(
-    ...(feederPays ? [el('li', { textContent: `Tablet: at ${num(opts.batsPerMap)} Bat Idols a map, a Bloodbound Feeder brings about ${num(f.perMap)} div per map. The idols from ${opts.spiritsPerMap} ordinary spirits bring about ${num(f.spirits)}. This is where most of the money is, but the number of Bat Idols per map is a rough estimate.` })] : []),
+    el('li', { textContent: tabletLine(f, rare) }),
     el('li', { textContent: `Type: ${types.length > 1 ? 'a tie. ' : ''}${S.TYPES[win.type]} earns ${pct(win.ev, rivals[0].ev)} more than ${S.TYPES[rivals[0].type]} and ${pct(win.ev, rivals[1].ev)} more than ${S.TYPES[rivals[1].type]}.` +
       (floor != null ? ` That rests on ${key} at ${num(prices.get(key).div)} div; below about ${num(floor)} div another type wins.` : '') }),
     el('li', { textContent: `Sacred spirits, the orange ones, are ${Math.round(win.sacredShare * 100)}% of spirits and ${Math.round(sacred * 100)}% of the idol income. Never skip one.` }),
     ...(opts.primate ? [] : [el('li', { textContent: `Ignore the price of Idol of Ralakesh, Idol of Greust and Primate Idol. Only the Spirit of the Primate drops them, and patch 1.0.1 switched it off. If it returns, ${S.TYPES[withApe.type]} would be the pick at today's prices, though those would fall.` })]),
   );
-  const covers = f.div ? Math.ceil(f.tabletDiv / f.div) : Infinity;
-  $('#spFeeder').textContent = (f.div ? `A Bat Idol sells for ${num(f.div)} div. ` : 'Bat Idol has no reliable price right now. ') +
-    (f.matchBats ? `One in every ${Math.round(1 / f.matchBats)} maps is enough to match the idols from ordinary spirits. ` : '') +
-    (f.div && f.tabletDiv != null ? `Anoint in Blood lasts ${data.feeder.tabletUses} maps and is listed around ${num(f.tabletDiv)} div, so ${covers === 1 ? 'one Bat Idol covers it' : `it takes ${covers} Bat Idols to cover it`}. At the drop rate set below, those ${data.feeder.tabletUses} maps bring about ${num(f.perTablet)} div.` : '');
+  const bats = (n) => (n >= 1 ? `${num(n)} Bat Idols a map` : `one Bat Idol every ${num(1 / n)} maps`);
+  $('#spFeeder').replaceChildren(...[
+    ['Bat Idols per map, before cost', f.div ? `${num(f.perMap)} div` : 'Bat Idol has no reliable price'],
+    ['Tablet cost per map', f.price == null ? 'unknown: poe.ninja has no price' : `${num(f.costPerMap)} div (${num(f.price)} div over ${+f.maps.toFixed(2)} maps)`],
+    ['Net per map', f.netPerMap == null ? 'enter a tablet price below' : `${signed(f.netPerMap)} div`, 'total'],
+    ['Highest price worth paying', `${num(f.maxPrice)} div`],
+    ['Lowest drop rate that covers the price', f.minBats == null ? 'unknown' : f.minBats === 0 ? 'any' : bats(f.minBats)],
+  ].map(([k, v, c]) => el('tr', { className: c ?? '' }, el('th', { scope: 'row', textContent: k }), R(v))));
+  $('#spPriceNote').textContent = f.priceSource === 'yours' ? 'Using the price you entered.' + (f.tabletDiv != null ? ` poe.ninja lists ${num(f.tabletDiv)} div for all versions.` : '')
+    : f.price == null ? 'poe.ninja has no price for Anoint in Blood right now, so the net figure is left open.'
+    : `The price is poe.ninja's ${num(f.price)} div, which covers all versions of the tablet.` + (f.listed === false ? ' None of the versions it lists right now is the Bloodbound Feeder one, so expect it to be hard to find and to cost more.' : ' The Bloodbound Feeder version may cost more.');
+  $('#spSlot').textContent = `The tablet also takes a slot. In idols, a tablet with one more Azmeri Spirit would bring about ${num(f.slot)} div in its place. What else you farm with that slot is not counted.`;
 
   // Grid
   $('#spGridNote').textContent = `Divines per 100 spirits, idols only, with Sacred Sap on ${S.SAPS[win.sap]}. Select a cell to see what drives it.`;
@@ -110,7 +129,6 @@ function render() {
 const FIELDS = [
   ['ordinary', 'pct', 'Chance of an idol per possessed monster (%)', 'Before the atlas bonus. A guess from the game files.'],
   ['sacred', 'pct', 'The same for Sacred spirits (%)', 'Also a guess. Lower it to 15 if you think Sacred spirits are not special.'],
-  ['batsPerMap', 'num', 'Bat Idols per Bloodbound Feeder map', 'One player reports about 1 in 5 maps. At the 2% in the game files that is 10 touched Rares.'],
   ['spiritsPerMap', 'num', 'Ordinary spirits per map', 'Estimate. Only used to compare with Feeder maps.'],
   ['flatShare', 'pct0', 'Spirits from “+1 spirit” sources (%)', 'Estimate. Grass Adept does not add to these.'],
   ['split', { weights: 'Weights from the game files', equal: 'All equally likely' }, 'Which of its idols a spirit drops', ''],
@@ -118,12 +136,25 @@ const FIELDS = [
   ['spoils', 'bool', 'Spirit-Touched Spoils taken'],
   ['primate', 'bool', 'Spirit of the Primate is back'],
 ];
+const TABLET_FIELDS = [
+  ['tabletPrice', 'blank', 'What you pay for the tablet (div)', 'Empty: poe.ninja’s price for all versions.', () => snap.tablet?.div ?? 'no price'],
+  ['tabletUses', 'blank', 'Uses left on it', 'A fresh one has 3. Used ones are sold too.', () => data.feeder.tabletUses],
+  ['batsPerMap', 'num', 'Bat Idols per Bloodbound Feeder map', 'One player reports about 1 in 5 maps. At the 2% in the game files that is 10 touched Rares.'],
+  ['divinePower', 'bool', 'Divine Power taken (8% chance to keep a tablet use)'],
+];
 function buildOpts() {
-  $('#spOpts').replaceChildren(...FIELDS.map(([k, type, label, hint]) => {
-    const set = (v) => { opts = { ...opts, [k]: v }; const d = Object.fromEntries(FIELDS.map(([f]) => [f, opts[f]]).filter(([f, x]) => x !== S.DEFAULTS[f])); store.set('opts', Object.keys(d).length ? d : null); render(); };
+  buildForm('#spTabletOpts', TABLET_FIELDS);
+  buildForm('#spOpts', FIELDS);
+}
+function buildForm(form, fields) {
+  $(form).replaceChildren(...fields.map(([k, type, label, hint, live]) => {
+    const set = (v) => { opts = { ...opts, [k]: v }; const d = Object.fromEntries([...TABLET_FIELDS, ...FIELDS].map(([f]) => [f, opts[f]]).filter(([f, x]) => x !== S.DEFAULTS[f])); store.set('opts', Object.keys(d).length ? d : null); render(); };
     if (type === 'bool') return el('label', { className: 'chk' }, el('input', { type: 'checkbox', checked: opts[k], onchange() { set(this.checked); } }), label);
     let input;
-    if (typeof type === 'object') {
+    if (type === 'blank') {
+      const min = k === 'tabletUses' ? 1 : 0;
+      input = el('input', { type: 'number', min, step: 'any', inputMode: 'decimal', placeholder: live(), value: opts[k] ?? '', oninput() { const v = parseFloat(this.value); if (this.value === '' && !this.validity.badInput) set(null); else if (v >= min) set(v); } });
+    } else if (typeof type === 'object') {
       input = el('select', { onchange() { set(this.value); } }, ...Object.entries(type).map(([v, t]) => el('option', { value: v, textContent: t })));
       input.value = opts[k];
     } else {
@@ -134,7 +165,7 @@ function buildOpts() {
   }));
 }
 
-$('#spOpts').onsubmit = (e) => e.preventDefault();
+$('#spOpts').onsubmit = $('#spTabletOpts').onsubmit = (e) => e.preventDefault();
 $('#spReset').onclick = () => { opts = { ...S.DEFAULTS }; store.set('opts', null); buildOpts(); render(); };
 
 try {

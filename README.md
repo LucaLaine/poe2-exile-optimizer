@@ -58,6 +58,8 @@ Items that require the chosen attribute count double in the share. Exceptional b
 | Chance of an idol per possessed monster (15%, Sacred 100%) | A guess: two unlabelled numbers in the same table |
 | Bat Idol chance per touched monster (2% Rare, 10% Unique) | Game data |
 | Bat Idols per Bloodbound Feeder map (0.2) | One player's report |
+| Uses on an Anoint in Blood tablet (3) | Game data |
+| Price of the Feeder version of that tablet | poe.ninja's price for all versions, or what the user enters. With neither, the net value stays unknown |
 | Ordinary spirits per map (8), share from "+1 spirit" sources (50%) | Assumed |
 
 After a patch, check `site/data/spirits.json`: export `TormentSpirits` with [pathofexile-dat](https://github.com/SnosMe/poe-dat-viewer) (columns `SpawnWeight`, `SpawnTags`, `SpawnWeights`, `DropsBaseItems` and the unnamed ones after it). If the Primate has its weight back, set `weight` to 100. The report step warns about priced idols that have no known source.

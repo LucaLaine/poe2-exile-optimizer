@@ -17,7 +17,7 @@
     { "id": "rabbit", "name": "Rabbit", "type": "sacred", "weight": 35, "biomes": [], "idols": { "Rabbit Idol": 1, "Idol of Yeena": 1 } },
     { "id": "fox", "name": "Fox", "type": "sacred", "weight": 35, "biomes": [], "idols": { "Fox Idol": 1, "Idol of Eramir": 1 } }
   ],
-  "feeder": { "idol": "Bat Idol", "rareChance": 0.02, "uniqueChance": 0.1, "tablet": "Anoint in Blood", "tabletUses": 10 },
+  "feeder": { "idol": "Bat Idol", "rareChance": 0.02, "uniqueChance": 0.1, "tablet": "Anoint in Blood", "tabletUses": 3 },
   "leftOut": {
     "Bat Idol": "Only from Rare and Unique monsters touched by a Bloodbound Feeder. Has its own section above",
     "Idol of the Sycophant": "Reward from the Queen's Ritual, not from spirits",

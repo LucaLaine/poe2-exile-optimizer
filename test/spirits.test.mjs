@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import * as S from '../site/spirits-model.js';
-import { normaliseIdols } from '../scripts/fetch-prices.mjs';
+import { normaliseIdols, normaliseTablet } from '../scripts/fetch-prices.mjs';
 
 const load = async (f) => JSON.parse(await readFile(new URL(f, import.meta.url), 'utf8'));
 const [data, snap] = await Promise.all(['../site/data/spirits.json', 'fixtures/idol-prices.json'].map(load));
@@ -88,7 +88,54 @@ test('thinly traded and missing prices count as zero', () => {
 
 test('Feeder maps are compared per map', () => {
   const f = S.feeder(data, flat(10), { ev: 2 }, { ...o, spiritsPerMap: 10, batsPerMap: 0.2 }, { div: 4 });
-  near(f.perMap, 2); near(f.spirits, 0.2); near(f.perTablet, 20); near(f.matchBats, 0.02);
+  near(f.perMap, 2); near(f.spirits, 0.2); near(f.perTablet, 6); near(f.matchBats, 0.02);
+});
+
+const feed = (x = {}, tablet = { div: 4 }) => S.feeder(data, flat(10), { ev: 2 }, { ...o, batsPerMap: 0.2, ...x }, tablet);
+test('the tablet is counted net of its cost', () => {
+  const f = feed();
+  near(f.maps, 3); near(f.costPerMap, 4 / 3); near(f.netPerMap, 2 - 4 / 3);
+  assert.equal(f.pays, true); assert.equal(f.priceSource, 'poe.ninja');
+  near(f.perMap, 2);                                  // the gross figure stays for Hunting Grounds and other tabs
+  near(feed({ tabletUses: 1 }).netPerMap, 2 - 4);
+});
+
+test('break-evens are where the net value crosses zero', () => {
+  const f = feed();
+  near(f.maxPrice, 6); near(f.minBats, 4 / 30);
+  near(feed({ tabletPrice: f.maxPrice }).netPerMap, 0);
+  near(feed({ batsPerMap: f.minBats }).netPerMap, 0);
+  assert.equal(feed({ tabletPrice: f.maxPrice * 1.01 }).pays, false);
+  assert.equal(feed({ batsPerMap: f.minBats * 0.99 }).pays, false);
+});
+
+test('your own price replaces the live one', () => {
+  const f = feed({ tabletPrice: 9 });
+  near(f.netPerMap, -1); assert.equal(f.pays, false); assert.equal(f.priceSource, 'yours'); assert.equal(f.tabletDiv, 4);
+  assert.equal(feed({ tabletPrice: 5 }, null).pays, true);
+  assert.equal(feed({ tabletPrice: 0 }).costPerMap, 0);
+});
+
+test('a tablet without a price is unknown, not free', () => {
+  for (const t of [null, {}, { div: 0 }, { div: null }]) {
+    const f = feed({}, t);
+    assert.equal(f.netPerMap, null); assert.equal(f.costPerMap, null); assert.equal(f.pays, false); assert.equal(f.minBats, null);
+    near(f.maxPrice, 6);
+  }
+});
+
+test('Divine Power stretches the tablet, and no Bat Idol price means no profit', () => {
+  near(feed({ divinePower: true }).maps, 3 / 0.92);
+  const f = S.feeder(data, new Map(), { ev: 2 }, o, { div: 4 });
+  assert.equal(f.pays, false); assert.equal(f.minBats, null);
+});
+
+test('the tablet line notes whether the Feeder version is listed', () => {
+  const line = (...t) => ({ name: 'Anoint in Blood', primaryValue: 4, listingCount: 9, explicitModifiers: t.map((text) => ({ text })) });
+  assert.equal(normaliseTablet(line('Map contains a [VampiricAzmeriSpirit|Bloodbound Feeder]')).feederListed, true);
+  assert.equal(normaliseTablet(line('Map contains 2 additional Bloodbound [RogueExile|Rogue Exiles]')).feederListed, false);
+  assert.equal(normaliseTablet(line()).feederListed, null);
+  assert.equal(normaliseTablet(undefined), null);
 });
 
 test('switching the Primate back on brings its idols back', () => {
