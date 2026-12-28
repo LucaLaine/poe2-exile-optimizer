@@ -23,6 +23,8 @@ jobs:
         run: echo "::warning::Price refresh failed; deploying the committed snapshot"
       - run: npm test
       - run: npm run report
+      # Browsers keep files for 10 minutes; a version in each address stops a new page running old scripts.
+      - run: node scripts/stamp.mjs site "${GITHUB_SHA::8}"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }
