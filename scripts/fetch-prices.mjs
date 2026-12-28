@@ -1,9 +1,11 @@
-// Snapshot poe.ninja's PoE2 unique prices into site/data/prices.json.
+// Snapshot poe.ninja's PoE2 unique and idol prices into site/data/prices.json and idol-prices.json.
 import { writeFile } from 'node:fs/promises';
 
 const API = 'https://poe.ninja/poe2/api';
 const TYPES = ['UniqueWeapons', 'UniqueArmours', 'UniqueAccessories'];
 const OUT = new URL('../site/data/prices.json', import.meta.url);
+const IDOLS_OUT = new URL('../site/data/idol-prices.json', import.meta.url);
+const FEEDER_TABLET = 'Anoint in Blood';
 
 async function getJson(url) {
   let last;
@@ -42,13 +44,26 @@ export function normalise(line, type) {
   };
 }
 
+/** Idols trade on the currency exchange: names sit apart from prices, and volume (in divines) replaces listings. */
+export function normaliseIdols({ items, lines }) {
+  const names = new Map(items.map((i) => [i.id, i.name]));
+  return lines.filter((l) => names.has(l.id) && l.primaryValue > 0).map((l) => ({
+    name: names.get(l.id), div: l.primaryValue,
+    trades: Math.round((l.volumePrimaryValue ?? 0) / l.primaryValue * 10) / 10,
+    trend: l.sparkline?.totalChange ?? null,
+  }));
+}
+
 async function main() {
   const { economyLeagues } = await getJson(`${API}/data/index-state`);
   const wanted = process.env.LEAGUE;
   // The first softcore league poe.ninja marks as indexed is the current challenge league.
   const league = economyLeagues.find((l) => (wanted ? l.name === wanted : l.indexed && !l.hardcore)) ?? economyLeagues[0];
-  const pages = await Promise.all(TYPES.map((t) =>
-    getJson(`${API}/economy/stash/current/item/overview?league=${encodeURIComponent(league.name)}&type=${t}`)));
+  const q = `league=${encodeURIComponent(league.name)}&type=`;
+  const [idolPage, tabletPage, ...pages] = await Promise.all([
+    getJson(`${API}/economy/exchange/current/overview?${q}Idols`),
+    ...['UniqueTablets', ...TYPES].map((t) => getJson(`${API}/economy/stash/current/item/overview?${q}${t}`)),
+  ]);
   const items = pages.flatMap((p, i) => p.lines.filter((l) => !l.corrupted).map((l) => normalise(l, TYPES[i])));
   const unknown = items.filter((i) => !i.slot);
   if (unknown.length) throw new Error(`Unknown category: ${[...new Set(unknown.map((u) => u.category))].join(', ')}`);
@@ -58,7 +73,14 @@ async function main() {
     source: 'https://poe.ninja/poe2/economy', league: league.name, leagueUrl: league.url,
     fetchedAt: new Date().toISOString(), rates: pages[0].core.rates, items,
   };
-  await writeFile(OUT, JSON.stringify(snap) + '\n');
-  console.log(`${league.name}: ${items.length} price lines, 1 div = ${snap.rates.exalted} ex`);
+  const idols = normaliseIdols(idolPage);
+  if (idols.length < 20) throw new Error(`Only ${idols.length} idols for ${league.name}; keeping the old snapshot.`);
+  const tablet = tabletPage.lines.find((l) => l.name === FEEDER_TABLET);
+  const idolSnap = {
+    source: 'https://poe.ninja/poe2/economy', league: league.name, fetchedAt: snap.fetchedAt, items: idols,
+    tablet: tablet ? { name: tablet.name, div: tablet.primaryValue, listings: tablet.listingCount } : null,
+  };
+  await Promise.all([writeFile(OUT, JSON.stringify(snap) + '\n'), writeFile(IDOLS_OUT, JSON.stringify(idolSnap) + '\n')]);
+  console.log(`${league.name}: ${items.length} price lines, ${idols.length} idols, 1 div = ${snap.rates.exalted} ex`);
 }
 if (process.argv[1]?.endsWith('fetch-prices.mjs')) await main();

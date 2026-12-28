@@ -1,12 +1,7 @@
 import * as M from './model.js';
+import { $, el, makeStore, num, showTip } from './ui.js';
 
-const $ = (s) => document.querySelector(s);
-const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
-const store = {
-  get(k, d) { try { return JSON.parse(localStorage.getItem('rx.' + k)) ?? d; } catch { return d; } },
-  set(k, v) { try { v == null ? localStorage.removeItem('rx.' + k) : localStorage.setItem('rx.' + k, JSON.stringify(v)); } catch { /* private mode */ } },
-};
-const num = (x) => (x >= 100 ? Math.round(x).toLocaleString('en') : x >= 10 ? x.toFixed(1) : x >= 0.1 ? x.toFixed(2) : x >= 0.001 ? x.toFixed(3) : '<0.001');
+const store = makeStore('rx.');
 const oneIn = (r) => `1 in ${Math.round(1 / r).toLocaleString('en')}`;
 const SLOT_NAME = { weapon: 'Weapon', offhand: 'Off-hand', body: 'Body armour', helmet: 'Helmet', gloves: 'Gloves', boots: 'Boots', amulet: 'Amulet', ring: 'Ring', belt: 'Belt' };
 const KEYS = { str: 'Str', dex: 'Dex', int: 'Int', 'str/dex': 'Str / Dex', 'str/int': 'Str / Int', 'dex/int': 'Dex / Int' };
@@ -124,13 +119,6 @@ function render() {
 
   const reported = items.filter((i) => i.tier).length, mine = Object.keys(myTiers).length;
   $('#tierCount').textContent = `${reported} uniques use a reported class${mine ? `, including ${mine} you added` : ''}.`;
-}
-
-function showTip(text, x, y) {
-  const t = $('#tip'); t.textContent = text; t.hidden = false;
-  const b = t.getBoundingClientRect();
-  t.style.left = `${Math.max(8, Math.min(x + 14, innerWidth - b.width - 8))}px`;
-  t.style.top = `${y + 18 + b.height > innerHeight ? y - b.height - 12 : y + 18}px`;
 }
 
 function buildExc() {

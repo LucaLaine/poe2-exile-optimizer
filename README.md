@@ -5,7 +5,11 @@ Works out which atlas options pay best for Rogue Exile farming in Path of Exile 
 - **Legendary Duels**: unique weapons, armour or jewellery
 - **Well-equipped Opponents**: Strength, Dexterity or Intelligence items
 
-It combines live poe.ninja unique prices, unique rarity and exceptional base prices. GitHub Actions refreshes the prices every three hours and redeploys the page.
+It combines live poe.ninja unique prices, unique rarity and exceptional base prices.
+
+A second tab, [Azmeri Spirits](https://lucalaine.github.io/poe2-exile-optimizer/#spirits), works out which spirit setup earns the most from idols: Unseen Rivers type, map biome, Sacred Sap option and Bloodbound Feeder tablets.
+
+GitHub Actions refreshes the prices every three hours and redeploys the page.
 
 ## Run it
 
@@ -39,6 +43,24 @@ Items that require the chosen attribute count double in the share. Exceptional b
 | Base chance to wear a unique (3%) | Assumed. Does not change which gear type wins on uniques |
 | Chance of a sellable exceptional base (0.1%) | Assumed |
 | Exceptional base prices | Old 0.3.0 quotes, meant to be replaced on the page |
+
+## Azmeri spirit model
+
+`share of spirits that are this animal × chance of an idol × that idol's share of the animal's drops × price`
+
+| Input | Status |
+| --- | --- |
+| Idol prices and daily trades | poe.ninja currency exchange, live |
+| Which spirit drops which idol, and the split | Game table `TormentSpirits`, 1.0.1.2.2. The idol lists match Raiddex |
+| Spawn weights and 1.5× biome bonuses | Same table. The Primate has weight 0 since patch 1.0.1 |
+| Chance of an idol per possessed monster (15%, Sacred 100%) | A guess: two unlabelled numbers in the same table |
+| Bat Idol chance per touched monster (2% Rare, 10% Unique) | Game data |
+| Bat Idols per Bloodbound Feeder map (0.2) | One player's report |
+| Ordinary spirits per map (8), share from "+1 spirit" sources (50%) | Assumed |
+
+After a patch, check `site/data/spirits.json`: export `TormentSpirits` with [pathofexile-dat](https://github.com/SnosMe/poe-dat-viewer) (columns `SpawnWeight`, `SpawnTags`, `SpawnWeights`, `DropsBaseItems` and the unnamed ones after it). If the Primate has its weight back, set `weight` to 100. The report step warns about priced idols that have no known source.
+
+## Unique drop pool
 
 `npm run pool` prints every change and every conflict between sources. To correct one by hand, add it to `site/data/pool-overrides.json`, for example `{ "items": { "Some Unique": { "status": "restricted", "why": "Drops from X" } } }`.
 

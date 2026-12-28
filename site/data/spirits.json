@@ -1,0 +1,31 @@
+{
+  "gameVersion": "1.0.1.2.2",
+  "checked": "2026-12-28",
+  "source": "Game table TormentSpirits (weights, biomes, idol lists), monster mod SpiritOfTheVampireTouched, atlas passives. Spirit-to-idol lists match raiddex.com.",
+  "idolChance": { "ordinary": 0.15, "sacred": 1, "note": "From an unlabelled column of the game table (15 and 100). Reading it as an idol chance in percent is our interpretation." },
+  "biomeBoost": 1.5,
+  "spirits": [
+    { "id": "owl", "name": "Owl", "type": "primal", "weight": 100, "biomes": ["mountain", "forest"], "idols": { "Owl Idol": 7, "Hawk Idol": 2, "Idol of Eeshta": 1 } },
+    { "id": "serpent", "name": "Serpent", "type": "primal", "weight": 100, "biomes": ["swamp", "grass"], "idols": { "Snake Idol": 8, "Idol of Thruldana": 1, "Idol of Alira": 1 } },
+    { "id": "primate", "name": "Primate", "type": "primal", "weight": 0, "weightWhenEnabled": 100, "biomes": ["forest", "swamp"], "idols": { "Primate Idol": 8, "Idol of Ralakesh": 1, "Idol of Greust": 1 } },
+    { "id": "bear", "name": "Bear", "type": "wild", "weight": 100, "biomes": ["forest", "mountain"], "idols": { "Bear Idol": 7, "Panther Idol": 2, "Idol of Grold": 1 } },
+    { "id": "boar", "name": "Boar", "type": "wild", "weight": 100, "biomes": ["grass", "swamp"], "idols": { "Boar Idol": 7, "Idol of Silk": 1 } },
+    { "id": "ox", "name": "Ox", "type": "wild", "weight": 100, "biomes": ["grass", "water"], "idols": { "Ox Idol": 7, "Idol of Oak": 1 } },
+    { "id": "wolf", "name": "Wolf", "type": "vivid", "weight": 100, "biomes": ["mountain", "forest"], "idols": { "Wolf Idol": 7, "Stoat Idol": 2, "Idol of Sirrius": 1 } },
+    { "id": "stag", "name": "Stag", "type": "vivid", "weight": 100, "biomes": ["forest", "water"], "idols": { "Stag Idol": 7, "Idol of Maxarius": 1 } },
+    { "id": "cat", "name": "Cat", "type": "vivid", "weight": 100, "biomes": ["desert", "grass"], "idols": { "Cat Idol": 8, "Idol of Egrin": 1, "Idol of Kraityn": 1 } },
+    { "id": "rabbit", "name": "Rabbit", "type": "sacred", "weight": 35, "biomes": [], "idols": { "Rabbit Idol": 1, "Idol of Yeena": 1 } },
+    { "id": "fox", "name": "Fox", "type": "sacred", "weight": 35, "biomes": [], "idols": { "Fox Idol": 1, "Idol of Eramir": 1 } }
+  ],
+  "feeder": { "idol": "Bat Idol", "rareChance": 0.02, "uniqueChance": 0.1, "tablet": "Anoint in Blood", "tabletUses": 10 },
+  "leftOut": {
+    "Bat Idol": "Only from Rare and Unique monsters touched by a Bloodbound Feeder. Has its own section above",
+    "Idol of the Sycophant": "Reward from the Queen's Ritual, not from spirits",
+    "Idol of the Martyr": "Reward from the Queen's Ritual, not from spirits",
+    "Idol of the Pharisee": "Reward from the Queen's Ritual, not from spirits",
+    "Carved Majesty": "Drops from The Bodach, a ritual boss",
+    "Carved Tenacity": "Drops from The Bodach, a ritual boss",
+    "Carved Cunning": "Drops from The Bodach, a ritual boss",
+    "Carved Mischief": "Drops from The Bodach, a ritual boss"
+  }
+}

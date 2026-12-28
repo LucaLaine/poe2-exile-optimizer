@@ -4,15 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PoE2 Rogue Exile Optimizer</title>
-<meta name="description" content="Which Legendary Duels and Well-equipped Opponents options pay best for Rogue Exile farming in Path of Exile 2, from live poe.ninja prices.">
+<meta name="description" content="Which Legendary Duels and Well-equipped Opponents options pay best for Rogue Exile farming in Path of Exile 2, and which Azmeri spirit setup earns the most from idols, from live poe.ninja prices.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M8 1l6 7-6 7-6-7z' fill='%23c8733a'/></svg>">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="wrap top">
-  <h1>Rogue Exile Optimizer</h1>
+  <h1 id="title">Rogue Exile Optimizer</h1>
   <p id="stamp" class="muted">Loading prices…</p>
 </header>
+<div class="wrap tabs" role="tablist" aria-label="What to farm">
+  <button role="tab" id="tab-exiles" aria-controls="panel-exiles" aria-selected="true">Rogue Exiles</button>
+  <button role="tab" id="tab-spirits" aria-controls="panel-spirits" aria-selected="false" tabindex="-1">Azmeri Spirits</button>
+</div>
+<div role="tabpanel" id="panel-exiles" aria-labelledby="tab-exiles">
 <main class="wrap" id="main" hidden>
   <section class="verdict" aria-live="polite">
     <div class="picks">
@@ -90,7 +95,85 @@
     <p class="muted">Sources: prices from <a href="https://poe.ninja/poe2/economy">poe.ninja</a>; drop pool from the <a href="https://www.poe2wiki.net/wiki/Drop-restricted_item">PoE2 wiki</a> (CC BY-NC-SA 3.0, through <a href="https://github.com/guybnd/woke-poe-trade">woke-poe-trade</a>), checked against <a href="https://rankedboost.com/path-of-exile-2/uniques/">RankedBoost</a> and <a href="https://exiledb.com/tools/chance">ExileDB</a>; passive text from <a href="https://poe2db.tw/us/Rogue_Exile">PoE2DB</a> and <a href="https://repoe-fork.github.io/poe2/">RePoE</a>; chase unique rarity from <a href="https://exiledata.com/ritual/rites">ExileData</a>, <a href="https://www.poe-vault.com/poe2/news/mythic-uniques-finally-get-a-drop-rate-buff-in-poe-2">PoE Vault</a> and <a href="https://maxroll.gg/poe2/meta/best-unique-items-to-chance">Maxroll</a>. Fan-made; not affiliated with Grinding Gear Games.</p>
   </section>
 </main>
+</div>
+<div role="tabpanel" id="panel-spirits" aria-labelledby="tab-spirits" hidden>
+<p class="wrap" id="spError" hidden></p>
+<main class="wrap" id="spMain" hidden>
+  <section class="verdict" aria-live="polite">
+    <div class="picks">
+      <div><span class="node">Unseen Rivers</span><strong id="spType"></strong></div>
+      <div><span class="node">Maps to run</span><strong id="spBiome"></strong></div>
+      <div><span class="node">Sacred Sap</span><strong id="spSap"></strong></div>
+      <div><span class="node">Unique tablet</span><strong id="spTablet"></strong></div>
+    </div>
+    <ul id="spWhy"></ul>
+  </section>
+
+  <section>
+    <h2>Bloodbound Feeder maps</h2>
+    <p>A Bloodbound Feeder is an Azmeri spirit made of bats. It cannot possess anything, but each monster it touches can drop a Bat Idol: 2% for a Rare, 10% for a Unique. No other source is known.</p>
+    <p id="spFeeder" class="callout"></p>
+    <p>Two ways to get one: a Hunting Grounds map near a castle your faction holds, if its modifier is Bloodbound Feeder, or an Anoint in Blood tablet that reads “Map contains a Bloodbound Feeder”. The tablet comes with other modifiers too, so check that line before you buy. poe.ninja lists one price for all versions.</p>
+    <p>Guides only confirm the drop in Hunting Grounds. The tablet adds the same spirit in the game files, so it should work too, but try one tablet before you buy more.</p>
+  </section>
+
+  <section>
+    <h2>Every spirit type and biome</h2>
+    <p class="muted" id="spGridNote"></p>
+    <div class="scroll"><table class="grid" id="spGrid"></table></div>
+  </section>
+
+  <section>
+    <h2 id="spDriversTitle"></h2>
+    <p class="muted">Average divines per 100 spirits from each idol.</p>
+    <div id="spBars" class="bars"></div>
+    <details><summary>Every idol in this setup</summary><div class="scroll"><table class="list" id="spRows"></table></div></details>
+    <details><summary id="spOutSummary"></summary>
+      <p class="muted">These have a price on poe.ninja, but following spirits will not get you one right now.</p>
+      <div class="scroll"><table class="list" id="spOut"></table></div></details>
+  </section>
+
+  <section>
+    <h2>Which spirit to follow</h2>
+    <p>Average idol value of one possessed monster. Each spirit only drops its own idols, and nothing on the atlas blocks a spirit.</p>
+    <div class="scroll"><table class="list" id="spWorth"></table></div>
+  </section>
+
+  <section>
+    <h2>Atlas passives to take</h2>
+    <table class="list nodes"><tbody>
+      <tr><th scope="row">Delwyn's Tracking</th><td>300% increased chance of Azmeri Spirits</td></tr>
+      <tr><th scope="row">The Chosen Path</th><td>Pick Azmeri Spirits: 300% increased chance</td></tr>
+      <tr><th scope="row">Light of the Draíocht</th><td>Spirits may be Sacred, and may possess map bosses. Without it there are no Rabbit or Fox Idols</td></tr>
+      <tr><th scope="row">Unseen Rivers</th><td>100% increased chance of <b data-sp-type></b> spirits</td></tr>
+      <tr><th scope="row">Spirit-Touched Spoils</th><td>50% increased chance to drop Idols and Rites of Passage, and some spirits are released again on death</td></tr>
+      <tr><th scope="row">Sacred Sap</th><td><b data-sp-sap></b>. Purified: 25% increased chance of Sacred Spirits. Commingled: a second spirit joins each Sacred one</td></tr>
+      <tr><th scope="row">Overlord's Influence</th><td>Pick Azmeri Spirit: one more in maps with a Powerful Map Boss</td></tr>
+      <tr><th scope="row">On the Wind</th><td>Your choice. It changes how spirits move, not what they drop. Trapped holds them until you are ready</td></tr>
+      <tr><th scope="row">Grass Adept</th><td>If you run Grass maps: 100% increased chance of spirits there, 20% increased chance for them to be Sacred</td></tr>
+    </tbody></table>
+    <p>On the other tablets, look for “Map contains 1 additional Azmeri Spirit” and “increased chance to contain Azmeri Spirits”. Overseer Tablets can also add 1–2 spirits.</p>
+  </section>
+
+  <section>
+    <h2>Assumptions</h2>
+    <p id="spRobust"></p>
+    <form id="spOpts" class="opts"></form>
+    <button id="spReset">Reset assumptions</button>
+  </section>
+
+  <section class="method">
+    <h2>How it works</h2>
+    <p>The model takes the share of spirits that will be each animal, from the game's spawn weights, the biome and your atlas choices. It multiplies that by the chance of an idol, by the idol's share of that animal's drops, and by its price.</p>
+    <p>Spawn weights, biome bonuses, idol lists and the split between them come from the game files, version 1.0.1. The chance of an idol per possessed monster is not published. The 15% and 100% used here are two numbers next to the idol lists in those files, and reading them as that chance is a guess.</p>
+    <p>Left out: Rites of Passage, which possessed monsters also drop and which sell for far more than any idol, because their drop chance is unknown. Also rare items, currency, released spirits and the time a map takes. More spirits help all of these, whichever type you pick.</p>
+    <p class="muted">Sources: prices from <a href="https://poe.ninja/poe2/economy">poe.ninja</a>; spirit data from the PoE2 game files, checked against <a href="https://raiddex.com/en/path-of-exile-2/farming">Raiddex</a>; passive text from <a href="https://poe2db.tw/us/Azmeri_Spirit">PoE2DB</a> and <a href="https://repoe-fork.github.io/poe2/">RePoE</a>; the Primate change from the <a href="https://www.poe2.dev/news/patch-notes/101-patch-notes">1.0.1 patch notes</a>; Bodach drops from <a href="https://maxroll.gg/poe2/resources/boss-loot-table-cheat-sheet">Maxroll</a>; the Bat Idol rate from one player's estimate in a community guide. Fan-made; not affiliated with Grinding Gear Games.</p>
+  </section>
+</main>
+</div>
 <div id="tip" role="tooltip" hidden></div>
 <script type="module" src="app.js"></script>
+<script type="module" src="spirits.js"></script>
+<script type="module" src="tabs.js"></script>
 </body>
 </html>
