@@ -88,7 +88,7 @@ test('a thinly traded low tier cannot outweigh the tier above it', () => {
 
 test('increases of one kind are worth less the more you have', () => {
   const g = (x) => A.gains(ctx, { ...o, ...x }).journey;
-  assert.ok(g({ rarity: 4 }).rarity < g({ rarity: 0.5 }).rarity);
+  assert.ok(g({ mapRarity: 1 }).rarity < g({ mapRarity: 0.1 }).rarity);
   near(g({ effectiveness: 0 }).effect, 0.125 * o.income);
 });
 

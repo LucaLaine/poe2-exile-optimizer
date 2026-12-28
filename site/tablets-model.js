@@ -16,6 +16,7 @@ export const SETUP = { slots: 3, exceptional: true, divine: true, matriarch: tru
 
 /** Inputs only this tab needs. Everything else comes from the Atlas Tree tab's assumptions. */
 export const ASSUMPTIONS = {
+  leagueLoot: { v: 0.5, lo: 0.15, hi: 2, label: 'Loot from the league content on your tablets (div per map)', hint: 'What Breach, Abyss, Delirium and other added monsters drop, without tablet modifiers. Rarity and effectiveness raise this too.' },
   rareChest: { v: 0.005, lo: 0.001, hi: 0.02, label: 'Contents of one additional Rare Chest (div)', hint: 'All ordinary chests of a map together come to about 0.02 on the Atlas Tree tab’s numbers.' },
   waystones: { v: 0, label: 'Your own value for a Waystone Quantity modifier (div per map)', hint: 'Zero unless you run out of Waystones or sell them.' },
   gold: { v: 0, label: 'Your own value for a Gold modifier (div per map)' },
@@ -97,23 +98,26 @@ export function addTablet(s, tablet, byId, effect) {
 }
 /** Divines per map with these stats, split by source. */
 export function income(env, s) {
-  const { x, average: avg } = env, D = x.income, k = s.mapMods, more = (v) => (1 + v) ** k;
-  const rareLoot = D * x.rareShare, bossLoot = D * A.BOSS_SHARE, packLoot = Math.max(0, D - rareLoot - bossLoot), magicLoot = packLoot * x.magicShare;
+  const { x, average: avg } = env, D = x.income, L = env.own.leagueLoot, k = s.mapMods, more = (v) => (1 + v) ** k;
+  // League monsters count like the map's own: the same split between Rares and packs, and no map boss.
+  const rareLoot = (D + L) * x.rareShare, bossLoot = D * A.BOSS_SHARE, packLoot = Math.max(0, D - D * x.rareShare - bossLoot) + L * (1 - x.rareShare), magicLoot = packLoot * x.magicShare;
   const pull = x.rarityPull, H = A.DROPS_PER_EFFECTIVENESS, N = A.NODES;
   const effect = (1 + H * ((1 + x.effectiveness + s.effect) * more(avg.effect) - 1)) / (1 + H * x.effectiveness);
-  const rarity = 1 + pull * ((1 + x.rarity + s.rarity + RULES.rarityPerMapMod * k) * more(avg.rarity) / (1 + x.rarity) - 1);
+  // Tablet rarity adds to the atlas's map rarity. Gear is a separate multiplier, so it does not make tablets weaker.
+  const own = 1 + N.monsterRarity + x.rareShare * x.mods;
+  const rarity = 1 + pull * ((1 + x.mapRarity + s.rarity) * more(avg.rarity) / (1 + x.mapRarity) * (own + RULES.rarityPerMapMod * k) / own - 1);
   const pack = (1 + x.packSize + s.pack) * more(avg.pack) / (1 + x.packSize);
   const magic = (1 + N.magicIncrease + s.magic + s.monsterRarity) * more(avg.monsterRarity) / (1 + N.magicIncrease);
   const rare = (1 + N.rareIncrease + s.rare + s.monsterRarity) * more(avg.monsterRarity) / (1 + N.rareIncrease);
   const modifiers = (1 + N.rareModifiers + s.monsterRarity) * more(avg.monsterRarity) / (1 + N.rareModifiers) - 1;
-  const rareWorth = 1 + x.mods * modifiers / (1 + x.rarity + x.mods) * pull;
-  const bossWorth = 1 + pull * RULES.modifierRarity * s.uniqueMods / (1 + x.rarity);
+  const rareWorth = 1 + x.mods * modifiers / (1 + N.monsterRarity + x.mods) * pull;
+  const bossWorth = 1 + pull * RULES.modifierRarity * s.uniqueMods / (1 + N.monsterRarity + x.mods); // a boss's own rarity is not published; taken as a Rare's
   const monsters = effect * rarity;
   const out = { loot: monsters * ((packLoot - magicLoot) * pack + magicLoot * pack * magic + rareLoot * rare * rareWorth + bossLoot * bossWorth) };
   for (const m in A.MECHANICS) out[m] = 0;
   for (const e of env.mechanics) {
     const count = Math.min(1, e.rate + e.base * s[`more_${e.m}`]) + s[`add_${e.m}`];
-    out[e.m] += count * (e.own + (e.m === 'essence' ? N.essencePerMod * k * env.essence : 0) + e.monsters * monsters) / env.biomes;
+    out[e.m] += count * (e.own * (e.m === 'box' ? rarity : 1) + (e.m === 'essence' ? N.essencePerMod * k * env.essence : 0) + e.monsters * monsters) / env.biomes;
   }
   out.chests = s.chests * env.own.rareChest * rarity;
   out.overseer = s.overseer * env.overseer;
@@ -123,7 +127,7 @@ export function income(env, s) {
 const total = (o) => { let t = 0; for (const k in o) t += o[k]; return t; };
 export const worth = (env, s) => total(income(env, s));
 
-/** Gain of a set of tablets over a map with none. n: how many will share the map, for tablet effect. */
+/** Gain of a set of tablets over the same map without their modifiers. n: how many will share the map, for tablet effect. */
 export function evaluate(env, mods, tablets, n = tablets.length) {
   const byId = mods instanceof Map ? mods : new Map(mods.map((m) => [m.id, m])), effect = tabletEffect(env.setup, n), stats = empty();
   for (const t of tablets) addTablet(stats, t, byId, effect);
@@ -173,6 +177,17 @@ export function best(env, mods, fixed = []) {
   return plan;
 }
 
+/** The league loot per map above which the tablets that are best on a rich map (limit) beat the plan. Null if none do. */
+export function turningPoint(ctx, a, data, setup, own, mods, plan, limit = 4) {
+  if (own.leagueLoot >= limit) return null;
+  const at = (leagueLoot) => environment(ctx, a, data, setup, { ...own, leagueLoot }), rich = best(at(limit), mods);
+  const lead = (loot) => { const env = at(loot); return evaluate(env, mods, rich, setup.slots).total - evaluate(env, mods, plan, setup.slots).total; };
+  if (lead(limit) < 1e-6) return null;
+  let lo = own.leagueLoot, hi = limit;
+  while (hi - lo > 0.005) { const mid = (lo + hi) / 2; if (lead(mid) > 0) hi = mid; else lo = mid; }
+  return { loot: hi, plan: rich };
+}
+
 /** What each tablet adds on top of the others, per map and over its life. The bonus for running n tablets stays in place. */
 export function tabletWorth(env, mods, data, tablets, n = env.setup.slots) {
   const all = evaluate(env, mods, tablets, n).total;
@@ -192,14 +207,35 @@ export function weights(env, mods, bought, n, only = null) {
   return mods.filter((m) => env.valued(m) && (!only || only.includes(m.id))).map((m) => ({ id: m.id, trade: m.trade, text: m.text,
     weight: +((worth(env, addTablet({ ...have }, { base: ANY, mods: [{ id: m.id, roll: mean(m) }] }, byId, effect)) - now) / mean(m) * 1000).toPrecision(3) })).filter((w) => w.weight > 0).sort((p, q) => q.weight - p.weight);
 }
-/** The tablets still to buy, in order, with the weights and minimum sum for the first of them. */
-export function nextSearch(env, mods, tablets, { wide = false, quality = 0.8, index = null } = {}) {
+/** The tablets still to buy, in order, with the weights and minimum sum for the first of them.
+ * Every modifier with a value is weighed, so any mix worth as much shows up. exact: weigh only the ones planned. */
+export function nextSearch(env, mods, tablets, { exact = false, quality = 0.8, index = null } = {}) {
   const left = tablets.flatMap((t, i) => (t.bought ? [] : [i]));
   if (!left.length) return null;
   const i = left.includes(index) ? index : left[0], t = tablets[i], bought = tablets.filter((k) => k.bought);
-  const w = weights(env, mods, bought, tablets.length, wide ? null : t.mods.map((m) => m.id));
+  const w = weights(env, mods, bought, tablets.length, exact ? t.mods.map((m) => m.id) : null);
   const sum = t.mods.reduce((s, m) => s + m.roll * (w.find((k) => k.id === m.id)?.weight ?? 0), 0);
   return { index: i, left: left.length, done: bought.length, tablet: t, weights: w, sum, min: +(sum * quality).toPrecision(3) };
+}
+
+/** What one tablet adds on top of those already bought, in a map that will hold n: per map, and over the uses it has left. */
+export function tabletValue(env, mods, data, bought, tablet, n, uses = data.uses) {
+  const byId = new Map(mods.map((m) => [m.id, m])), effect = tabletEffect(env.setup, n), have = empty();
+  for (const t of bought) addTablet(have, t, byId, effect);
+  const perMap = worth(env, addTablet({ ...have }, tablet, byId, effect)) - worth(env, have);
+  return { perMap, life: perMap * life({ uses }, env.setup) };
+}
+const plain = (t) => t.toLowerCase().replace(/\(\d+[-–]\d+\)/g, '').replace(/\ban? additional/, '1 additional').replace(/\d+/, '#').replace(/ (found )?in map\b/, '').replace(/s\b/g, '').replace(/\s+/g, ' ').trim();
+/** Reads a tablet copied from the game or the trade site. Only modifiers of the base pool are kept. Null if it is not a tablet. */
+export function parseTablet(data, mods, text) {
+  const lines = text.split(/\r?\n/).map((l) => l.trim()), base = data.bases.find((b) => lines.some((l) => l.includes(b.name)))?.name, found = [];
+  for (const l of lines) {
+    const m = mods.find((k) => plain(k.text.replace('#', '1')) === plain(l)); if (!m || found.some((x) => x.id === m.id)) continue;
+    const roll = +(l.match(/\d+/)?.[0] ?? 1); found.push({ id: m.id, roll: Math.min(m.max, Math.max(m.min, roll)) });
+  }
+  if (!base && !found.length) return null;
+  const uses = text.match(/(\d+) uses? remaining/i);
+  return { base: base ?? ANY, mods: found, uses: uses ? +uses[1] : null };
 }
 
 /** Trade search bodies. maxExalted: price cap in Exalted Orb equivalents, the only cap that keeps listings in every currency. */
@@ -235,7 +271,7 @@ export function stress(ctx, a, data, setup, own, mods, { draws = 60, seed = 11, 
     const draw = (v, r) => (v / r.v || 0) * r.lo * (r.hi / r.lo) ** rnd();
     for (const [k, r] of Object.entries(A.ASSUMPTIONS)) { x[k] = draw(a[k], r); if (r.pct && r.hi <= 1) x[k] = Math.min(1, x[k]); }
     if (x.rareShare > 1 - A.BOSS_SHARE) x.rareShare = 1 - A.BOSS_SHARE;
-    o.rareChest = draw(own.rareChest, ASSUMPTIONS.rareChest);
+    for (const [k, r] of Object.entries(ASSUMPTIONS)) if (r.lo) o[k] = draw(own[k], r);
     const env = environment(ctx, x, data, setup, o), list = modValues(env, mods), seen = { prefix: 0, suffix: 0 };
     for (const m of list) { const r = out.get(m.id); r.values.push(m.avg); if (seen[m.affix]++ < 2) r.top += 1 / draws; }
     plans.forEach((p, j) => gains[j].values.push(evaluate(env, mods, p, setup.slots).gain));

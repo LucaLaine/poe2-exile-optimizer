@@ -46,9 +46,25 @@ test('increased chance multiplies the base chance, grows with tablet effect and 
 test('percent bonuses match the atlas model, and further ones are worth less', () => {
   const env = envOf({ matriarch: false }), x = env.x;
   const loot = T.evaluate(env, mods, [{ base: T.ANY, mods: [{ id: id(EFFECT), roll: 10 }] }]).parts.loot;
-  near(loot, x.income * 0.05 / (1 + 0.5 * x.effectiveness), 1e-9);
+  near(loot, (x.income + env.own.leagueLoot) * 0.05 / (1 + 0.5 * x.effectiveness), 1e-9);
   assert.ok(value(envOf({}, { packSize: 1 }), 'map_pack_size_+%').avg < value(envOf({}, { packSize: 0.1 }), 'map_pack_size_+%').avg);
   const m = value(envOf(), EFFECT); assert.ok(m.lo < m.avg && m.avg < m.hi);
+});
+
+test('tablet rarity adds only to map rarity, and lifts league loot and strongboxes', () => {
+  const env = envOf({ matriarch: false }), x = env.x, RARITY = 'map_item_drop_rarity_+%', r = T.evaluate(env, mods, [{ base: T.ANY, mods: [{ id: id(RARITY), roll: 10 }] }]);
+  const more = x.rarityPull * 0.1 / 1.12; // Matriarch's Power is the 12
+  near(r.parts.loot, (x.income + env.own.leagueLoot) * more);
+  assert.ok(r.parts.box > 0 && r.parts.circle > 0);
+  const rich = envOf({}, {}, { leagueLoot: 3 });
+  assert.ok(value(rich, RARITY).avg > value(rich, EXILE).avg && value(rich, EFFECT).avg > value(rich, EXILE).avg);
+});
+
+test('the turning point is where the best tablets really change', () => {
+  const poor = { ...T.DEFAULTS, leagueLoot: 0.15 }, plan = T.best(envOf({}, {}, poor), mods), t = T.turningPoint(ctx, A.DEFAULTS, data, T.SETUP, poor, mods, plan);
+  const lead = (leagueLoot) => { const env = envOf({}, {}, { leagueLoot }); return T.evaluate(env, mods, t.plan).gain - T.evaluate(env, mods, plan).gain; };
+  assert.ok(t.loot > 0.15 && lead(t.loot + 0.02) > 0 && lead(t.loot - 0.02) < 0);
+  assert.equal(T.turningPoint(ctx, A.DEFAULTS, data, T.SETUP, { ...T.DEFAULTS, leagueLoot: 5 }, mods, plan), null);
 });
 
 test('Waystones, gold and experience are worth nothing until the visitor says so', () => {
@@ -60,7 +76,7 @@ test('Waystones, gold and experience are worth nothing until the visitor says so
 test('no bonus counts before a tablet is in the map', () => {
   const env = envOf(), r = T.evaluate(env, mods, []);
   near(r.gain, 0); near(r.parts.loot, 0);
-  near(T.income(env, T.empty()).loot, A.DEFAULTS.income * (1 - A.DEFAULTS.tabletShare));
+  near(T.income(env, T.empty()).loot, A.DEFAULTS.income * (1 - A.DEFAULTS.tabletShare) + T.DEFAULTS.leagueLoot);
 });
 
 test('crafting rules: two of each affix, one of a group, roll range, room from the passives', () => {
@@ -121,14 +137,14 @@ test('searches step through the plan, and weights follow what is already bought'
 });
 
 test('a weight times the roll is the value of the modifier', () => {
-  const env = envOf(), s = T.nextSearch(env, mods, [tab(EXILE, EFFECT)].concat(tab(), tab()));
+  const env = envOf(), s = T.nextSearch(env, mods, [tab(EXILE, EFFECT)].concat(tab(), tab()), { exact: true });
   const got = s.weights.find((w) => w.id === id(EXILE)).weight; near(got, value(env, EXILE).avg * 1000, 5e-3);
   near(s.weights.find((w) => w.id === id(EFFECT)).weight * 12.5, value(env, EFFECT).avg * 1000, 5e-3);
   near(s.min, s.sum * 0.8, 5e-3);
 });
 
 test('the generated queries', () => {
-  const env = envOf(), plan = T.best(env, mods), s = T.nextSearch(env, mods, plan), q = T.weightedQuery(s, { maxExalted: 700.4 });
+  const env = envOf(), plan = T.best(env, mods), s = T.nextSearch(env, mods, plan, { exact: true }), q = T.weightedQuery(s, { maxExalted: 700.4 });
   const [sum, uses] = q.query.stats;
   assert.equal(sum.type, 'weight'); assert.equal(sum.value.min, s.min); assert.equal(sum.filters.length, 4);
   for (const f of sum.filters) { assert.ok(f.value.weight > 0); assert.ok(mods.some((m) => m.trade === f.id)); }
@@ -138,13 +154,23 @@ test('the generated queries', () => {
   assert.deepEqual(q.query.filters.trade_filters.filters.price, { max: 700 }); // no currency, so nothing is hidden
   assert.deepEqual(q.sort, { price: 'asc' });
   assert.deepEqual(T.weightedQuery(s, { sort: 'value' }).sort, { 'statgroup.0': 'desc' });
-  const wide = T.nextSearch(env, mods, plan, { wide: true });
+  const wide = T.nextSearch(env, mods, plan); // the default weighs everything, so a different mix of equal value also passes
   assert.equal(wide.weights.length, 21); near(wide.sum, s.sum, 1e-6);
   assert.ok(!('type' in T.weightedQuery(T.nextSearch(env, mods, plan, { index: 1 })).query));
   const exact = T.exactQuery(tab(EXILE, EFFECT), mods);
   assert.deepEqual(exact.query.stats[0].filters.slice(1), [{ id: mod(EXILE).trade }, { id: mod(EFFECT).trade, value: { min: 10 } }]);
   const url = new URL(T.tradeUrl('Conquerors of Wraeclast', q));
   assert.equal(url.pathname, '/trade2/search/poe2/Conquerors%20of%20Wraeclast'); assert.deepEqual(JSON.parse(url.searchParams.get('q')), JSON.parse(JSON.stringify(q)));
+});
+
+test('a copied listing is read and valued like the same tablet built by hand', () => {
+  const text = 'Item Class: Tablets\nRarity: Rare\nDoom Slate\nBreach Tablet\n--------\nItem Level: 80\n--------\nAdds an Otherworldy Breach to a Map\n7 uses remaining\n--------\n9% increased Rarity of Items found in Map\n6(5-7)% increased Pack Size in Map\nMap contains an additional Strongbox\nMap has 72% increased chance to contain Azmeri Spirits\n--------';
+  const got = T.parseTablet(data, mods, text), env = envOf();
+  assert.equal(got.base, 'Breach Tablet'); assert.equal(got.uses, 7);
+  assert.deepEqual(got.mods, [['map_item_drop_rarity_+%', 9], ['map_pack_size_+%', 6], ['map_num_extra_strongboxes', 1], [SPIRITS, 72]].map(([s, roll]) => ({ id: id(s), roll })));
+  const v = T.tabletValue(env, mods, data, [], got, 3, got.uses); near(v.perMap, T.evaluate(env, mods, [got], 3).gain); near(v.life, v.perMap * 7 / 0.92);
+  for (const m of mods) assert.deepEqual(T.parseTablet(data, mods, T.line(m, m.max))?.mods, [{ id: m.id, roll: m.max }], m.text);
+  assert.equal(T.parseTablet(data, mods, 'Rarity: Currency\nDivine Orb'), null);
 });
 
 test('the stress test is repeatable and its ranges make sense', () => {

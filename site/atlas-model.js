@@ -16,6 +16,8 @@ export const NODES = {
   exilePairs: 0.1, openTwice: 0.15, doubleBoss: 0.1, encrusted: 0.1, shrineSpirit: 0.1, circleSpirit: 0.1,
   bossModifier: 0.25, cleansedModifier: 0.25, fracturing: 0.05,
   rareIncrease: 0.75, magicIncrease: 1.1, rareModifiers: 1.3, perfect: 0.3,
+  mapRarity: 0.12,            // Matriarch's Power: the only general increased map rarity outside the wheels
+  monsterRarity: 0.42,        // Patriarch's Power at six map modifiers, Eons of Escalation at three tablet types
   tabletPerTablet: 0.05, cartography: -0.25, tablets: 3,
 };
 export const DROPS_PER_EFFECTIVENESS = 0.5; // game text: every 2% effectiveness gives 1% more items
@@ -33,7 +35,7 @@ export const ASSUMPTIONS = {
   magicShare: { v: 0.6, lo: 0.4, hi: 0.8, pct: 1, group: 'maps', label: 'Share of the remaining monster loot from Magic packs (%)' },
   packSize: { v: 0.3, lo: 0.1, hi: 0.8, pct: 1, group: 'maps', label: 'Increased pack size you already have (%)', hint: 'Bonuses of one kind add up, so each new one is worth less.' },
   effectiveness: { v: 0.2, lo: 0.05, hi: 0.8, pct: 1, group: 'maps', label: 'Increased effectiveness you already have (%)' },
-  rarity: { v: 1.5, lo: 0.5, hi: 4, pct: 1, group: 'maps', label: 'Increased rarity you already have (%)', hint: 'Gear, waystones, tablets and passives together.' },
+  mapRarity: { v: 0.12, lo: 0.06, hi: 0.3, pct: 1, group: 'maps', label: 'Increased map rarity from your atlas (%)', hint: 'Matriarch’s Power gives 12. Do not add gear or Waystones: those multiply separately, so they are already in your loot per map.' },
   rarityPull: { v: 0.6, lo: 0.3, hi: 1, pct: 1, group: 'maps', label: 'Loot value that follows rarity (%)', hint: 'At 100, 1% more rarity means 1% more income.' },
   mods: { v: 3, lo: 2, hi: 4.5, group: 'maps', label: 'Modifiers per Rare monster' },
   extraRare: { v: 0.1, lo: 0.03, hi: 0.25, pct: 1, group: 'maps', label: 'Base chance of an additional Rare in a Rare pack (%)' },
@@ -179,16 +181,17 @@ export function gains(ctx, a, noise = {}) {
   const pack = packLoot / a.packs, rare = rareLoot / a.rares;
 
   // Monster bonuses: increases of one kind add up, so a new one is divided by what is already there.
+  // Rarity has three pools that multiply with each other: the player's gear, the map (atlas, tablets, waystones) and the monster.
   const more = {
-    pack: (x) => x / (1 + a.packSize), rarity: (x) => x / (1 + a.rarity) * a.rarityPull,
+    pack: (x) => x / (1 + a.packSize), rarity: (x) => x / (1 + a.mapRarity) * a.rarityPull,
     effect: (x) => DROPS_PER_EFFECTIVENESS * x / (1 + DROPS_PER_EFFECTIVENESS * a.effectiveness),
-    mods: (x) => a.mods * x / (1 + NODES.rareModifiers) / (1 + a.rarity + a.mods) * a.rarityPull, // each modifier: +100% rarity
+    mods: (x) => a.mods * x / (1 + NODES.rareModifiers) / (1 + NODES.monsterRarity + a.mods) * a.rarityPull, // each modifier: +100% rarity
     extraRare: (x) => a.extraRare * x / (1 + a.extraRare),
     rarePacks: (x) => x / (1 + NODES.rareIncrease),
   };
   out.journey = { pack: more.pack(0.1) * packLoot, effect: more.effect(0.25) * D, rarity: more.rarity(0.15) * D };
-  out.throngs = { adapt: 0.25 / (2 + a.rarity) * a.rarityPull * magicLoot, swarm: more.pack(0.3) * magicLoot };
-  out.nemesis = { effect: more.effect(0.25) * rareLoot, mods: more.mods(0.5) * rareLoot, extra: more.extraRare(0.75) * rareLoot, rarity: 0.15 / (1 + a.rarity + a.mods) * a.rarityPull * rareLoot };
+  out.throngs = { adapt: 0.25 / (2 + NODES.monsterRarity) * a.rarityPull * magicLoot, swarm: more.pack(0.3) * magicLoot };
+  out.nemesis = { effect: more.effect(0.25) * rareLoot, mods: more.mods(0.5) * rareLoot, extra: more.extraRare(0.75) * rareLoot, rarity: 0.15 / (1 + NODES.monsterRarity + a.mods) * a.rarityPull * rareLoot };
 
   // Essences: both wheels change the same pool, so they are solved together.
   const pool = ctx.pools[`${a.essenceCap}false`], ess = { ev: -1 }, all = { w: 0, v: 0 };
@@ -208,7 +211,7 @@ export function gains(ctx, a, noise = {}) {
 
   // One encounter with each mechanic. Everything but its own drops is monster loot, so it scales with income per map.
   const exile = (a.jackpots ? ctx.exile.ev : ctx.exile.steadyEv) * a.exileScale * (1 + NODES.exilePairs);
-  const sp = ctx.spirit, so = { ...sp.opts, gain: sp.opts.gain * a.spiritGain, rareValue: rare, rareDrops: a.rareDrops, rarity: a.rarity, mods: a.mods, rarityPull: a.rarityPull }, spirits = {};
+  const sp = ctx.spirit, so = { ...sp.opts, gain: sp.opts.gain * a.spiritGain, rareValue: rare, rareDrops: a.rareDrops, mods: a.mods, rarityPull: a.rarityPull }, spirits = {};
   /** One spirit: idols and Rites are its own drops, the rest is extra loot from the monsters it possesses. */
   const spirit = (b, clean) => (spirits[`${b}|${clean}`] ??= b ? oneSpirit(b, clean) : meanOf(Object.keys(BIOMES).map((x) => spirit(x, clean))));
   const meanOf = (l) => Object.fromEntries(['own', 'monsters', 'possessed', 'rites'].map((k) => [k, mean(l.map((x) => x[k]))]));
@@ -228,8 +231,8 @@ export function gains(ctx, a, noise = {}) {
       case 'shrine': return { own: NODES.shrineSpirit * spirit(b, false).own, monsters: (a.shrinePacks + 1 + (b === 'water' ? 1 : 0)) * pack + rare + NODES.shrineSpirit * spirit(b, false).monsters };
       case 'essence': return { own: (perMonster + (on && state === 'corrupted' ? 1 : 0)) * (b === 'desert' ? essDesert : ess.ev), monsters: rare };
       case 'box': return { own: a.boxLoot * (1 + NODES.openTwice) * (on && state === 'corrupted' ? a.boxCorrupt : 1), monsters: (a.boxPacks + 1) * pack + 0.4 * rare }; // 20% Secured, about two Rare packs
-      case 'circle': return { own: a.circleBoss * (1 + NODES.doubleBoss) + NODES.encrusted * 3 * ess.ev + (b === 'grass' ? NODES.circleSpirit * spirit(b, false).own : 0) +
-        (on && state === 'cleansed' ? fracturing * (1 + NODES.doubleBoss) : 0), monsters: b === 'grass' ? NODES.circleSpirit * spirit(b, false).monsters : 0 };
+      case 'circle': return { own: NODES.encrusted * 3 * ess.ev + (b === 'grass' ? NODES.circleSpirit * spirit(b, false).own : 0) +
+        (on && state === 'cleansed' ? fracturing * (1 + NODES.doubleBoss) : 0), monsters: a.circleBoss * (1 + NODES.doubleBoss) + (b === 'grass' ? NODES.circleSpirit * spirit(b, false).monsters : 0) };
     }
   };
   const total = (e) => e.own + e.monsters, seen = {};
@@ -251,7 +254,7 @@ export function gains(ctx, a, noise = {}) {
   out.forest = { uncut: 0.6 * a.uncut * a.uncutValue, lineage: 0.6 * a.lineage * lineage, rares: 0.18 / (1 + NODES.rareIncrease + 0.3) * rareLoot };
   const adept = {
     desert: more.mods(0.2) * rareLoot + more.extraRare(0.15) * rareLoot,
-    water: 0.2 / (1 + NODES.magicIncrease) * magicLoot + 0.25 / (2 + a.rarity) * a.rarityPull * magicLoot,
+    water: 0.2 / (1 + NODES.magicIncrease) * magicLoot + 0.25 / (2 + NODES.monsterRarity) * a.rarityPull * magicLoot,
     grass: more.pack(0.06) * packLoot,
     mountain: 0.2 * a.chestShare * D,
     swamp: 0.15 * Math.max(0, BOSS_SHARE * D - rare),

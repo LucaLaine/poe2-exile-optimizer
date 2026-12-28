@@ -32,6 +32,8 @@ const MAGIC_INFLUENCED = 0.5;       // ASSUMPTION: share of empowerment that com
 const GENERATIONS = 12;             // a map runs out of monsters, so no chain is followed further than this
 export const RITE = 'Rite of Passage';
 
+const MONSTER_RARITY = 0.42; // Patriarch's Power and Eons of Escalation, as on the atlas tab
+
 export const DEFAULTS = {
   ordinary: 0.15,        // chance of an idol per possessed monster, before atlas: our reading of an unlabelled game value
   sacred: 1,             // the same for sacred spirits
@@ -46,7 +48,7 @@ export const DEFAULTS = {
   beasts: 0.3,           // ASSUMPTION: share of possessed monsters in Forest maps that are Beasts
   rareValue: 0.025,      // ASSUMPTION: loot from one ordinary Rare monster, in divines (the atlas tab's 0.5 div a map)
   rareDrops: 6,          // ASSUMPTION: items a Rare monster drops
-  rarity: 1.5, mods: 3, rarityPull: 0.6, // the atlas tab's usual values
+  mods: 3, rarityPull: 0.6, // the atlas tab's usual values
   primate: false,        // Spirit of the Primate can spawn
   minTrades: 5,          // idols traded per day below this = price not trusted
   flatShare: 0.5,        // ASSUMPTION: share of spirits from flat '+1 spirit' sources, which Grass Adept does not raise
@@ -101,7 +103,7 @@ export function chains(o, { sap, biome, extraGain = 0 } = {}) {
   const settle = (e) => Math.min(max, Math.max(min, e));
   const perPoint = (o.spoils ? NODES.spoilsRelease : 0) + (biome === 'forest' ? NODES.forestRelease * o.beasts : 0);
   const chance = (base, e) => Math.min(1, base * (1 + (o.spoils ? NODES.spoils : 0) + (o.empowerment ? e / 100 : 0)));
-  const pull = o.rarityPull / (1 + o.rarity + o.mods);
+  const pull = o.rarityPull / (1 + MONSTER_RARITY + o.mods); // the monster's own rarity pool; gear and map rarity multiply it
   const run = (startSacred) => {
     const sum = { empowerment: settle(gain), release: 0, monsters: 0, ordinary: 0, sacred: 0, loot: 0, typeLoot: 0 };
     const visit = (weight, e, sacred, depth) => {

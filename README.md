@@ -13,7 +13,7 @@ A second tab, [Azmeri Spirits](https://lucalaine.github.io/poe2-exile-optimizer/
 
 The [Atlas Tree](https://lucalaine.github.io/poe2-exile-optimizer/#atlas) tab picks the best option on all 30 multi-choice wheels of the core atlas tree, taking Rogue Exiles, Azmeri Spirits, Shrines, Essences, Strongboxes and Summoning Circles together, and says how firm each pick is.
 
-The [Tablets](https://lucalaine.github.io/poe2-exile-optimizer/#tablets) tab prices every modifier any tablet can roll, lets you build a set mod by mod within the crafting rules, and steps through one weighted trade search per tablet.
+The [Tablets](https://lucalaine.github.io/poe2-exile-optimizer/#tablets) tab prices every modifier any tablet can roll, lets you build a set mod by mod within the crafting rules, and steps through one weighted trade search per tablet. Each search scores every modifier that has a value, so cheaper mixes of equal value show up, and a pasted listing can be checked against its price.
 
 GitHub Actions refreshes the prices every three hours and redeploys the page.
 
@@ -103,7 +103,7 @@ After a patch, check `site/data/atlas.json` against the same tables. If one pric
 
 `gain = loot of the map with the tablets − loot of the same map without any`
 
-Encounters are worth what the Atlas Tree model says, on a map whose loot is first reduced by the share that tablets bring. Percent stats add up across tablets and with what you already have; chances stop at 100%. The search weights are what one point of each stat adds on top of the tablets already bought, in thousandths of a divine.
+Encounters are worth what the Atlas Tree model says, on a map whose ordinary loot is first reduced by the share that tablets bring. The league content on the tablets adds its own monster loot, which rarity, effectiveness and monster modifiers also raise. Percent stats add up across tablets and with what you already have; chances stop at 100%. The search weights are what one point of each stat adds on top of the tablets already bought, in thousandths of a divine.
 
 | Input | Status |
 | --- | --- |
@@ -112,6 +112,8 @@ Encounters are worth what the Atlas Tree model says, on a map whose loot is firs
 | What "1 additional random Modifier" brings | Game data: the average of the 32 Tier 16 waystone modifiers |
 | An Overseer Tablet triggers Overlord's Influence and Domain | Game data. That 20% of maps have a Powerful Map Boss anyway is a reading of `PowerfulMapBossChance` |
 | Slots per waystone modifier, 2 modifiers plus 1 per atlas node, same modifier on several tablets adds up | Reported in 1.0 guides |
+| Gear, map and monster rarity are separate pools that multiply | Reported by the community wiki and two tool sites; no official formula. Tablet rarity adds to the atlas's 12% (Matriarch's Power), which is game data |
+| League content on the tablets drops 0.5 div a map | Assumed. Players report 0.3 to 3 div for whole maps |
 | Trade stat ids | Hashed from the game's stat names, as Path of Building does. All 24 are in a trade stat list saved on 2026-12-27 |
 | Tablet effect does not raise an "additional 1" | Assumed |
 | A Rare Chest holds 0.005 div | Assumed |

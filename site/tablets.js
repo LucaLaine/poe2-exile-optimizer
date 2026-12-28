@@ -8,14 +8,16 @@ const pct = (x) => `${Math.round(x * 100)}%`;
 const div = (x) => (x < 0.0005 ? '0' : num(x)), plus = (x) => (Math.abs(x) < 0.0005 ? '0' : `${x < 0 ? '−' : '+'}${num(Math.abs(x))}`);
 const th = (t, right) => el('th', { scope: 'col', textContent: t, className: right ? 'r' : '' });
 const R = (t) => el('td', { className: 'r', textContent: t });
+/** “prefixes a and b, suffixes c and d”: how a set is worded everywhere. */
+const wording = (t) => ['prefix', 'suffix'].map((affix) => [affix, t.mods.map((m) => byId.get(m.id)).filter((m) => m.affix === affix).map((m) => lower(T.label(m)))]).filter(([, l]) => l.length).map(([affix, l]) => `${affix}${l.length > 1 ? 'es' : ''} ${l.join(' and ')}`).join(', ');
 const lower = (t) => t.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase());
-const PART = { loot: 'Better ordinary loot', ...A.MECHANICS, chests: 'Rare Chests', overseer: 'Overseer base: Powerful Map Boss', own: 'Your own values' };
+const PART = { loot: 'More and better monster loot', ...A.MECHANICS, chests: 'Rare Chests', overseer: 'Overseer base: Powerful Map Boss', own: 'Your own values' };
 /** Atlas Tree assumptions worth having at hand here. Changing one changes it on that tab too. */
-const SHARED = ['income', 'tabletShare', 'exileScale', 'riteScale', 'spiritScale', 'boxLoot', 'circleBoss', 'effectiveness', 'packSize', 'rarity', 'rareShare'];
+const SHARED = ['tabletShare', 'exileScale', 'riteScale', 'spiritScale', 'boxLoot', 'circleBoss', 'effectiveness', 'packSize', 'mapRarity', 'rarityPull', 'rareShare'];
 
 let data, mods, byId, base, env, best;
 let setup = { ...T.SETUP, ...store.get('setup', {}) }, own = { ...T.DEFAULTS, ...store.get('own', {}) };
-let search = { wide: false, quality: 0.8, sort: 'price', ...store.get('search', {}) };
+let search = { exact: false, quality: 0.8, sort: 'price', ...store.get('search', {}) };
 let plan = store.get('plan', null), active = 0, aim = null; // plan null: follow the best strategy as prices move
 if (!(setup.slots >= 1 && setup.slots <= 4)) setup.slots = T.SETUP.slots;
 
@@ -48,11 +50,11 @@ function card(t, i, worth) {
   const slots = ['prefix', 'suffix'].flatMap((affix) => {
     const on = t.mods.filter((m) => byId.get(m.id).affix === affix);
     return [...on.map((x) => {
-      const m = byId.get(x.id), text = el('span', { textContent: T.line(m, x.roll) });
+      const m = byId.get(x.id), words = el('span', { textContent: T.line(m, x.roll) }), text = el('span', {}, el('small', { className: 'affix', textContent: affix }), words);
       const li = el('li', {}, text, el('button', { className: 'x', textContent: '×', title: 'Remove', onclick() { edit((p) => { p[i].mods = p[i].mods.filter((k) => k.id !== x.id); }); active = i; } }));
       li.lastChild.setAttribute('aria-label', `Remove ${T.label(m)} from tablet ${i + 1}`);
       if (m.max > m.min) {
-        const range = el('input', { type: 'range', min: m.min, max: m.max, value: x.roll, step: 1, oninput() { text.textContent = T.line(m, this.value); }, onchange() { const r = +this.value; edit((p) => { p[i].mods.find((k) => k.id === x.id).roll = r; }); } });
+        const range = el('input', { type: 'range', min: m.min, max: m.max, value: x.roll, step: 1, oninput() { words.textContent = T.line(m, this.value); }, onchange() { const r = +this.value; edit((p) => { p[i].mods.find((k) => k.id === x.id).roll = r; }); } });
         range.setAttribute('aria-label', `Roll of ${T.label(m)}`); li.append(range);
       }
       return li;
@@ -109,18 +111,42 @@ function buying(list) {
   if (!s) { box.replaceChildren(el('p', { textContent: `That is the whole strategy. The set lasts about ${T.life(data, setup).toFixed(1)} maps.` }), el('button', { textContent: 'Start the next set', onclick() { aim = null; edit((p) => p.forEach((t) => { t.bought = false; t.price = undefined; })); } })); return; }
   const t = s.tablet, ex = base.price('Exalted Orb'), cap = t.price > 0 && ex > 0 ? t.price / ex : null, o = { uses: data.uses, maxExalted: cap, sort: search.sort };
   const link = (text, body, cls) => el('a', { className: cls, href: T.tradeUrl(base.league, body), target: '_blank', rel: 'noreferrer', textContent: text });
-  const what = t.mods.map((m) => T.line(byId.get(m.id), m.roll));
+  const what = t.mods.map((m) => T.line(byId.get(m.id), m.roll)), scored = s.weights.length > 0 && s.sum > 0, perPoint = T.life(data, setup) / 1000;
+  const tiers = [1, 0.8, 0.6, 0.4].map((q) => ({ ...s, min: +(s.sum * q).toPrecision(3) }));
   box.replaceChildren(
-    el('p', {}, el('b', { textContent: `Tablet ${s.index + 1}: ${t.base === T.ANY ? 'any type' : t.base}` })),
-    el('ul', {}, ...(what.length ? what : ['No modifiers yet. Add some in the builder first.']).map((x) => el('li', { textContent: x }))),
-    ...(!t.mods.length ? [] : [el('div', { className: 'actions' },
-      ...(s.weights.length && s.sum > 0 ? [link(`Open search ${s.done + 1}`, T.weightedQuery(s, o), 'go')] : []),
-      el('button', { textContent: 'I bought it', onclick() { aim = null; edit((p) => { p[s.index].bought = true; }); } }),
-      ...(s.left > 1 ? [el('button', { textContent: 'Skip for now', onclick() { const left = list.flatMap((x, i) => (x.bought ? [] : [i])); aim = left[(left.indexOf(s.index) + 1) % left.length]; render(); } })] : [])),
-    el('p', { className: 'muted' }, s.weights.length && s.sum > 0 ? `Asks for a weighted sum of at least ${num(s.min)}, where 1 is a thousandth of a divine per map and this tablet scores ${num(s.sum)}. Only tablets with all ${data.uses} uses left${cap ? `, up to ${num(t.price)} div` : ', at any price until you set one on the tablet'}. ` : 'None of these modifiers has a value, so there is nothing to weigh. ',
-      link('Search without weights', T.exactQuery(t, mods, o)), ' if the weighted one finds nothing: it asks for these exact modifiers.'),
-    ...(s.weights.length ? [el('details', {}, el('summary', { textContent: 'Weights in this search' }), el('table', { className: 'list' }, el('thead', {}, el('tr', {}, th('Stat'), th('Weight per point', 1))), el('tbody', {}, ...s.weights.map((w) => el('tr', {}, el('th', { scope: 'row', textContent: T.label(byId.get(w.id)) }), R(String(w.weight)))))),
-      el('p', { className: 'muted', textContent: s.done ? `Worked out on top of the ${s.done} you already bought.` : 'Worked out for a map with none of the other tablets yet. They change as you buy.' }))] : [])]));
+    el('p', {}, el('b', { textContent: `Tablet ${s.index + 1}: ${t.base === T.ANY ? 'any type' : t.base}` }), what.length ? `. Planned: ${what.join(', ')}` : ''),
+    ...(!t.mods.length ? [el('p', { textContent: 'No modifiers yet. Add some in the builder first.' })] : [
+      el('p', { className: 'muted', textContent: !scored ? 'None of these modifiers has a value, so there is nothing to weigh.' : search.exact ? `Scores only the ${s.weights.length} modifiers on this tablet.` : `Scores all ${s.weights.length} modifiers that have a value, so any mix worth enough shows up${search.sort === 'price' ? ', cheapest first' : ''}. You do not need these exact ones.` }),
+      el('div', { className: 'actions' }, ...(scored ? [link(`Open search ${s.done + 1}`, T.weightedQuery(s, o), 'go')] : []),
+        el('button', { textContent: 'I bought these exact modifiers', onclick() { aim = null; edit((p) => { p[s.index].bought = true; }); } }),
+        ...(s.left > 1 ? [el('button', { textContent: 'Skip for now', onclick() { const left = list.flatMap((x, i) => (x.bought ? [] : [i])); aim = left[(left.indexOf(s.index) + 1) % left.length]; render(); } })] : [])),
+      ...(scored ? [
+        el('div', { className: 'scroll' }, el('table', { className: 'list' }, el('thead', {}, el('tr', {}, th('Value against the plan'), th('Minimum sum', 1), th('Worth paying up to', 1), th('Search'))),
+          el('tbody', {}, ...tiers.map((x) => el('tr', {}, el('th', { scope: 'row', textContent: pct(x.min / s.sum) }), R(num(x.min)), R(`${num(x.min * perPoint)} div`), el('td', {}, link('Open', T.weightedQuery(x, o)))))))),
+        el('p', { className: 'muted', textContent: `To judge any listing, multiply the sum the trade site shows by ${num(perPoint)}: that is what it earns in div before its ${data.uses} uses run out. The best deal is the biggest gap between that and its price, which is often not the highest sum.${t.base === T.OVERSEER ? ' The Overseer base earns extra on top of the sum.' : ''}${cap ? ` Listings above ${num(t.price)} div are hidden, because that is the price on this tablet.` : ''}` })] : []),
+      listing(s, list),
+      el('p', { className: 'muted' }, link('Search for these exact modifiers', T.exactQuery(t, mods, o)), ' instead if the weighted search finds nothing.'),
+      ...(s.weights.length ? [el('details', {}, el('summary', { textContent: `The ${s.weights.length} weights in this search` }), el('table', { className: 'list' }, el('thead', {}, el('tr', {}, th('Stat'), th('Weight per point', 1), th('Average roll', 1))), el('tbody', {}, ...s.weights.map((w) => { const m = byId.get(w.id); return el('tr', {}, el('th', { scope: 'row', textContent: T.label(m) }), R(String(w.weight)), R(num(w.weight * T.mean(m)))); }))),
+        el('p', { className: 'muted', textContent: `1 is a thousandth of a divine per map. ${s.done ? `Worked out on top of the ${s.done} you already bought.` : 'Worked out for a map with none of the other tablets yet. They change as you buy.'}` }))] : [])]));
+}
+/** Paste a listing to see what it is worth, then keep it as the tablet bought. */
+let pasted = { text: '', price: '' };
+function listing(s, list) {
+  const out = el('p', { ariaLive: 'polite' }), keep = el('button', { textContent: 'I bought this one', hidden: true });
+  const area = el('textarea', { rows: 3, value: pasted.text, placeholder: 'Copy a tablet on the trade site or in game, then paste it here' }), price = el('input', { type: 'number', min: 0, step: 'any', value: pasted.price, placeholder: 'not set' });
+  const read = () => {
+    pasted = { text: area.value, price: price.value };
+    const got = area.value.trim() ? T.parseTablet(data, mods, area.value) : null, paid = parseFloat(price.value); keep.hidden = true;
+    if (!got) { out.textContent = area.value.trim() ? 'This does not look like a tablet. Copy the whole item text.' : ''; return; }
+    const tablet = { base: got.base, mods: got.mods }, uses = got.uses ?? data.uses, v = T.tabletValue(env, mods, data, list.filter((t) => t.bought), tablet, list.length, uses), fits = T.valid(mods, tablet, setup);
+    const plannedValue = T.tabletValue(env, mods, data, list.filter((t) => t.bought), s.tablet, list.length).perMap;
+    out.textContent = `Earns ${div(v.perMap)} div a map, ${pct(v.perMap / plannedValue)} of the planned tablet, and ${div(v.life)} div over its ${uses} uses.${paid > 0 ? ` At ${num(paid)} div that is ${v.life >= paid ? `${div(v.life - paid)} div profit` : `a ${div(paid - v.life)} div loss`}.` : ''} Counted: ${got.mods.map((m) => T.line(byId.get(m.id), m.roll)).join(', ') || 'no base modifiers'}. Modifiers for one mechanic have no value here.`;
+    if (!fits) { out.textContent += ' It has more modifiers than your atlas setup above allows.'; return; }
+    keep.hidden = false;
+    keep.onclick = () => { pasted = { text: '', price: '' }; aim = null; edit((p) => { p[s.index] = { ...tablet, price: paid > 0 ? paid : undefined, bought: true }; }); };
+  };
+  area.oninput = price.oninput = read; read();
+  return el('div', { className: 'listing' }, el('label', {}, el('b', { textContent: 'Is this listing a good deal?' }), area), el('div', { className: 'actions' }, el('label', {}, 'Its price (div) ', price), keep), out);
 }
 
 function render() {
@@ -133,7 +159,7 @@ function render() {
   $('#tbTop1').textContent = T.label(lead[0]); $('#tbTop2').textContent = T.label(lead[1]);
   $('#tbTop1v').textContent = `${plus(lead[0].avg)} div per map`; $('#tbTop2v').textContent = `${plus(lead[1].avg)} div per map`;
   const same = (t) => t.mods.map((m) => m.id).sort().join(), first = best.at(-1), alike = best.every((t) => same(t) === same(first));
-  $('#tbBest').textContent = `The best ${setup.slots === 1 ? 'tablet earns' : `${setup.slots} tablets earn`} about ${num(ideal.gain)} div more per map, before what they cost. ${alike ? `${setup.slots > 1 ? 'All of them carry' : 'It carries'}` : 'The last one carries'} ${first.mods.map((m) => lower(T.label(byId.get(m.id)))).join(', ')}.`;
+  $('#tbBest').textContent = `The best ${setup.slots === 1 ? 'tablet earns' : `${setup.slots} tablets earn`} about ${num(ideal.gain)} div more per map, before what they cost. ${alike ? `${setup.slots > 1 ? 'All of them carry' : 'It carries'}` : 'The last one carries'} ${wording(first)}.`;
   $('#tbOver').textContent = `${num(ideal.parts.overseer)} of that comes from making one of them an Overseer Tablet. Its boss counts as a Powerful Map Boss, which triggers your Overlord’s Influence and Overlord’s Domain wheels.`;
   $('#tbLife').textContent = `A set lasts about ${T.life(data, setup).toFixed(1)} maps, so it breaks even at ${num(ideal.gain * T.life(data, setup))} div for all ${setup.slots}. Rare tablets have no public price list, so put what you pay on each tablet below.`;
 
@@ -158,8 +184,11 @@ function render() {
     const test = T.stress(base.ctx, base.opts, data, setup, own, mods, { plans: [best, list] }), range = (p) => `${div(p.lo)} to ${div(p.hi)}`;
     table(test);
     $('#tbRange').textContent = `Most of this rests on assumptions. Drawing them all at random gives ${range(test.plans[0])} div per map in the middle 80% of tests.`;
+    const turn = T.turningPoint(base.ctx, base.opts, data, setup, own, mods, best);
+    $('#tbTurn').textContent = turn ? `If the league content on your tablets drops more than about ${num(turn.loot)} div a map (now set to ${num(own.leagueLoot)}), tablets with ${wording(turn.plan.at(-1))} do better.` : 'These stay the best tablets if your league content drops more.';
     $('#tbTotals small').textContent = `From ${num(r.none)} to ${num(r.total)} div. Tests: ${range(test.plans[1])}`;
   }, 60);
+  // Which tablets are best depends most on how much the map drops, so say where they change.
   const waystoneTablets = 0.35 * base.opts.tablets * base.opts.tabletValue;
   $('#tbUnvalued').replaceChildren(...mods.filter((m) => !env.valued(m)).map((m) => el('li', {}, el('b', { textContent: `${T.line(m, `${m.min}–${m.max}`)}. ` }), `${T.UNVALUED[m.key] ?? 'New in this patch, and the model does not know it yet.'}${m.key === 'waystones' ? ` On the Atlas Tree tab’s numbers that is about ${num(waystoneTablets)} div a map at most.` : ''}`)));
 }
@@ -174,21 +203,25 @@ const setSetup = (k, v) => { setup = { ...setup, [k]: v }; store.set('setup', di
 const setOwn = (k, v) => { own = { ...own, [k]: v }; store.set('own', diff(own, T.DEFAULTS)); render(); };
 const pickOne = (label, hint, value, options, set) => { const s = el('select', { onchange() { set(this.value); } }, ...Object.entries(options).map(([v, t]) => el('option', { value: v, textContent: t }))); s.value = value; return el('label', {}, label, s, el('small', { textContent: hint })); };
 const tick = (label, hint, value, set) => el('label', { className: 'chk' }, el('input', { type: 'checkbox', checked: value, onchange() { set(this.checked); } }), el('span', {}, label, el('small', { textContent: hint })));
+const setShared = (k) => async (v) => { base = await shared({ [k]: v }); render(); };
+const sharedField = (k) => field(k, A.ASSUMPTIONS[k], (x) => base.opts[x], (x, v) => setShared(x)(v));
 function buildForms() {
   $('#tbSetup').replaceChildren(
     pickOne('Tablets per map', 'Set by how many modifiers your Waystone has.', setup.slots, { 1: '1 (Waystone with up to 2 modifiers)', 2: '2 (3 to 5 modifiers)', 3: '3 (6 or more modifiers)', 4: '4 (City Map with Cartography)' }, (v) => setSetup('slots', +v)),
-    pickOne('The Chosen Path', 'Which mechanic your atlas makes more likely.', setup.chosen, { auto: 'Best pick from the Atlas Tree tab', ...A.MECHANICS }, (v) => setSetup('chosen', v)));
+    pickOne('The Chosen Path', 'Which mechanic your atlas makes more likely.', setup.chosen, { auto: 'Best pick from the Atlas Tree tab', ...A.MECHANICS }, (v) => setSetup('chosen', v)),
+    field('leagueLoot', T.ASSUMPTIONS.leagueLoot, (x) => own[x], setOwn), sharedField('income'),
+    tick('Count jackpots in full', 'Off: a very rare drop, such as a Mageblood or a Rite of Passage, counts only by its chance to show up within 1,000 maps.', base.opts.jackpots, setShared('jackpots')));
   $('#tbPassives').replaceChildren(
     tick('Environment of the Exceptional', 'One more modifier per tablet.', setup.exceptional, (v) => setSetup('exceptional', v)),
     tick('Divine Power', 'One more modifier, and 8% chance not to use up a tablet.', setup.divine, (v) => setSetup('divine', v)),
     tick('Matriarch’s Power', '5% increased tablet effect for each tablet in the map.', setup.matriarch, (v) => setSetup('matriarch', v)),
     tick('Partial Translations (Jado)', '0 to 40% increased tablet effect, counted as 20%. Off unless Jado is your Atlas Master.', setup.jado, (v) => setSetup('jado', v)));
-  $('#tbOpts').replaceChildren(...Object.entries(T.ASSUMPTIONS).map(([k, r]) => field(k, r, (x) => own[x], setOwn)));
-  $('#tbShared').replaceChildren(...SHARED.filter((k) => k in A.ASSUMPTIONS).map((k) => field(k, A.ASSUMPTIONS[k], (x) => base.opts[x], async (x, v) => { base = await shared({ [x]: v }); render(); })));
+  $('#tbOpts').replaceChildren(...Object.entries(T.ASSUMPTIONS).filter(([k]) => k !== 'leagueLoot').map(([k, r]) => field(k, r, (x) => own[x], setOwn)));
+  $('#tbShared').replaceChildren(...SHARED.filter((k) => k in A.ASSUMPTIONS).map(sharedField));
   $('#tbSearch').replaceChildren(
     pickOne('Show first', '', search.sort, { price: 'Cheapest', value: 'Highest value' }, (v) => setSearch('sort', v)),
     pickOne('Settle for', '', search.quality, { 1: 'The full value', 0.9: '90% of its value', 0.8: '80% of its value', 0.6: '60% of its value' }, (v) => setSearch('quality', +v)),
-    tick('Accept other modifiers of equal value', 'Off: only the modifiers on this tablet count.', search.wide, (v) => setSearch('wide', v)));
+    tick('Score only the planned modifiers', 'Off: every modifier with a value counts, so cheaper mixes show up.', search.exact, (v) => setSearch('exact', v)));
 }
 const setSearch = (k, v) => { search = { ...search, [k]: v }; store.set('search', search); buying(tablets()); };
 for (const f of ['#tbSetup', '#tbPassives', '#tbOpts', '#tbShared', '#tbSearch']) $(f).onsubmit = (e) => e.preventDefault();
