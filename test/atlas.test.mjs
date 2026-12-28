@@ -51,6 +51,16 @@ test('The Chosen Path follows the value of an encounter', () => {
   assert.equal(best(A.gains(ctx, { ...plain, circleBoss: 3 }).chosen), 'circle');
 });
 
+test('one spirit is worth the same here as on the spirits tab', () => {
+  const same = { ...o, biome: 'mountain' }, c = A.prepare(data, prices, exile, spirit, same), e = A.gains(c, same).info.encounters.spirit;
+  near((e.own + e.monsters) * 100, S.evaluate(spirit.data, spirit.prices, { type: c.spirit.top.type, sap: c.spirit.top.sap, biome: 'mountain' }, spirit.opts).ev);
+  const at = (x) => { const s = A.gains(c, { ...same, ...x }).info.encounters.spirit; return s.own + s.monsters; };
+  assert.ok(at({ spiritGain: 2 }) > at({}) && at({ spiritGain: 0.5 }) < at({}));
+  assert.ok(at({ riteScale: 0.2 }) < at({}) && at({ jackpots: false }) < at({}));
+  const i = A.gains(c, { ...same, spiritGain: 0.5 }).info;
+  assert.ok(i.spiritCleansed.possessed > i.spirit.possessed);
+});
+
 test('corrupting every exile costs more than the extra exiles bring', () => {
   assert.ok(A.gains(ctx, { ...o, exileCorrupt: 0.5 }).corrupted.exile < 0);
   assert.ok(A.gains(ctx, { ...o, exileCorrupt: 1 }).corrupted.exile > 0);
@@ -86,7 +96,7 @@ test('four weaker tablets still beat three', () => near(A.gains(ctx, o).info.fou
 
 test('flips name an input that really changes the pick', () => {
   const f = A.flips(ctx, o);
-  assert.ok(f.chosen.length > 0);
+  assert.ok(f.mountain.length > 0);
   for (const [id, l] of Object.entries(f)) for (const { key, at, to } of l.slice(0, 2)) assert.equal(best(A.gains(ctx, { ...o, [key]: at })[id]), to, `${id} ${key}`);
 });
 

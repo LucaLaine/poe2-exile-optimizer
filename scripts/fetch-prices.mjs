@@ -8,7 +8,7 @@ const IDOLS_OUT = new URL('../site/data/idol-prices.json', import.meta.url);
 const ATLAS_OUT = new URL('../site/data/atlas-prices.json', import.meta.url);
 /** Exchange categories the atlas tab needs, with the fewest items a healthy answer has. */
 const ATLAS_TYPES = { Currency: 30, Essences: 50, Fragments: 10, LineageSupportGems: 30 };
-const FEEDER_TABLET = 'Anoint in Blood';
+const FEEDER_TABLET = 'Anoint in Blood', RITE = 'Rite of Passage';
 
 async function getJson(url) {
   let last;
@@ -64,6 +64,13 @@ export function normaliseTablet(line) {
   return { name: line.name, div: line.primaryValue, listings: line.listingCount, feederListed: mods.length ? mods.some((t) => /Bloodbound Feeder/i.test(t)) : null };
 }
 
+/** Rite of Passage, a charm only possessed monsters drop. If its page fails, the same league's last price stays. */
+export function riteFrom(page, old, league, now) {
+  const l = page?.lines?.find((x) => x.name === RITE && !x.corrupted && x.primaryValue > 0);
+  if (l) return { name: RITE, div: l.primaryValue, listings: l.listingCount, trend: l.sparkLine?.totalChange ?? null, fetchedAt: now };
+  return old?.league === league ? old.rite ?? null : null;
+}
+
 /**
  * Each category stands alone: if one fails, its last good prices stay in place under their own date and the run says so,
  * so the unique and idol prices still get through.
@@ -88,6 +95,7 @@ async function main() {
   const atlasPages = Promise.all(Object.keys(ATLAS_TYPES).map(async (t) => {
     try { return [t, { page: await getJson(`${API}/economy/exchange/current/overview?${q}${t}`) }]; } catch (e) { return [t, { error: e.message }]; }
   }));
+  const charmPage = getJson(`${API}/economy/stash/current/item/overview?${q}UniqueCharms`).catch(() => null);
   const [idolPage, tabletPage, ...pages] = await Promise.all([
     getJson(`${API}/economy/exchange/current/overview?${q}Idols`),
     ...['UniqueTablets', ...TYPES].map((t) => getJson(`${API}/economy/stash/current/item/overview?${q}${t}`)),
@@ -104,9 +112,12 @@ async function main() {
   const idols = normaliseExchange(idolPage);
   if (idols.length < 20) throw new Error(`Only ${idols.length} idols for ${league.name}; keeping the old snapshot.`);
   const tablet = tabletPage.lines.find((l) => l.name === FEEDER_TABLET);
+  const oldIdols = await readFile(IDOLS_OUT, 'utf8').then(JSON.parse, () => null);
+  const rite = riteFrom(await charmPage, oldIdols, league.name, snap.fetchedAt);
+  if (rite?.fetchedAt !== snap.fetchedAt) console.log(`::warning::${RITE} price not refreshed, ${rite ? 'keeping the committed one' : 'so it counts as zero'}.`);
   const idolSnap = {
     source: 'https://poe.ninja/poe2/economy', league: league.name, fetchedAt: snap.fetchedAt, items: idols,
-    tablet: normaliseTablet(tablet),
+    tablet: normaliseTablet(tablet), rite,
   };
   const old = await readFile(ATLAS_OUT, 'utf8').then(JSON.parse, () => null);
   const atlas = mergeAtlas(old, league.name, snap.fetchedAt, Object.fromEntries(await atlasPages));

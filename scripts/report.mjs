@@ -30,7 +30,9 @@ const ip = S.priceMap(idolSnap), so = S.DEFAULTS, setups = S.evaluateAll(spirits
 console.log(`\nAzmeri spirits, ${idolSnap.fetchedAt}. Divines per 100 spirits, Sacred Sap: ${top.sap}`);
 console.table(Object.fromEntries(Object.keys(S.TYPES).map((t) => [t, Object.fromEntries(Object.keys(S.BIOMES).map((b) => [b, +setups.find((c) => c.type === t && c.biome === b && c.sap === top.sap).ev.toFixed(2)]))])));
 for (const k of ['type', 'biome', 'sap']) console.log(`${k}: ${S.tied(setups, k).join(' or ')}`);
-for (const r of top.rows.slice(0, 6)) console.log(`  ${r.name.padEnd(20)} ${String(r.div).padStart(8)} div  1 in ${Math.round(1 / r.rate)} spirits  ${(r.ev / top.ev * 100).toFixed(0)}%`);
+for (const r of top.rows.slice(0, 6)) console.log(`  ${r.name.padEnd(20)} ${String(r.div).padStart(8)} div  1 in ${Math.round(1 / r.rate)} spirits  ${(r.ev / top.ev * 100).toFixed(0)}% of the total`);
+console.log(`Per 100 spirits: ${top.idols.toFixed(2)} idols, ${top.rites.toFixed(2)} Rites of Passage (${idolSnap.rite?.div ?? 'no price'} div, 1 in ${Math.round(1 / top.riteRate)} spirits, estimated), ${top.loot.toFixed(2)} other loot`);
+console.log(`Empowerment ${Math.round(top.chain.ordinary.empowerment)}, ${(top.chain.ordinary.release * 100).toFixed(0)}% come back, ${top.monsters.toFixed(2)} monsters possessed per spirit`);
 const key = S.keyIdol(spirits, top), rb = S.robustness(spirits, ip, so);
 console.log(`Type rests on ${key}; it flips below ${S.breakEven(spirits, ip, so, key)?.toFixed(2)} div`);
 console.log(`Wins across ${rb.total} assumption sets:`, rb.type, rb.biome, rb.sap);

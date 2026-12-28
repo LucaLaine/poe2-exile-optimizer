@@ -130,12 +130,19 @@
 
   <section>
     <h2 id="spDriversTitle"></h2>
-    <p class="muted">Average divines per 100 spirits from each idol.</p>
+    <p class="muted">Average divines per 100 spirits, released ones included.</p>
     <div id="spBars" class="bars"></div>
     <details><summary>Every idol in this setup</summary><div class="scroll"><table class="list" id="spRows"></table></div></details>
     <details><summary id="spOutSummary"></summary>
       <p class="muted">These have a price on poe.ninja, but following spirits will not get you one right now.</p>
       <div class="scroll"><table class="list" id="spOut"></table></div></details>
+  </section>
+
+  <section>
+    <h2>Empowerment and released spirits</h2>
+    <p>Each influenced monster you kill raises the spirit's empowerment. Empowerment makes the possessed monster's loot rarer, and with Spirit-Touched Spoils it can set the spirit free: 0.1% per point to release it, then 1% per 2 points that it appears. It returns with half its empowerment and can gather more.</p>
+    <div class="scroll"><table class="list" id="spChain"></table></div>
+    <p class="muted" id="spChainNote"></p>
   </section>
 
   <section>
@@ -151,8 +158,9 @@
       <tr><th scope="row">The Chosen Path</th><td>Pick Azmeri Spirits: 300% increased chance</td></tr>
       <tr><th scope="row">Light of the Draíocht</th><td>Spirits may be Sacred, and may possess map bosses. Without it there are no Rabbit or Fox Idols</td></tr>
       <tr><th scope="row">Unseen Rivers</th><td>100% increased chance of <b data-sp-type></b> spirits</td></tr>
-      <tr><th scope="row">Spirit-Touched Spoils</th><td>50% increased chance to drop Idols and Rites of Passage, and some spirits are released again on death</td></tr>
-      <tr><th scope="row">Sacred Sap</th><td><b data-sp-sap></b>. Purified: 25% increased chance of Sacred Spirits. Commingled: a second spirit joins each Sacred one</td></tr>
+      <tr><th scope="row">Spirit-Touched Spoils</th><td>50% increased chance to drop Idols and Rites of Passage, at least 50 empowerment, and 0.1% chance per empowerment to release the spirit on death</td></tr>
+      <tr><th scope="row">Viridi's Sacrifice</th><td>50% increased maximum empowerment, 25% increased empowerment from influenced monsters and 50% more from Magic ones</td></tr>
+      <tr><th scope="row">Sacred Sap</th><td><b data-sp-sap></b>. Purified: 25% increased chance of Sacred Spirits. Commingled: a second spirit joins each Sacred one, which is then released less often. Distilled: 50% increased empowerment from influenced monsters</td></tr>
       <tr><th scope="row">Overlord's Influence</th><td>Pick Azmeri Spirit: one more in maps with a Powerful Map Boss</td></tr>
       <tr><th scope="row">On the Wind</th><td>Your choice. It changes how spirits move, not what they drop. Trapped holds them until you are ready</td></tr>
       <tr><th scope="row">Grass Adept</th><td>If you run Grass maps: 100% increased chance of spirits there, 20% increased chance for them to be Sacred</td></tr>
@@ -169,9 +177,11 @@
 
   <section class="method">
     <h2>How it works</h2>
-    <p>The model takes the share of spirits that will be each animal, from the game's spawn weights, the biome and your atlas choices. It multiplies that by the chance of an idol, by the idol's share of that animal's drops, and by its price.</p>
-    <p>Spawn weights, biome bonuses, idol lists and the split between them come from the game files, version 1.0.1. The chance of an idol per possessed monster is not published. The 15% and 100% used here are two numbers next to the idol lists in those files, and reading them as that chance is a guess.</p>
-    <p>Left out: Rites of Passage, which possessed monsters also drop and which sell for far more than any idol, because their drop chance is unknown. Also rare items, currency, released spirits and the time a map takes. More spirits help all of these, whichever type you pick.</p>
+    <p>The model takes the share of spirits that will be each animal, from the game's spawn weights, the biome and your atlas choices. It then follows each spirit through every monster it possesses: empowerment decides how often it is released to possess again. Each possessed monster is worth its idols, a chance of a Rite of Passage, and the extra loot of a monster with 100% more rarity, 2 more items and its empowerment on top.</p>
+    <p>Spawn weights, biome bonuses, idol lists and the split between them come from the game files, version 1.0.1. The chance of an idol per possessed monster is not published. The 15% and 100% used here are two numbers next to the idol lists in those files, and reading them as that chance is a guess. What a possession adds, the release chances and what each passive does are also from the game files.</p>
+    <p>Nobody publishes how often a Rite of Passage drops. Our estimate comes from the market: hundreds are listed at a time, while the Idol of Sirrius, whose drop share is known, sells several hundred a day. About one Rite for every ten of those idols fits, or one per 4,500 possessed monsters before the atlas bonus. It could be three times more often or several times rarer. It is the same for every spirit type, so it barely affects which type to pick, but it decides how good spirits are overall.</p>
+    <p>The files describe empowerment as adding item rarity but give no size. This assumes 1% per point. The empowerment you gather and the maximum are not published either.</p>
+    <p>Left out: possessed essence monsters, strongboxes and exiles, monsters revived by the Rabbit, and the time a map takes.</p>
     <p class="muted">Sources: prices from <a href="https://poe.ninja/poe2/economy">poe.ninja</a>; spirit data from the PoE2 game files, checked against <a href="https://raiddex.com/en/path-of-exile-2/farming">Raiddex</a>; passive text from <a href="https://poe2db.tw/us/Azmeri_Spirit">PoE2DB</a> and <a href="https://repoe-fork.github.io/poe2/">RePoE</a>; the Primate change from the <a href="https://www.poe2.dev/news/patch-notes/101-patch-notes">1.0.1 patch notes</a>; Bodach drops from <a href="https://maxroll.gg/poe2/resources/boss-loot-table-cheat-sheet">Maxroll</a>; the Bat Idol rate from one player's estimate in a community guide. Fan-made; not affiliated with Grinding Gear Games.</p>
   </section>
 </main>
@@ -214,7 +224,7 @@
     </tbody></table>
     <p>The game table holding the base chances labels only the summoning circle column. The other columns were matched through the table's own variants, such as “MapsMoreStrongboxes”, which raises a single number.</p>
     <p>Lower-tier essences often show high prices on a handful of trades. A tier never counts for more than the next tier up, except in half of the test runs.</p>
-    <p>Left out: experience, how much slower tougher monsters make a map, extra Waystones, Lineage Supports from Citadel bosses, Rites of Passage, bonus gear from possessed monsters, and league content. No source lists what summoning circle bosses drop, so theirs is a guess.</p>
+    <p>Left out: experience, how much slower tougher monsters make a map, extra Waystones, Lineage Supports from Citadel bosses, spirits that possess essence monsters, strongboxes or exiles, and league content. No source lists what summoning circle bosses drop, so theirs is a guess.</p>
     <p class="muted" id="atOut"></p>
     <p class="muted">Sources: prices from <a href="https://poe.ninja/poe2/economy">poe.ninja</a>; passives from <a href="https://repoe-fork.github.io/poe2/">RePoE</a>; other tables read from the 1.0.1 game files; Vaal Orb odds from <a href="https://www.u4n.com/news/poe-2-vaal-orb-essenceimprisoned-monsters-outcome-chances.html">U4N</a>; Lineage Support sources from <a href="https://poe2db.tw/us/Lineage_Supports">PoE2DB</a> and <a href="https://note.com/fresh_okapi3816/n/n701d9eb6e190?hl=en">note.com</a>; the strongbox test through <a href="https://timesaver.gg/blog/poe2-strongbox-farming-guide">Timesaver</a>. Fan-made; not affiliated with Grinding Gear Games.</p>
   </section>

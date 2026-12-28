@@ -25,10 +25,10 @@ function context() {
 
 /** One or two sentences per wheel. i: model details, g: gains, w: the wheel's result. */
 const WHY = {
-  chosen: (w, i) => `An exile is worth about ${num(i.encounters.exile.own)} div${opts.jackpots ? ', mostly from a few very rare and expensive uniques' : ' with jackpots discounted'}, at a base chance of ${pct(files.atlas.baseChance.exile)} per map. Shrines and strongboxes are twice as common and pay about ${num(each(i, 'shrine'))} and ${num(each(i, 'box'))} each, mainly through the monsters around them.`,
-  influence: (w, i) => `A shrine and a strongbox both mainly add monster packs, worth about ${num(each(i, 'shrine'))} and ${num(each(i, 'box'))} div. An Azmeri Spirit brings about ${num(each(i, 'spirit'))} in idols.`,
+  chosen: (w, i) => `An exile is worth about ${num(i.encounters.exile.own)} div${opts.jackpots ? ', mostly from a few very rare and expensive uniques' : ' with jackpots discounted'}, at a base chance of ${pct(files.atlas.baseChance.exile)} per map. An Azmeri Spirit is worth about ${num(each(i, 'spirit'))} and is twice as common. ${riteNote(i)} Shrines and strongboxes are as common as spirits and pay about ${num(each(i, 'shrine'))} and ${num(each(i, 'box'))} each.`,
+  influence: (w, i) => `A shrine and a strongbox both mainly add monster packs, worth about ${num(each(i, 'shrine'))} and ${num(each(i, 'box'))} div. An Azmeri Spirit is worth about ${num(each(i, 'spirit'))}. ${riteNote(i)}`,
   domain: (w, i) => `One more exile is worth about ${num(i.encounters.exile.own)} div, an essence monster ${num(each(i, 'essence'))}. What a circle boss drops is unknown; this assumes ${num(opts.circleBoss)}.`,
-  cleansed: (w, i) => `The only option with a named drop: with this and Energised Runes, half of the circle bosses get another modifier, and those have a 5% chance of a Fracturing Orb. That is about ${num(i.fracturing)} div per circle. Shrines only give stronger buffs.`,
+  cleansed: (w, i) => `Spirits: twice the base chance, more Sacred ones and 50% more empowerment, about ${num(i.spiritCleansed.own + i.spiritCleansed.monsters)} div each. Summoning Stones: with Energised Runes, half of the bosses get another modifier, and those have a 5% chance of a Fracturing Orb, about ${num(i.fracturing)} div per circle. Shrines only give stronger buffs.`,
   corrupted: () => 'Avoid Rogue Exiles here unless corrupted gear sells for about as much as clean gear: it corrupts every exile in the map, not just the extra ones. Essences add one essence to each monster, boxes become Rare with full modifiers.',
   journey: () => 'Every 2% effectiveness gives 1% more items from every monster, and few other bonuses share that pool. Pack size and rarity add to large bonuses you already have. The price is monsters that are 25% tougher.',
   throngs: () => 'Magic packs get 30% bigger. The other option adds a modifier to a quarter of the packs, which only raises rarity.',
@@ -45,8 +45,8 @@ const WHY = {
   precursors: (w, i) => `After five Powerful Map Bosses in a city, its Citadel boss drops double Crisis Fragments (about ${num(files.atlas.fragments.reduce((s, n) => s + price(n), 0) / files.atlas.fragments.length)} div each) and another Lineage Support. Only worth it if you kill the Citadel boss. If you never do, take Cartography, where four weaker tablets beat three by about ${pct(i.fourth)}.`,
   duels: () => 'From the Rogue Exiles tab. The most expensive uniques decide it.',
   equipped: () => 'From the Rogue Exiles tab. Prices for exceptional bases can decide it.',
-  rivers: () => 'From the Azmeri Spirits tab, based on idol prices.',
-  sap: () => 'From the Azmeri Spirits tab. Distilled wins if empowerment raises the idol chance, which nobody has shown.',
+  rivers: () => 'From the Azmeri Spirits tab. Idol prices decide it; Rites of Passage and other loot are the same for every type.',
+  sap: (w, i) => `From the Azmeri Spirits tab. Empowerment decides how often a spirit is released to possess again. With this setup one spirit gives about ${num(i.spirit.possessed)} possessed monsters. If your spirits already reach maximum empowerment, Distilled adds nothing.`,
   wind: () => 'Changes how spirits move, not what they drop. Trapped holds them until you are ready.',
   dowsing: (w) => `Weighs price against how often each type spawns, together with Crystalline Patterns. It adds about ${num(w.gain[w.pick] * 100)} div per 100 essences, so it matters little.`,
   patterns: (w) => `Solved together with Essence Dowsing. It adds about ${num(w.gain[w.pick] * 100)} div per 100 essences, so it matters little.`,
@@ -57,6 +57,7 @@ const WHY = {
   creed: () => 'Take one of the three attributes that suits the gear you sell: each gives 20% more items from Blacksmith\'s and Armourer\'s boxes. Starkness of Heart does not.',
 };
 const each = (i, m) => i.encounters[m].own + i.encounters[m].monsters;
+const riteNote = (i) => (i.spirit.rites ? `Of that, ${pct(i.spirit.rites / each(i, 'spirit'))} is Rites of Passage, whose drop chance is estimated.` : 'Rites of Passage are not counted.');
 const price = (n) => files.prices_.get(n)?.div ?? 0;
 
 const save = (k, v) => {
@@ -107,7 +108,7 @@ function render() {
   $('#atWorth').replaceChildren(
     el('thead', {}, el('tr', {}, th('Mechanic'), th('Base chance', 1), th('With the tree', 1), th('Chosen Path', 1), th('Own drops (div)', 1), th('Monsters (div)', 1), th('Each (div)', 1))),
     el('tbody', {}, ...rows.map((r) => el('tr', {}, el('th', { scope: 'row', textContent: A.MECHANICS[r.m] }), R(pct(files.atlas.baseChance[r.m])), R(pct(r.rate)), R(pct(r.rateChosen)), R(num(r.own)), R(r.monsters ? num(r.monsters) : '–'), R(num(r.total))))));
-  $('#atWorthNote').textContent = 'Chances are per map outside cities, before tablets. “With the tree” adds the 300% from each mechanic’s own passive and the biome’s Adept passive. “Monsters” is ordinary loot from the packs and Rares that come with it.';
+  $('#atWorthNote').textContent = 'Chances are per map outside cities, before tablets. “With the tree” adds the 300% from each mechanic’s own passive and the biome’s Adept passive. “Monsters” is ordinary loot from the packs and Rares that come with it, or the extra loot of a possessed monster. For spirits, own drops are idols and Rites of Passage, and released spirits are included.';
 
   const out2 = Object.entries(files['atlas-prices'].groups).filter(([, g]) => g.fetchedAt !== files['atlas-prices'].fetchedAt).map(([t, g]) => `${t} (${new Date(g.fetchedAt).toLocaleDateString('en', { day: 'numeric', month: 'long' })})`);
   const lineage = files['atlas-prices'].groups.LineageSupportGems, skipped = lineage ? lineage.items.filter((x) => !files.atlas.globalLineage.includes(x.name)).map((x) => x.name) : [];

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import * as S from '../site/spirits-model.js';
-import { normaliseExchange, normaliseTablet } from '../scripts/fetch-prices.mjs';
+import { normaliseExchange, normaliseTablet, riteFrom } from '../scripts/fetch-prices.mjs';
 
 const load = async (f) => JSON.parse(await readFile(new URL(f, import.meta.url), 'utf8'));
 const [data, snap] = await Promise.all(['../site/data/spirits.json', 'fixtures/idol-prices.json'].map(load));
@@ -24,7 +24,7 @@ test('idols that spirits do not drop never earn anything, and are listed with a 
 test('every priced idol is either dropped by exactly one spirit or explained', () => {
   const dropped = data.spirits.flatMap((s) => Object.keys(s.idols));
   assert.equal(new Set(dropped).size, dropped.length);
-  for (const n of prices.keys()) assert.ok(dropped.includes(n) || data.leftOut[n], n);
+  for (const n of prices.keys()) if (n !== S.RITE) assert.ok(dropped.includes(n) || data.leftOut[n], n);
   const unknown = S.leftOut(data, new Map([['New Idol', { name: 'New Idol', div: 1, trades: 9 }]]), o);
   assert.equal(unknown[0].why, 'Source not known yet');
 });
@@ -52,10 +52,56 @@ test('one possession drops at most one idol, split by the game weights', () => {
 test('Sacred Sap options do what they say', () => {
   const at = (sap, x = {}) => S.evaluate(data, flat(1), { ...setup, sap }, { ...o, ...x });
   assert.ok(at('purified').sacredShare > at('commingled').sacredShare);
-  const d = at('distilled'), c = at('commingled');
-  near(c.ev - d.ev, 100 * d.sacredShare * 0.225); // one more ordinary roll per sacred spirit
-  assert.ok(at('distilled', { empowerment: true }).ev > d.ev);
-  near(at('commingled', { empowerment: true }).ev, c.ev);
+  // With releases off (no Spoils), Commingled is one more ordinary roll per sacred spirit and Distilled only adds rarity.
+  const still = { spoils: false }, d = at('distilled', still), c = at('commingled', still);
+  near(c.idols - d.idols, 100 * d.sacredShare * 0.15);
+  assert.ok(d.loot > at('purified', still).loot && d.monsters === 1);
+  assert.ok(at('distilled').monsters > at('purified').monsters);
+  assert.ok(at('distilled', { empowerment: true }).idols > at('distilled').idols);
+  // At the maximum, more empowerment does nothing.
+  const full = { gain: 9999 };
+  near(at('distilled', full).monsters, at('purified', full).monsters);
+  assert.ok(at('purified', full).ev > at('distilled', full).ev);
+});
+
+test('a released spirit possesses again with half its empowerment', () => {
+  // 0.1% per point to release, 1% per 2 points to appear. With nothing left to influence, each step halves.
+  const run = (x, s = {}) => S.chains({ ...o, again: 0, ...x }, { sap: 'purified', biome: 'mountain', ...s }).ordinary;
+  const a = run({ gain: 200 / 1.5 }); // 200 empowerment with Viridi's Sacrifice
+  near(a.empowerment, 200); near(a.release, 0.2 * 1);
+  let monsters = 0, w = 1; for (let i = 0, e = 200; i < 12; i++) { monsters += w; w *= 0.001 * e * Math.min(1, e / 200); e = Math.max(50, e / 2); }
+  near(a.monsters, monsters, 1e-4);
+  near(run({ gain: 9999 }).empowerment, 300);          // maximum 200, +50%
+  near(run({ gain: 0 }).empowerment, 50);              // Spirit-Touched Spoils
+  near(run({ gain: 0, spoils: false }).monsters, 1);
+  assert.ok(run({}, { biome: 'forest' }).release > run({}).release);
+  assert.ok(run({}, { extraGain: 0.5 }).empowerment > run({}).empowerment);
+  assert.ok(Number.isFinite(run({ gain: 9999, maximum: 1e6, again: 1 }).monsters));
+});
+
+test('two spirits in one monster share the chance to appear', () => {
+  const s = (sap) => S.chains({ ...o, gain: 9999 }, { sap, biome: 'mountain' }).sacred;
+  near(s('purified').release, 0.3);
+  near(s('commingled').release, 0.3 * 0.8 * 300 / 200 / 2);
+});
+
+test('a spirit is worth its idols, Rites of Passage and extra loot', () => {
+  const e = S.evaluate(data, prices, setup, o);
+  near(e.ev, e.idols + e.rites + e.loot);
+  near(e.idols, e.rows.reduce((a, r) => a + r.ev, 0));
+  near(e.rites, 100 * e.monsters * 1.5 / o.riteOdds * 177);
+  assert.equal(S.evaluate(data, prices, setup, { ...o, rites: false }).rites, 0);
+  const none = new Map(prices); none.delete(S.RITE);
+  assert.equal(S.evaluate(data, none, setup, o).rites, 0);
+  assert.equal(S.evaluate(data, prices, setup, { ...o, rareValue: 0 }).loot, 0);
+});
+
+test('the Rite of Passage price survives a failed page, but not a new league', () => {
+  const line = { name: S.RITE, primaryValue: 9, listingCount: 3 }, old = { league: 'A', rite: { name: S.RITE, div: 5 } };
+  assert.equal(riteFrom({ lines: [{ ...line, corrupted: true, primaryValue: 1 }, line] }, old, 'A', 'now').div, 9);
+  assert.equal(riteFrom(null, old, 'A', 'now').div, 5);
+  assert.equal(riteFrom(null, old, 'B', 'now'), null);
+  assert.equal(riteFrom({ lines: [] }, null, 'A', 'now'), null);
 });
 
 test('Grass Adept only adds spirits that come from chance', () => {

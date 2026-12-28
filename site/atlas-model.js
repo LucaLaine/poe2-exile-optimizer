@@ -39,7 +39,10 @@ export const ASSUMPTIONS = {
   extraRare: { v: 0.1, lo: 0.03, hi: 0.25, pct: 1, group: 'maps', label: 'Base chance of an additional Rare in a Rare pack (%)' },
   exileScale: { v: 1, lo: 0.33, hi: 2, group: 'mech', label: 'Exile value, times the Rogue Exiles tab', hint: 'Covers the unpublished chance that an exile wears a unique.' },
   exileCorrupt: { v: 0.8, lo: 0.5, hi: 1.1, pct: 1, group: 'mech', label: 'Value of corrupted exile gear (% of normal)' },
-  spiritScale: { v: 1, lo: 0.3, hi: 2, group: 'mech', label: 'Spirit value, times the Azmeri Spirits tab' },
+  rareDrops: { v: 6, lo: 3, hi: 12, group: 'maps', label: 'Items a Rare monster drops', hint: 'A possessed monster drops two more.' },
+  spiritScale: { v: 1, lo: 0.3, hi: 2, group: 'mech', label: 'Idol income from spirits, times the Azmeri Spirits tab' },
+  spiritGain: { v: 1, lo: 0.4, hi: 2.5, group: 'mech', label: 'Empowerment a spirit gathers, times the Azmeri Spirits tab', hint: 'Empowerment raises rarity and the chance that the spirit is released to possess again.' },
+  riteScale: { v: 1, lo: 0.15, hi: 3, group: 'mech', label: 'Rites of Passage, times the Azmeri Spirits tab', hint: 'The drop chance is estimated from how many are for sale.' },
   shrinePacks: { v: 3, lo: 2, hi: 4, group: 'mech', label: 'Packs worshipping a shrine, before passives' },
   boxLoot: { v: 0.01, lo: 0.001, hi: 0.05, group: 'mech', label: 'Contents of one strongbox (div)', hint: 'An old 60-map test came to about 0.3 Exalted Orbs a box. The current tree improves boxes, by an unknown amount.' },
   boxPacks: { v: 4, lo: 2, hi: 6, group: 'mech', label: 'Packs guarding a strongbox, before passives' },
@@ -159,9 +162,12 @@ export function prepare(data, prices, exileIn, spiritIn, o) {
   // Same ranking as the spirits tab, narrowed to the chosen biome if there is one.
   const ranked = S.evaluateAll(spiritIn.data, spiritIn.prices, spiritIn.opts).filter((c) => o.biome === 'mix' || c.biome === o.biome), top = ranked[0];
   const spiritEv = (x) => Object.fromEntries(biomes.map((biome) => [biome, S.evaluate(spiritIn.data, spiritIn.prices, { type: top.type, sap: top.sap, biome, ...x }, so).ev / 100]));
+  // For the stress test: who turns up per biome, kept apart from what empowerment does with them.
+  const spiritMix = (x) => Object.fromEntries(biomes.map((biome) => [biome, S.mixOf(spiritIn.data, spiritIn.prices, { type: top.type, biome, sap: top.sap, ...x }, so)]));
+  const cleansedSpirit = { extraSacred: 1, extraGain: 0.5 }; // Gift of the Cleansed
   const pools = {};
   for (const cap of [true, false]) for (const desert of [false, true]) pools[`${cap}${desert}`] = essencePool(data, (n) => get(n)?.div ?? 0, { cap, perfect: NODES.perfect * (desert ? 2 : 1) });
-  return { data, get, pools, exiles, exile, spirit: { ranked, top, ev: spiritEv({}), cleansed: spiritEv({ extraSacred: 1 }) }, exileIn, spiritIn };
+  return { data, get, pools, exiles, exile, spirit: { ranked, top, opts: so, rite: S.riteDiv(spiritIn.prices), ev: spiritEv({}), cleansed: spiritEv(cleansedSpirit), mix: spiritMix({}), cleansedMix: spiritMix(cleansedSpirit), extraGain: cleansedSpirit.extraGain }, exileIn, spiritIn };
 }
 
 /** The gain of every option on every priced wheel, in divines per unit, for one set of inputs. */
@@ -202,19 +208,28 @@ export function gains(ctx, a, noise = {}) {
 
   // One encounter with each mechanic. Everything but its own drops is monster loot, so it scales with income per map.
   const exile = (a.jackpots ? ctx.exile.ev : ctx.exile.steadyEv) * a.exileScale * (1 + NODES.exilePairs);
-  const spirit = (b, sacred) => (b ? (sacred ? ctx.spirit.cleansed : ctx.spirit.ev)[b] : mean(Object.values(sacred ? ctx.spirit.cleansed : ctx.spirit.ev))) * a.spiritScale;
+  const sp = ctx.spirit, so = { ...sp.opts, gain: sp.opts.gain * a.spiritGain, rareValue: rare, rareDrops: a.rareDrops, rarity: a.rarity, mods: a.mods, rarityPull: a.rarityPull }, spirits = {};
+  /** One spirit: idols and Rites are its own drops, the rest is extra loot from the monsters it possesses. */
+  const spirit = (b, clean) => (spirits[`${b}|${clean}`] ??= b ? oneSpirit(b, clean) : meanOf(Object.keys(BIOMES).map((x) => spirit(x, clean))));
+  const meanOf = (l) => Object.fromEntries(['own', 'monsters', 'possessed', 'rites'].map((k) => [k, mean(l.map((x) => x[k]))]));
+  const oneSpirit = (biome, clean) => {
+    const c = (spirits[`c${biome === 'forest'}|${clean}`] ??= S.chains(so, { sap: sp.top.sap, biome, extraGain: clean ? sp.extraGain : 0 }));
+    const r = S.pay((clean ? sp.cleansedMix : sp.mix)[biome], c, sp.rite, so), n = r.riteRate * a.riteScale * HORIZON;
+    const rites = r.rites * a.riteScale * (a.jackpots ? 1 : 1 - Math.exp(-n));
+    return { own: r.idols * a.spiritScale + rites, monsters: r.loot, possessed: r.monsters, rites };
+  };
   const fracturing = (NODES.bossModifier + NODES.cleansedModifier) * NODES.fracturing * p('Fracturing Orb');
   /** { own, monsters } for one encounter. b: biome or null; pick: the cleansed or corrupted option in force. */
   const encounter = (m, b = null, state = '', pick = '') => {
     const on = pick === m;
     switch (m) {
       case 'exile': return { own: exile * (on && state === 'corrupted' ? a.exileCorrupt : 1), monsters: 0 };
-      case 'spirit': return { own: spirit(b, on && state === 'cleansed'), monsters: 0 };
-      case 'shrine': return { own: NODES.shrineSpirit * spirit(b), monsters: (a.shrinePacks + 1 + (b === 'water' ? 1 : 0)) * pack + rare };
+      case 'spirit': return spirit(b, on && state === 'cleansed');
+      case 'shrine': return { own: NODES.shrineSpirit * spirit(b, false).own, monsters: (a.shrinePacks + 1 + (b === 'water' ? 1 : 0)) * pack + rare + NODES.shrineSpirit * spirit(b, false).monsters };
       case 'essence': return { own: (perMonster + (on && state === 'corrupted' ? 1 : 0)) * (b === 'desert' ? essDesert : ess.ev), monsters: rare };
       case 'box': return { own: a.boxLoot * (1 + NODES.openTwice) * (on && state === 'corrupted' ? a.boxCorrupt : 1), monsters: (a.boxPacks + 1) * pack + 0.4 * rare }; // 20% Secured, about two Rare packs
-      case 'circle': return { own: a.circleBoss * (1 + NODES.doubleBoss) + NODES.encrusted * 3 * ess.ev + (b === 'grass' ? NODES.circleSpirit * spirit(b) : 0) +
-        (on && state === 'cleansed' ? fracturing * (1 + NODES.doubleBoss) : 0), monsters: 0 };
+      case 'circle': return { own: a.circleBoss * (1 + NODES.doubleBoss) + NODES.encrusted * 3 * ess.ev + (b === 'grass' ? NODES.circleSpirit * spirit(b, false).own : 0) +
+        (on && state === 'cleansed' ? fracturing * (1 + NODES.doubleBoss) : 0), monsters: b === 'grass' ? NODES.circleSpirit * spirit(b, false).monsters : 0 };
     }
   };
   const total = (e) => e.own + e.monsters, seen = {};
@@ -274,7 +289,7 @@ export function gains(ctx, a, noise = {}) {
     citadels: a.citadel * mean(data.fragments.map(p)) / a.cityMaps,
     outskirts: a.citadel * 0.5 * a.mapModifier,
   };
-  out.info = { ess, essNone, perMonster, corruption, corrupted, fourth, lineage, fracturing, encounters: Object.fromEntries(Object.keys(MECHANICS).map((m) => [m, {
+  out.info = { ess, essNone, perMonster, corruption, corrupted, fourth, lineage, fracturing, spirit: spirit(null, false), spiritCleansed: spirit(null, true), encounters: Object.fromEntries(Object.keys(MECHANICS).map((m) => [m, {
     ...['own', 'monsters'].reduce((r, k) => ({ ...r, [k]: mean(biomes.map((b) => encounter(m, b)[k])) }), {}), rate: mean(biomes.map((b) => rate(m, null, b))), rateChosen: mean(biomes.map((b) => rate(m, m, b))) }])) };
   return out;
 }

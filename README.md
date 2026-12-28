@@ -50,7 +50,9 @@ Items that require the chosen attribute count double in the share. Exceptional b
 
 ## Azmeri spirit model
 
-`share of spirits that are this animal × chance of an idol × that idol's share of the animal's drops × price`
+`monsters possessed per spirit × (idols + Rite of Passage + extra loot)`, where idols are `share of spirits that are this animal × chance of an idol × that idol's share of the animal's drops × price`
+
+A possessed monster with empowerment E releases its spirit with a chance of 0.1% × E (Spirit-Touched Spoils). The spirit then appears with a chance of E / 200, shared between the spirits in that monster, and starts again at half of E. `chains()` in `site/spirits-model.js` follows this until the chain dies out.
 
 | Input | Status |
 | --- | --- |
@@ -58,6 +60,14 @@ Items that require the chosen attribute count double in the share. Exceptional b
 | Which spirit drops which idol, and the split | Game table `TormentSpirits`, 1.0.1.2.2. The idol lists match Raiddex |
 | Spawn weights and 1.5× biome bonuses | Same table. The Primate has weight 0 since patch 1.0.1 |
 | Chance of an idol per possessed monster (15%, Sacred 100%) | A guess: two unlabelled numbers in the same table |
+| Release chances, half empowerment on return, what Viridi's Sacrifice, Sacred Sap, Forest Adept and Gift of the Cleansed add | Game passives and keyword texts; the 1% per 2% rule from the 0.5.5 patch notes |
+| +100% rarity and 2 more items per possession | Game data: mods `SpiritPossessed*` and `SpiritPossessedAdditionalDrops` |
+| Empowerment adds item rarity | Game data (buff `tormented_spirit_power`). The size, 1% per point, is assumed |
+| Maximum empowerment before passives (200) | Inferred: a 0.5.2 guide lists 50 to 300 with +50 minimum and +50% maximum |
+| Empowerment gathered per spirit (120), share left for a released spirit (50%), Beasts in Forest maps (30%) | Assumed |
+| Rite of Passage price | poe.ninja, live. If its page fails, the last price is kept |
+| Possessed monsters per Rite of Passage (4,500 before the atlas bonus) | A rough estimate. At the end of December 2026, 546 were listed while about 590 Idols of Sirrius traded a day; one Rite per ten of those idols gives this rate. Plausible from 1,500 to 30,000 |
+| Loot of a Rare monster (0.025 div, 6 items) | Assumed, the same as on the atlas tab |
 | Bat Idol chance per touched monster (2% Rare, 10% Unique) | Game data |
 | Bat Idols per Bloodbound Feeder map (0.2) | One player's report |
 | Uses on an Anoint in Blood tablet (3) | Game data |
@@ -72,7 +82,7 @@ The core tree has exactly 75 passives (23 white, 29 yellow, 23 red) for 75 point
 
 `min(100%, base chance × (1 + 300% own passive + 300% Chosen Path + 100% per biome, city, Cleansed or Corrupted bonus)) × value of one encounter`
 
-Exile and spirit values come from the other two models. Every input nobody publishes has a usual value and a range in `ASSUMPTIONS` (`site/atlas-model.js`). A pick is firm when it wins at least 90% of random draws from those ranges, and likely at 65%.
+Exile and spirit values come from the other two models; spirits also use this tab's loot, rarity and empowerment assumptions in every test run. Every input nobody publishes has a usual value and a range in `ASSUMPTIONS` (`site/atlas-model.js`). A pick is firm when it wins at least 90% of random draws from those ranges, and likely at 65%.
 
 | Input | Status |
 | --- | --- |

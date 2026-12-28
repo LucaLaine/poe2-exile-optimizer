@@ -45,11 +45,15 @@ function render() {
 
   const rivals = Object.keys(S.TYPES).filter((t) => t !== win.type).map((t) => S.bestWith(all, 'type', t)).sort((a, b) => b.ev - a.ev);
   const key = S.keyIdol(data, win), floor = key && prices.get(key) ? S.breakEven(data, prices, opts, key) : null;
-  const sacred = win.rows.filter((r) => ['rabbit', 'fox'].includes(r.spirit)).reduce((a, r) => a + r.ev, 0) / win.ev;
+  const sacred = win.idols ? win.rows.filter((r) => ['rabbit', 'fox'].includes(r.spirit)).reduce((a, r) => a + r.ev, 0) / win.idols : 0;
+  const part = (x) => `${Math.round(x / win.ev * 100)}%`, rite = prices.get(S.RITE), chain = win.chain.ordinary;
   const withApe = S.evaluateAll(data, prices, { ...opts, primate: true })[0];
   $('#spWhy').replaceChildren(
+    el('li', { textContent: `One spirit is worth about ${num(win.ev / 100)} div: ${part(win.rites)} from Rites of Passage, ${part(win.idols)} from idols and ${part(win.loot)} from the better loot of possessed monsters. ` +
+      (rite ? `Rite of Passage sells for ${num(rite.div)} div, but its drop chance is our estimate, so set your own below if you keep count.` : 'Rite of Passage has no price right now, so it counts as zero.') }),
+    el('li', { textContent: `Kill influenced monsters before the possessed one. At about ${Math.round(chain.empowerment)} empowerment a spirit has a ${Math.round(chain.release * 100)}% chance to come back and possess again, so one spirit gives about ${num(chain.monsters)} possessed monsters.` }),
     el('li', { textContent: tabletLine(f, rare) }),
-    el('li', { textContent: `Type: ${types.length > 1 ? 'a tie. ' : ''}${S.TYPES[win.type]} earns ${pct(win.ev, rivals[0].ev)} more than ${S.TYPES[rivals[0].type]} and ${pct(win.ev, rivals[1].ev)} more than ${S.TYPES[rivals[1].type]}.` +
+    el('li', { textContent: `Type: ${types.length > 1 ? 'a tie. ' : ''}idols from ${S.TYPES[win.type]} are worth ${pct(win.idols, rivals[0].idols)} more than from ${S.TYPES[rivals[0].type]} and ${pct(win.idols, rivals[1].idols)} more than from ${S.TYPES[rivals[1].type]}. Everything else pays the same for every type.` +
       (floor != null ? ` That rests on ${key} at ${num(prices.get(key).div)} div; below about ${num(floor)} div another type wins.` : '') }),
     el('li', { textContent: `Sacred spirits, the orange ones, are ${Math.round(win.sacredShare * 100)}% of spirits and ${Math.round(sacred * 100)}% of the idol income. Never skip one.` }),
     ...(opts.primate ? [] : [el('li', { textContent: `Ignore the price of Idol of Ralakesh, Idol of Greust and Primate Idol. Only the Spirit of the Primate drops them, and patch 1.0.1 switched it off. If it returns, ${S.TYPES[withApe.type]} would be the pick at today's prices, though those would fall.` })]),
@@ -65,10 +69,10 @@ function render() {
   $('#spPriceNote').textContent = f.priceSource === 'yours' ? 'Using the price you entered.' + (f.tabletDiv != null ? ` poe.ninja lists ${num(f.tabletDiv)} div for all versions.` : '')
     : f.price == null ? 'poe.ninja has no price for Anoint in Blood right now, so the net figure is left open.'
     : `The price is poe.ninja's ${num(f.price)} div, which covers all versions of the tablet.` + (f.listed === false ? ' None of the versions it lists right now is the Bloodbound Feeder one, so expect it to be hard to find and to cost more.' : ' The Bloodbound Feeder version may cost more.');
-  $('#spSlot').textContent = `The tablet also takes a slot. In idols, a tablet with one more Azmeri Spirit would bring about ${num(f.slot)} div in its place. What else you farm with that slot is not counted.`;
+  $('#spSlot').textContent = `The tablet also takes a slot. A tablet with one more Azmeri Spirit would bring about ${num(f.slot)} div in its place. What else you farm with that slot is not counted.`;
 
   // Grid
-  $('#spGridNote').textContent = `Divines per 100 spirits, idols only, with Sacred Sap on ${S.SAPS[win.sap]}. Select a cell to see what drives it.`;
+  $('#spGridNote').textContent = `Divines per 100 spirits, counting released ones, idols, Rites of Passage and extra loot, with Sacred Sap on ${S.SAPS[win.sap]}. Select a cell to see what drives it.`;
   const cells = all.filter((c) => c.sap === win.sap).map((c) => c.ev), max = Math.max(...cells), min = Math.min(...cells);
   const cols = Object.keys(S.BIOMES);
   $('#spGrid').replaceChildren(
@@ -89,6 +93,8 @@ function render() {
   $('#spDriversTitle').textContent = `What pays with ${S.TYPES[sel.type]} spirits in ${S.BIOMES[sel.biome]} maps`;
   const bars = sel.rows.slice(0, 8).map((r) => ({ name: r.name, v: r.ev, tip: `${r.name} (Spirit of the ${spirit(r.spirit)})\nPrice: ${num(r.div)} div\nDrops: ${oneIn(r.rate)} spirits\nTraded: ${Math.round(prices.get(r.name)?.trades ?? 0).toLocaleString('en')} a day` }));
   const rest = sel.rows.slice(8);
+  bars.unshift({ name: S.RITE, v: sel.rites, tip: rite && sel.riteRate ? `Price: ${num(rite.div)} div\nEstimated drop: ${oneIn(sel.riteRate)} spirits\nListed for sale: ${rite.listings}` : 'Not counted' },
+    { name: 'Extra loot', v: sel.loot, tip: 'Possessed monsters drop 2 more items\nat 100% more rarity, plus their empowerment' });
   bars.push({ name: 'All other idols', v: rest.reduce((a, r) => a + r.ev, 0), tip: `${rest.length} more idols` });
   const top = Math.max(...bars.map((b) => b.v)) || 1;
   $('#spBars').replaceChildren(...bars.map((b) => {
@@ -112,6 +118,14 @@ function render() {
     el('tbody', {}, ...out.map((i) => el('tr', {}, el('th', { scope: 'row', textContent: i.name }), R(num(i.div)), el('td', { textContent: i.why })))),
   );
 
+  // Empowerment and releases
+  $('#spChain').replaceChildren(
+    el('thead', {}, el('tr', {}, th('Sacred Sap'), th('Empowerment', 1), th('Comes back', 1), th('Monsters possessed per spirit', 1), th('Div / 100', 1))),
+    el('tbody', {}, ...all.filter((c) => c.type === win.type && c.biome === win.biome).map((c) => el('tr', {}, el('th', { scope: 'row', textContent: S.SAPS[c.sap] }),
+      R(Math.round(c.chain.ordinary.empowerment)), R(`${Math.round(c.chain.ordinary.release * 100)}%`), R(num(c.monsters)), R(num(c.ev))))),
+  );
+  $('#spChainNote').textContent = `For ${S.TYPES[win.type]} spirits in ${S.BIOMES[win.biome]} maps, at ${opts.gain} empowerment before passives and a maximum of ${Math.round(opts.maximum * (1 + S.NODES.viridiMaximum))} with Viridi's Sacrifice. If your spirits reach the maximum without Distilled, it adds nothing: then take ${names(S.tied(S.evaluateAll(data, prices, { ...opts, gain: opts.maximum * 3 }), 'sap'), S.SAPS)}.`;
+
   // Worth per spirit
   $('#spWorth').replaceChildren(
     el('thead', {}, el('tr', {}, th('Spirit'), th('Type'), th('Div each', 1), th('Mostly from'))),
@@ -122,17 +136,25 @@ function render() {
   // Robustness
   const rb = S.robustness(data, prices, opts), n = (o, k) => o[k] ?? 0;
   const list = (o, labels) => Object.entries(o).sort((a, b) => b[1] - a[1]).map(([k, c]) => `${labels[k]} in ${c}`).join(', ');
-  $('#spRobust').textContent = `${S.TYPES[win.type]} wins in ${n(rb.type, win.type)} of ${rb.total} combinations of drop chances, idol splits, spirit sources and a halved ${key} price. ` +
-    `Biome is less certain (${list(rb.biome, S.BIOMES)}). Sacred Sap depends on what empowerment does to idols, which nobody has shown: Distilled wins if it raises the chance, otherwise Purified or Commingled (${list(rb.sap, S.SAPS)}).`;
+  $('#spRobust').textContent = `${S.TYPES[win.type]} wins in ${n(rb.type, win.type)} of ${rb.total} combinations of drop chances, idol splits, empowerment, spirit sources and a halved ${key} price. ` +
+    `Biome: ${list(rb.biome, S.BIOMES)}. Sacred Sap: ${list(rb.sap, S.SAPS)}; Distilled loses only where spirits reach the maximum empowerment without it.`;
 }
 
 const FIELDS = [
   ['ordinary', 'pct', 'Chance of an idol per possessed monster (%)', 'Before the atlas bonus. A guess from the game files.'],
   ['sacred', 'pct', 'The same for Sacred spirits (%)', 'Also a guess. Lower it to 15 if you think Sacred spirits are not special.'],
+  ['gain', 'num', 'Empowerment a spirit gathers, before passives', 'Estimate. More if you kill every influenced monster first.'],
+  ['maximum', 'pos', 'Maximum empowerment, before passives', 'Worked out from players who saw 50 to 300 with these passives.'],
+  ['again', 'pct0', 'Influenced monsters left for a released spirit (%)', 'Estimate, compared with the first time.'],
+  ['riteOdds', 'pos', 'Possessed monsters per Rite of Passage', 'Before the atlas bonus. Estimated from how many are for sale: could be 1,500 or 30,000.'],
+  ['rareValue', 'num', 'Loot from one ordinary Rare monster (div)', 'Estimate. Possession improves this loot.'],
+  ['rareDrops', 'pos', 'Items a Rare monster drops', 'Estimate. A possessed one drops 2 more.'],
+  ['beasts', 'pct0', 'Possessed monsters in Forest that are Beasts (%)', 'Estimate. Forest Adept releases more spirits from them.'],
   ['spiritsPerMap', 'num', 'Ordinary spirits per map', 'Estimate. Only used to compare with Feeder maps.'],
   ['flatShare', 'pct0', 'Spirits from “+1 spirit” sources (%)', 'Estimate. Grass Adept does not add to these.'],
   ['split', { weights: 'Weights from the game files', equal: 'All equally likely' }, 'Which of its idols a spirit drops', ''],
-  ['empowerment', 'bool', 'Empowerment raises the idol chance'],
+  ['empowerment', 'bool', 'Empowerment also raises the idol chance (not confirmed)'],
+  ['rites', 'bool', 'Count Rites of Passage'],
   ['spoils', 'bool', 'Spirit-Touched Spoils taken'],
   ['primate', 'bool', 'Spirit of the Primate is back'],
 ];
@@ -158,7 +180,7 @@ function buildForm(form, fields) {
       input = el('select', { onchange() { set(this.value); } }, ...Object.entries(type).map(([v, t]) => el('option', { value: v, textContent: t })));
       input.value = opts[k];
     } else {
-      const scale = type === 'num' ? 1 : 100, zero = type !== 'pct';
+      const scale = type === 'num' || type === 'pos' ? 1 : 100, zero = type !== 'pct' && type !== 'pos';
       input = el('input', { type: 'number', min: 0, step: 'any', value: +(opts[k] * scale).toPrecision(6), oninput() { const v = parseFloat(this.value); if ((zero ? v >= 0 : v > 0) && (scale === 1 || v <= 100)) set(v / scale); } });
     }
     return el('label', {}, label, input, el('small', { textContent: hint }));
