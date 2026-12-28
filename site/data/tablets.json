@@ -1,0 +1,51 @@
+{
+ "checked": "2026-12-28",
+ "source": "RePoE export of the game files: tablet mods and bases, waystone mods. Trade ids are hashed from the stat names.",
+ "uses": 10,
+ "powerfulBossChance": 0.2,
+ "note": "powerfulBossChance is EndgameMapConstants.PowerfulMapBossChance (2000 of 10000), read as the chance of a map having one.",
+ "mapModifier": {
+  "pool": 32,
+  "rarity": 0.04531,
+  "effect": 0.02688,
+  "pack": 0.02438,
+  "monsterRarity": 0.03219,
+  "waystones": 0.15313
+ },
+ "bases": [
+  {"name":"Breach Tablet","adds":"Adds an Otherworldy Breach to a Map"},
+  {"name":"Expedition Tablet","adds":"Adds a Kalguuran Expedition to a Map"},
+  {"name":"Delirium Tablet","adds":"Adds a Mirror of Delirium to a Map"},
+  {"name":"Ritual Tablet","adds":"Adds Ritual Altars to a Map"},
+  {"name":"Irradiated Tablet","adds":"Adds Irradiated to a Map"},
+  {"name":"Overseer Tablet","adds":"Empowers the Map Boss of a Map"},
+  {"name":"Abyss Tablet","adds":"Adds Abysses to a Map"},
+  {"name":"Temple Tablet","adds":"Adds Vaal Beacons to a Map"}
+ ],
+ "mods": [
+  {"id":"TowerMonsterEffectiveness1","name":"Challenger's","affix":"prefix","group":"MapMonsterEffectiveness","stat":"map_monster_potency_+%","min":10,"max":15,"text":"Monsters have #% increased Effectiveness","trade":"explicit.stat_2065500219"},
+  {"id":"TowerDroppedItemRarityIncrease1","name":"Collector's","affix":"prefix","group":"MapDroppedItemRarityIncrease","stat":"map_item_drop_rarity_+%","min":8,"max":12,"text":"#% increased Rarity of Items found in Map","trade":"explicit.stat_2306002879"},
+  {"id":"TowerPackSizeIncrease1","name":"Breeding","affix":"prefix","group":"MapPackSizeIncrease","stat":"map_pack_size_+%","min":5,"max":7,"text":"#% increased Pack Size in Map","trade":"explicit.stat_2017682521"},
+  {"id":"TowerMagicPackIncrease1","name":"Teeming","affix":"prefix","group":"MapMagicPackIncrease","stat":"map_number_of_magic_packs_+%","min":30,"max":40,"text":"Map has #% increased Magic Monsters","trade":"explicit.stat_3873704640"},
+  {"id":"TowerRarePackIncrease1","name":"Brimming","affix":"prefix","group":"MapRarePackIncrease","stat":"map_number_of_rare_packs_+%","min":25,"max":35,"text":"Map has #% increased number of Rare Monsters","trade":"explicit.stat_3793155082"},
+  {"id":"TowerMonsterRarityIncrease1","name":"Abounding","affix":"prefix","group":"MapMonsterRarityIncrease","stat":"map_number_of_magic_and_rare_packs_+%_and_rare_monster_modifiers_chance_%","min":15,"max":20,"text":"Map has #% increased Monster Rarity","trade":"explicit.stat_4142653832"},
+  {"id":"TowerDroppedGoldIncrease1","name":"Bountiful","affix":"prefix","group":"MapDroppedGoldIncrease","stat":"map_extra_gold_piles_chance_%","min":25,"max":35,"text":"#% increased Gold found in Map","trade":"explicit.stat_1276056105"},
+  {"id":"TowerExperienceGainIncrease1","name":"Elevated","affix":"prefix","group":"MapExperienceGainIncrease","stat":"map_experience_gain_+%","min":12,"max":18,"text":"#% increased Experience gain in Map","trade":"explicit.stat_57434274"},
+  {"id":"TowerRareChestCount1","name":"Treasurer's","affix":"prefix","group":"MapAdditionalChests","stat":"map_addtional_rare_chest_amount","min":2,"max":3,"text":"Map contains # additional Rare Chests","trade":"explicit.stat_231864447"},
+  {"id":"TowerMapDroppedMapsIncrease","name":"of the Cartographer","affix":"suffix","group":"MapDroppedMapsIncrease","stat":"map_map_item_drop_chance_+%","min":30,"max":40,"text":"#% increased Quantity of Waystones found in Map","trade":"explicit.stat_2777224821"},
+  {"id":"TowerAdditionalShrineChance","name":"of Shrines","affix":"suffix","group":"MapAdditionalShrine","stat":"map_shrine_chance_+%","min":70,"max":100,"text":"Map has #% increased chance to contain Shrines","trade":"explicit.stat_689816330"},
+  {"id":"TowerAdditionalShrine1","name":"of the Devoted","affix":"suffix","group":"MapAdditionalShrine","stat":"map_num_extra_shrines","min":1,"max":1,"text":"Map contains # additional Shrine","trade":"explicit.stat_1468737867"},
+  {"id":"TowerAdditionalStrongboxChance","name":"of Strongboxes","affix":"suffix","group":"MapAdditionalStrongbox","stat":"map_strongbox_chance_+%","min":70,"max":100,"text":"Map has #% increased chance to contain Strongboxes","trade":"explicit.stat_4279535856"},
+  {"id":"TowerAdditionalStrongbox1","name":"of the Antiquarian","affix":"suffix","group":"MapAdditionalStrongbox","stat":"map_num_extra_strongboxes","min":1,"max":1,"text":"Map contains # additional Strongbox","trade":"explicit.stat_3240183538"},
+  {"id":"TowerAdditionalEssenceChance","name":"of the Essence","affix":"suffix","group":"MapAdditionalEssence","stat":"map_monolith_chance_+%","min":70,"max":100,"text":"Map has #% increased chance to contain Essences","trade":"explicit.stat_1825943485"},
+  {"id":"TowerAdditionalEssence1","name":"Crystallised","affix":"prefix","group":"MapAdditionalEssence","stat":"map_extra_monoliths","min":1,"max":1,"text":"Map contains # additional Essence","trade":"explicit.stat_395808938"},
+  {"id":"TowerAdditionalSpiritChance","name":"of Spirits","affix":"suffix","group":"MapAdditionalSpirit","stat":"map_tormented_spirit_chance_+%","min":70,"max":100,"text":"Map has #% increased chance to contain Azmeri Spirits","trade":"explicit.stat_3815617979"},
+  {"id":"TowerAdditionalAzmeriWisp1","name":"Azmeri's","affix":"prefix","group":"MapAdditionalAzmeriWisp","stat":"map_spawn_extra_torment_spirits","min":1,"max":1,"text":"Map contains # additional Azmeri Spirit","trade":"explicit.stat_358129101"},
+  {"id":"TowerAdditionalExileChance","name":"of the Exile","affix":"suffix","group":"MapAdditionalExile","stat":"map_rogue_exile_chance_+%","min":70,"max":100,"text":"Map has #% increased chance to contain Rogue Exiles","trade":"explicit.stat_1352729973"},
+  {"id":"TowerAdditionalExile1","name":"Exiled","affix":"prefix","group":"MapAdditionalExile","stat":"map_spawn_extra_exiles","min":1,"max":1,"text":"Map is inhabited by # additional Rogue Exile","trade":"explicit.stat_3550168289"},
+  {"id":"TowerAdditionalStoneCircle","name":"Summoner's","affix":"prefix","group":"MapAdditionalStoneCircle","stat":"map_num_extra_stone_circles","min":1,"max":1,"text":"Map contains # additional Summoning Circle","trade":"explicit.stat_2839545956"},
+  {"id":"TowerStoneCircleChance","name":"of the Summoning","affix":"suffix","group":"MapAdditionalStoneCircle","stat":"map_stone_circle_chance_+%","min":70,"max":100,"text":"Map has #% increased chance to contain a Summoning Circle","trade":"explicit.stat_267210597"},
+  {"id":"TowerMapAdditionalModifier","name":"of Undertaking","affix":"suffix","group":"MapAdditionalModifier","stat":"map_number_of_additional_mods","min":1,"max":1,"text":"Map has # additional random Modifier","trade":"explicit.stat_588512487"},
+  {"id":"TowerMapAdditionalUniqueMonsterModifier","name":"of Contest","affix":"suffix","group":"MapAdditionalUniqueMonsterModifier","stat":"map_unique_monster_num_additional_modifiers","min":1,"max":1,"text":"Unique Monsters have # additional Rare Modifier","trade":"explicit.stat_3371085671"}
+ ]
+}

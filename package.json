@@ -6,6 +6,7 @@
   "scripts": {
     "fetch": "node scripts/fetch-prices.mjs",
     "pool": "node scripts/build-pool.mjs",
+    "tablets": "node scripts/build-tablets.mjs",
     "test": "node --test",
     "report": "node scripts/report.mjs",
     "serve": "node scripts/serve.mjs"

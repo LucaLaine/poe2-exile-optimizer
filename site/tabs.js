@@ -2,7 +2,7 @@
 import { $ } from './ui.js';
 
 const SITE = 'PoE2 Farming Optimizer';
-const TABS = { exiles: 'Rogue Exiles', spirits: 'Azmeri Spirits', atlas: 'Atlas Tree' };
+const TABS = { exiles: 'Rogue Exiles', spirits: 'Azmeri Spirits', atlas: 'Atlas Tree', tablets: 'Tablets' };
 const ids = Object.keys(TABS);
 
 function show(id) {

@@ -1,14 +1,16 @@
-/* One palette per tab, picked by data-tab on <html>. Exiles: the game's unique-item orange. Spirits: Azmeri forest green. Atlas: star-chart blue. */
+/* One palette per tab, picked by data-tab on <html>. Exiles: the game's unique-item orange. Spirits: Azmeri forest green. Atlas: star-chart blue. Tablets: precursor violet. */
 :root{color-scheme:light dark}
-:root{--c-exiles:#a94f17;--c-spirits:#1a7250;--c-atlas:#3659b3}
+:root{--c-exiles:#a94f17;--c-spirits:#1a7250;--c-atlas:#3659b3;--c-tablets:#8b2f7f}
 :root{--bg:#f9f4ee;--card:#fffdfa;--ink:#241c15;--ink2:#6b5d50;--line:#e2d6c8;--mark:#a94f17;--rgb:169,79,23}
 [data-tab=spirits]{--bg:#eff6f1;--card:#fbfefb;--ink:#17211b;--ink2:#526359;--line:#cddcd2;--mark:#1a7250;--rgb:26,114,80}
 [data-tab=atlas]{--bg:#f1f4fa;--card:#fcfdff;--ink:#191e2a;--ink2:#566074;--line:#d2d9e8;--mark:#3659b3;--rgb:54,89,179}
+[data-tab=tablets]{--bg:#faf2f8;--card:#fffcfe;--ink:#251823;--ink2:#6c566a;--line:#e6d3e2;--mark:#8b2f7f;--rgb:139,47,127}
 @media (prefers-color-scheme:dark){
-  :root{--c-exiles:#e08543;--c-spirits:#4cc38f;--c-atlas:#84a4f0}
+  :root{--c-exiles:#e08543;--c-spirits:#4cc38f;--c-atlas:#84a4f0;--c-tablets:#dc8fd0}
   :root{--bg:#16110d;--card:#211913;--ink:#f1e8de;--ink2:#b09f8f;--line:#3e3127;--mark:#e08543;--rgb:224,133,67}
   [data-tab=spirits]{--bg:#0c1410;--card:#131e18;--ink:#e3f0e8;--ink2:#93a89b;--line:#263a30;--mark:#4cc38f;--rgb:76,195,143}
   [data-tab=atlas]{--bg:#0e121b;--card:#151b28;--ink:#e4e9f5;--ink2:#97a2b9;--line:#29334a;--mark:#84a4f0;--rgb:132,164,240}
+  [data-tab=tablets]{--bg:#170f16;--card:#221821;--ink:#f3e6f0;--ink2:#b49eb0;--line:#40303d;--mark:#dc8fd0;--rgb:220,143,208}
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"Segoe UI",sans-serif}
@@ -28,7 +30,7 @@ section{margin:44px 0}
 .tabs button{border:0;border-bottom:3px solid transparent;border-radius:7px 7px 0 0;background:none;padding:9px 14px;font-size:15px;color:var(--ink2);margin-bottom:-1px}
 .tabs button:hover{color:var(--ink)}.tabs button[aria-selected=true]{color:var(--ink);font-weight:600;border-bottom-color:var(--mark)}
 .tabs button::before{content:"";display:inline-block;width:9px;height:9px;margin-right:8px;transform:rotate(45deg);background:var(--c)}
-#tab-exiles{--c:var(--c-exiles)}#tab-spirits{--c:var(--c-spirits)}#tab-atlas{--c:var(--c-atlas)}
+#tab-exiles{--c:var(--c-exiles)}#tab-spirits{--c:var(--c-spirits)}#tab-atlas{--c:var(--c-atlas)}#tab-tablets{--c:var(--c-tablets)}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
 button{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:7px;padding:6px 12px;cursor:pointer}
 button:hover{border-color:var(--ink2)}:focus-visible{outline:2px solid var(--mark);outline-offset:2px}
@@ -75,3 +77,23 @@ textarea{width:100%;font:14px/1.4 ui-monospace,Consolas,monospace;color:var(--in
 #atWheels h3{font-size:17px;margin:32px 0 0}#atWheels>h3:first-child{margin-top:0}
 .verdict .opts{margin-bottom:0}#atOpts summary{font-size:15px}
 @media (max-width:560px){.wheel{grid-template-columns:1fr auto}.wheel h4{grid-column:1/3}.wheel p,.wheel details{grid-column:1/3}}
+#tbValues .r{white-space:nowrap}
+#panel-tablets h3{font-size:16px;margin:22px 0 0}
+.tablets{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:14px 0}
+.tablet{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.tablet.on{border-color:var(--mark);box-shadow:0 0 0 1px var(--mark)}.tablet.got ul{opacity:.65}
+.thead{display:flex;gap:8px}.thead button{flex:none;font-weight:600}.thead button[aria-pressed=true]{background:var(--mark);border-color:var(--mark);color:var(--card)}
+.tablet select,.tablet input[type=number]{font:inherit;font-size:14px;min-width:0;width:100%;padding:5px 7px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:7px}
+.tablet ul{list-style:none;margin:0;padding:0;flex:1}.tablet li{display:grid;grid-template-columns:1fr auto;gap:0 8px;align-items:center;font-size:14px;line-height:1.3;padding:5px 0;border-bottom:1px solid var(--line);min-height:37px}
+.tablet li input{grid-column:1/3;width:100%;margin:4px 0 0;accent-color:var(--mark)}.tablet .free{color:var(--ink2);font-style:italic}
+.tablet .x{padding:0 9px;font-size:16px;line-height:25px}.tworth{margin:0;font-size:14px;color:var(--ink2)}.tworth b{color:var(--mark)}
+.tfoot{display:flex;gap:12px;align-items:end;font-size:14px}.tfoot label:first-child{flex:1}.tfoot .chk{display:flex;gap:6px;align-items:center;padding:5px 0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0}
+.tiles strong{display:block;font-size:24px;line-height:1.3;color:var(--mark)}.tiles small{color:var(--ink2)}
+.pool{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px}
+.mod{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;margin:5px 0;line-height:1.3}.mod small{display:block;color:var(--ink2)}
+.mod .v{white-space:nowrap;font-weight:600;color:var(--mark);font-variant-numeric:tabular-nums}.mod:disabled{color:var(--ink2);background:none;cursor:default}.mod:disabled:hover{border-color:var(--line)}.mod:disabled .v{color:var(--ink2);font-weight:400}
+.buy{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 20px 14px}.buy h3{margin-top:12px!important}.buy ul{margin:6px 0 12px;padding-left:18px}
+.go{display:inline-block;background:var(--mark);color:var(--card);text-decoration:none;border-radius:7px;padding:7px 14px;font-size:14px;font-weight:600}
+.tabs{overflow-x:auto;scrollbar-width:none}.tabs button{flex:none}
+@media (max-width:560px){.pool{grid-template-columns:1fr}.tabs{gap:0;justify-content:space-between}.tabs button{padding:9px 5px;font-size:13px}.tabs button::before{display:none}}

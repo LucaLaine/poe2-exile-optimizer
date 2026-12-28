@@ -141,14 +141,22 @@ function buildForms() {
 for (const f of ['#atOpts', '#atSetup']) $(f).onsubmit = (e) => e.preventDefault();
 $('#atReset').onclick = () => { opts = { ...opts, ...Object.fromEntries(Object.keys(A.ASSUMPTIONS).map((k) => [k, A.DEFAULTS[k]])) }; save('biome', opts.biome); buildForms(); };
 
+async function load() {
+  if (files) return;
+  const names = ['atlas', 'atlas-prices', 'prices', 'drop-pool', 'rarity-tiers', 'exceptional-prices', 'spirits', 'idol-prices'];
+  const all = Object.fromEntries((await Promise.all(names.map(json))).map((d, i) => [names[i], d]));
+  files = { ...all, prices_: A.priceMap(all['atlas-prices']) };
+  buildForms();
+}
+/** This tab's inputs and assumptions for the tablet tab, so both price a map the same way. change: assumptions edited there. */
+export async function shared(change) {
+  await load();
+  if (change) { for (const [k, v] of Object.entries(change)) save(k, v); buildForms(); }
+  return { ctx: context(), opts, league: files['atlas-prices'].league, price };
+}
 async function open() {
   try {
-    if (!files) {
-      const names = ['atlas', 'atlas-prices', 'prices', 'drop-pool', 'rarity-tiers', 'exceptional-prices', 'spirits', 'idol-prices'];
-      const all = Object.fromEntries((await Promise.all(names.map(json))).map((d, i) => [names[i], d]));
-      files = { ...all, prices_: A.priceMap(all['atlas-prices']) };
-      buildForms();
-    }
+    await load();
     render();
     $('#atMain').hidden = false; $('#atError').hidden = true;
   } catch (e) {

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PoE2 Farming Optimizer</title>
-<meta name="description" content="Which Path of Exile 2 atlas choices earn the most, from live poe.ninja prices: Rogue Exiles, Azmeri Spirits and every multi-choice wheel on the atlas tree.">
+<meta name="description" content="Which Path of Exile 2 atlas choices earn the most, from live poe.ninja prices: Rogue Exiles, Azmeri Spirits, every multi-choice wheel on the atlas tree, and which tablets to buy.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M8 1v14L2 8z' fill='%23e08543'/><path d='M8 1l6 7H8z' fill='%234cc38f'/><path d='M8 8h6l-6 7z' fill='%2384a4f0'/></svg>">
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.dataset.tab = location.hash.slice(1); // before first paint, so a linked tab opens in its own colours</script>
@@ -18,6 +18,7 @@
   <button role="tab" id="tab-exiles" aria-controls="panel-exiles" aria-selected="true">Rogue Exiles</button>
   <button role="tab" id="tab-spirits" aria-controls="panel-spirits" aria-selected="false" tabindex="-1">Azmeri Spirits</button>
   <button role="tab" id="tab-atlas" aria-controls="panel-atlas" aria-selected="false" tabindex="-1">Atlas Tree</button>
+  <button role="tab" id="tab-tablets" aria-controls="panel-tablets" aria-selected="false" tabindex="-1">Tablets</button>
 </div>
 <div role="tabpanel" id="panel-exiles" aria-labelledby="tab-exiles">
 <main class="wrap" id="main" hidden>
@@ -230,10 +231,79 @@
   </section>
 </main>
 </div>
+<div role="tabpanel" id="panel-tablets" aria-labelledby="tab-tablets" hidden>
+<p class="wrap" id="tbError" hidden></p>
+<main class="wrap" id="tbMain" hidden>
+  <section class="verdict">
+    <div class="picks">
+      <div><span class="node">Most valuable modifier</span><strong id="tbTop1"></strong><span class="node" id="tbTop1v"></span></div>
+      <div><span class="node">Second</span><strong id="tbTop2"></strong><span class="node" id="tbTop2v"></span></div>
+    </div>
+    <ul><li id="tbBest"></li><li id="tbRange">Most of this rests on assumptions.</li><li id="tbOver"></li><li id="tbLife"></li></ul>
+    <form id="tbSetup" class="opts"></form>
+  </section>
+
+  <section>
+    <div class="head"><h2>Build your tablets</h2>
+      <div class="actions"><button id="tbUseBest">Use the best strategy</button><button id="tbClear">Clear</button></div></div>
+    <p class="muted" id="tbState" aria-live="polite"></p>
+    <div id="tbCards" class="tablets"></div>
+    <div id="tbTotals" class="tiles" aria-live="polite"></div>
+    <h3 id="tbPoolHead"></h3>
+    <p class="muted" id="tbPoolNote"></p>
+    <div id="tbPool" class="pool"></div>
+  </section>
+
+  <section>
+    <h2>Where the gain comes from</h2>
+    <div id="tbParts" class="bars"></div>
+    <div class="scroll" id="tbStatsWrap"><table class="list" id="tbStats"></table></div>
+    <p class="muted" id="tbEffect"></p>
+  </section>
+
+  <section>
+    <h2>Buy them one at a time</h2>
+    <form id="tbSearch" class="opts"></form>
+    <div class="buy" aria-live="polite"><h3 id="tbBuyHead"></h3><div id="tbBuy"></div></div>
+    <p class="muted">These links have not been tested against the trade site, which blocks automated checks. If the first one opens without the weights or finds nothing, use the search without weights.</p>
+  </section>
+
+  <section>
+    <h2>What each modifier is worth</h2>
+    <p>Divines per map for one modifier on its own, with your atlas and the number of tablets chosen above.</p>
+    <div class="scroll"><table class="list" id="tbValues"></table></div>
+    <p class="muted">“=” marks values within 5% of each other, which is a tie. “Whole tablet” is the average times the maps a tablet lasts. “Tested range” covers the middle 80% of 60 runs that draw every unpublished input at random. “Makes the tablet” is how often a modifier is among the two best prefixes or suffixes in those runs.</p>
+    <h3>Left without a value</h3>
+    <ul id="tbUnvalued"></ul>
+  </section>
+
+  <section>
+    <h2>Assumptions</h2>
+    <details><summary>Atlas passives that change tablets</summary><form id="tbPassives" class="opts"></form></details>
+    <details><summary>Only used on this tab</summary><form id="tbOpts" class="opts"></form><button id="tbReset">Reset these</button></details>
+    <details><summary>Shared with the Atlas Tree tab</summary><p class="muted">Changing one here changes it there too. That tab has the full list and a reset.</p><form id="tbShared" class="opts"></form></details>
+  </section>
+
+  <section class="method">
+    <h2>How it works</h2>
+    <p>Every modifier is priced with the Atlas Tree tab’s model of a map. “Additional” modifiers add one encounter. “Increased chance” ones multiply a small base chance, so they add little: 85% increased chance of an exile on a 6% base is one more exile every 20 maps. Percent bonuses add to those you already have, so each further one is worth less, and chances stop at 100%.</p>
+    <p>The map starts without tablets. The Atlas Tree tab says how much of your loot tablets bring, and that share is taken off first, so nothing is counted twice.</p>
+    <table class="list nodes"><tbody>
+      <tr><th scope="row">From the game files</th><td>The 24 modifiers any tablet can roll, their ranges and equal odds, which ones exclude each other, 10 uses, tablet effect passives, the Overseer’s Powerful Map Boss, and what a random Waystone modifier brings on Tier 16: on average 4.5% more rarity, 3.2% more Magic and Rare Monsters, 2.7% more effectiveness and 2.4% more pack size</td></tr>
+      <tr><th scope="row">Live prices</th><td>Unique, idol, essence and currency prices behind each encounter. Tablet prices are not published, so the page never guesses one</td></tr>
+      <tr><th scope="row">Reported in 1.0 guides</th><td>Tablet slots per Waystone modifier, two modifiers plus one for each of the two passives, and that the same modifier on several tablets adds up</td></tr>
+      <tr><th scope="row">Assumed</th><td>Loot per map, how often exiles wear a unique and possessed monsters drop a Rite of Passage, what strongboxes, Rare Chests and circle bosses hold, that 20% of maps already have a Powerful Map Boss, and that tablet effect does not raise an “additional 1”</td></tr>
+    </tbody></table>
+    <p>Left out: modifiers that only roll on Breach, Expedition, Delirium, Ritual, Abyss, Temple or Overseer Tablets, the content those tablets add, the random league content reported to fill empty slots, Irradiated’s extra monster level, and how much harder or slower a map gets. Values are compared with leaving the slot empty.</p>
+    <p class="muted">Sources: tablet and Waystone modifiers from <a href="https://repoe-fork.github.io/poe2/">RePoE</a>; tablet rules from <a href="https://cfnboost.com/blog/path-of-exile-2/guides/poe-2-tablets-guide">CFNBoost</a> and <a href="https://maxroll.gg/poe2/currency/tablet-farming-strategy">Maxroll</a>, affix limits from <a href="https://www.exiledbench.com/blog/poe2-tablet-crafting-guide">Exiled Bench</a>; the trade search format and stat ids from <a href="https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2">Path of Building</a> and <a href="https://github.com/Kvan7/Exiled-Exchange-2">Exiled Exchange 2</a>. Fan-made; not affiliated with Grinding Gear Games.</p>
+  </section>
+</main>
+</div>
 <div id="tip" role="tooltip" hidden></div>
 <script type="module" src="app.js"></script>
 <script type="module" src="spirits.js"></script>
 <script type="module" src="atlas.js"></script>
+<script type="module" src="tablets.js"></script>
 <script type="module" src="tabs.js"></script>
 </body>
 </html>
